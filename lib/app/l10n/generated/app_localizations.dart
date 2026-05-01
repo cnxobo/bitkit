@@ -1,0 +1,1629 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_zh.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('zh')
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'BitKit'**
+  String get appName;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer Tools'**
+  String get homeTitle;
+
+  /// No description provided for @homeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tools...'**
+  String get homeSearch;
+
+  /// No description provided for @homeSearchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing results for \"{query}\"'**
+  String homeSearchResults(String query);
+
+  /// No description provided for @homeCollapseCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse categories'**
+  String get homeCollapseCategories;
+
+  /// No description provided for @homeExpandCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand categories'**
+  String get homeExpandCategories;
+
+  /// No description provided for @homeNoToolsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching tools in this category'**
+  String get homeNoToolsFound;
+
+  /// No description provided for @homeNoToolsFoundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another keyword, or clear the search to browse the full toolbox again.'**
+  String get homeNoToolsFoundDescription;
+
+  /// No description provided for @homeToolCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tools'**
+  String homeToolCount(int count);
+
+  /// No description provided for @homeAllTools.
+  ///
+  /// In en, this message translates to:
+  /// **'All tools'**
+  String get homeAllTools;
+
+  /// No description provided for @categoryConverters.
+  ///
+  /// In en, this message translates to:
+  /// **'Converters'**
+  String get categoryConverters;
+
+  /// No description provided for @categoryEncoders.
+  ///
+  /// In en, this message translates to:
+  /// **'Encoders / Decoders'**
+  String get categoryEncoders;
+
+  /// No description provided for @categoryFormatters.
+  ///
+  /// In en, this message translates to:
+  /// **'Formatters'**
+  String get categoryFormatters;
+
+  /// No description provided for @categoryGenerators.
+  ///
+  /// In en, this message translates to:
+  /// **'Generators'**
+  String get categoryGenerators;
+
+  /// No description provided for @categoryTesters.
+  ///
+  /// In en, this message translates to:
+  /// **'Testers'**
+  String get categoryTesters;
+
+  /// No description provided for @categoryText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get categoryText;
+
+  /// No description provided for @categoryColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get categoryColor;
+
+  /// No description provided for @toolJsonYaml.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON ↔ YAML'**
+  String get toolJsonYaml;
+
+  /// No description provided for @toolJsonYamlDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert structured data between JSON and YAML.'**
+  String get toolJsonYamlDesc;
+
+  /// No description provided for @toolCodeExtractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Code String Extractor'**
+  String get toolCodeExtractor;
+
+  /// No description provided for @toolCodeExtractorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract JSON, SQL, or text from escaped code strings.'**
+  String get toolCodeExtractorDesc;
+
+  /// No description provided for @toolDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Date / Time'**
+  String get toolDateTime;
+
+  /// No description provided for @toolDateTimeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Parse timestamps and inspect common date formats.'**
+  String get toolDateTimeDesc;
+
+  /// No description provided for @toolNumberBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Number Base'**
+  String get toolNumberBase;
+
+  /// No description provided for @toolNumberBaseDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert values across decimal, hex, octal, and binary.'**
+  String get toolNumberBaseDesc;
+
+  /// No description provided for @toolHtmlEncoder.
+  ///
+  /// In en, this message translates to:
+  /// **'HTML Encode / Decode'**
+  String get toolHtmlEncoder;
+
+  /// No description provided for @toolHtmlEncoderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Escape or unescape HTML entities.'**
+  String get toolHtmlEncoderDesc;
+
+  /// No description provided for @toolUrlEncoder.
+  ///
+  /// In en, this message translates to:
+  /// **'URL Encode / Decode'**
+  String get toolUrlEncoder;
+
+  /// No description provided for @toolUrlEncoderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Encode or decode URL-safe text.'**
+  String get toolUrlEncoderDesc;
+
+  /// No description provided for @toolBase64Encoder.
+  ///
+  /// In en, this message translates to:
+  /// **'Base64 Encode / Decode'**
+  String get toolBase64Encoder;
+
+  /// No description provided for @toolBase64EncoderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Transform text to and from Base64.'**
+  String get toolBase64EncoderDesc;
+
+  /// No description provided for @toolJwtDecoder.
+  ///
+  /// In en, this message translates to:
+  /// **'JWT Decoder'**
+  String get toolJwtDecoder;
+
+  /// No description provided for @toolJwtDecoderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect token header, payload, and expiry state.'**
+  String get toolJwtDecoderDesc;
+
+  /// No description provided for @toolQrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'QR Code Generator'**
+  String get toolQrCode;
+
+  /// No description provided for @toolQrCodeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate QR codes from text or links.'**
+  String get toolQrCodeDesc;
+
+  /// No description provided for @toolJsonFormatter.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON Formatter'**
+  String get toolJsonFormatter;
+
+  /// No description provided for @toolJsonFormatterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pretty-print or minify JSON payloads.'**
+  String get toolJsonFormatterDesc;
+
+  /// No description provided for @toolSqlFormatter.
+  ///
+  /// In en, this message translates to:
+  /// **'SQL Formatter'**
+  String get toolSqlFormatter;
+
+  /// No description provided for @toolSqlFormatterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Format raw SQL into a more readable layout.'**
+  String get toolSqlFormatterDesc;
+
+  /// No description provided for @toolXmlFormatter.
+  ///
+  /// In en, this message translates to:
+  /// **'XML Formatter'**
+  String get toolXmlFormatter;
+
+  /// No description provided for @toolXmlFormatterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pretty-print or compact XML documents.'**
+  String get toolXmlFormatterDesc;
+
+  /// No description provided for @toolHashGenerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Hash Generator'**
+  String get toolHashGenerator;
+
+  /// No description provided for @toolHashGeneratorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate common hashes from plain text input.'**
+  String get toolHashGeneratorDesc;
+
+  /// No description provided for @toolLoremIpsum.
+  ///
+  /// In en, this message translates to:
+  /// **'Lorem Ipsum'**
+  String get toolLoremIpsum;
+
+  /// No description provided for @toolLoremIpsumDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate placeholder paragraphs for mock content.'**
+  String get toolLoremIpsumDesc;
+
+  /// No description provided for @toolPasswordGenerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Password Generator'**
+  String get toolPasswordGenerator;
+
+  /// No description provided for @toolPasswordGeneratorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Create strong passwords with adjustable rules.'**
+  String get toolPasswordGeneratorDesc;
+
+  /// No description provided for @toolRegexTester.
+  ///
+  /// In en, this message translates to:
+  /// **'Regex Tester'**
+  String get toolRegexTester;
+
+  /// No description provided for @toolRegexTesterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Test regular expressions against sample text.'**
+  String get toolRegexTesterDesc;
+
+  /// No description provided for @toolJsonPath.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON Path'**
+  String get toolJsonPath;
+
+  /// No description provided for @toolJsonPathDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Query JSON documents with JSONPath expressions.'**
+  String get toolJsonPathDesc;
+
+  /// No description provided for @toolMarkdownPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Markdown Preview'**
+  String get toolMarkdownPreview;
+
+  /// No description provided for @toolMarkdownPreviewDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Write Markdown and preview the rendered result.'**
+  String get toolMarkdownPreviewDesc;
+
+  /// No description provided for @toolDiffViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Text Diff'**
+  String get toolDiffViewer;
+
+  /// No description provided for @toolDiffViewerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two text blocks and inspect changes.'**
+  String get toolDiffViewerDesc;
+
+  /// No description provided for @toolCaseConverter.
+  ///
+  /// In en, this message translates to:
+  /// **'Case Converter'**
+  String get toolCaseConverter;
+
+  /// No description provided for @toolCaseConverterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch text between common naming conventions.'**
+  String get toolCaseConverterDesc;
+
+  /// No description provided for @toolTextCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Text Counter'**
+  String get toolTextCounter;
+
+  /// No description provided for @toolTextCounterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Count characters, words, lines, and reading time.'**
+  String get toolTextCounterDesc;
+
+  /// No description provided for @toolColorPicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Picker'**
+  String get toolColorPicker;
+
+  /// No description provided for @toolColorPickerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a color and inspect multiple color values.'**
+  String get toolColorPickerDesc;
+
+  /// No description provided for @toolMaterialPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Material Palette'**
+  String get toolMaterialPalette;
+
+  /// No description provided for @toolMaterialPaletteDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse Material color swatches and copy values.'**
+  String get toolMaterialPaletteDesc;
+
+  /// No description provided for @homeBrowseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse all tools'**
+  String get homeBrowseAll;
+
+  /// No description provided for @homeClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get homeClearSearch;
+
+  /// No description provided for @homeOpenTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tool'**
+  String get homeOpenTool;
+
+  /// No description provided for @homeFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'Filtered'**
+  String get homeFiltered;
+
+  /// No description provided for @homeSidebarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Toolbox'**
+  String get homeSidebarTitle;
+
+  /// No description provided for @homeSidebarSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'23 tools across 7 categories'**
+  String get homeSidebarSubtitle;
+
+  /// No description provided for @actionCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get actionCopy;
+
+  /// No description provided for @actionPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get actionPaste;
+
+  /// No description provided for @actionClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get actionClear;
+
+  /// No description provided for @actionSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap'**
+  String get actionSwap;
+
+  /// No description provided for @actionShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get actionShare;
+
+  /// No description provided for @actionEncode.
+  ///
+  /// In en, this message translates to:
+  /// **'Encode'**
+  String get actionEncode;
+
+  /// No description provided for @actionDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'Decode'**
+  String get actionDecode;
+
+  /// No description provided for @actionFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get actionFormat;
+
+  /// No description provided for @actionMinify.
+  ///
+  /// In en, this message translates to:
+  /// **'Minify'**
+  String get actionMinify;
+
+  /// No description provided for @actionGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate'**
+  String get actionGenerate;
+
+  /// No description provided for @inputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Input'**
+  String get inputLabel;
+
+  /// No description provided for @outputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Output'**
+  String get outputLabel;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how BitKit follows light and dark appearance.'**
+  String get settingsThemeDescription;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the system language or force a specific interface language.'**
+  String get settingsLanguageDescription;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
+
+  /// No description provided for @settingsLanguageChinese.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese'**
+  String get settingsLanguageChinese;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsAboutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'BitKit is a local-first toolbox for common developer tasks.'**
+  String get settingsAboutDescription;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version 1.0.0'**
+  String get settingsVersion;
+
+  /// No description provided for @settingsCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'23 tools · 7 categories · 2 languages'**
+  String get settingsCoverage;
+
+  /// No description provided for @settingsCurrentTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Current theme: {value}'**
+  String settingsCurrentTheme(String value);
+
+  /// No description provided for @settingsCurrentLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Current language: {value}'**
+  String settingsCurrentLanguage(String value);
+
+  /// No description provided for @toolEmptyOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Output will appear here.'**
+  String get toolEmptyOutput;
+
+  /// No description provided for @settingsClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Clipboard'**
+  String get settingsClipboard;
+
+  /// No description provided for @settingsClipboardDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'When BitKit returns to the foreground, it can inspect clipboard text and route you to a matching tool.'**
+  String get settingsClipboardDescription;
+
+  /// No description provided for @settingsClipboardEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Clipboard suggestions enabled'**
+  String get settingsClipboardEnabled;
+
+  /// No description provided for @settingsClipboardDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Clipboard suggestions disabled'**
+  String get settingsClipboardDisabled;
+
+  /// No description provided for @settingsClipboardBehavior.
+  ///
+  /// In en, this message translates to:
+  /// **'Only high-confidence content opens directly. Ambiguous content stays on the home page as a recommendation.'**
+  String get settingsClipboardBehavior;
+
+  /// No description provided for @clipboardSuggestionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended from clipboard'**
+  String get clipboardSuggestionTitle;
+
+  /// No description provided for @clipboardDismissSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss recommendation'**
+  String get clipboardDismissSuggestion;
+
+  /// No description provided for @clipboardOpenRecommendedTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Open recommended tool'**
+  String get clipboardOpenRecommendedTool;
+
+  /// No description provided for @clipboardDetectedJwt.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected a JWT token'**
+  String get clipboardDetectedJwt;
+
+  /// No description provided for @clipboardDetectedBase64.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected Base64 content'**
+  String get clipboardDetectedBase64;
+
+  /// No description provided for @clipboardDetectedColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected a HEX color value'**
+  String get clipboardDetectedColor;
+
+  /// No description provided for @clipboardDetectedDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected a timestamp or date string'**
+  String get clipboardDetectedDateTime;
+
+  /// No description provided for @clipboardDetectedJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected JSON content'**
+  String get clipboardDetectedJson;
+
+  /// No description provided for @clipboardDetectedYaml.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected YAML content'**
+  String get clipboardDetectedYaml;
+
+  /// No description provided for @clipboardDetectedXml.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected XML content'**
+  String get clipboardDetectedXml;
+
+  /// No description provided for @clipboardDetectedSql.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected SQL content'**
+  String get clipboardDetectedSql;
+
+  /// No description provided for @clipboardDetectedMarkdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected Markdown content'**
+  String get clipboardDetectedMarkdown;
+
+  /// No description provided for @clipboardDetectedUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected a URL'**
+  String get clipboardDetectedUrl;
+
+  /// No description provided for @clipboardDetectedCodeString.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected an escaped or concatenated code string'**
+  String get clipboardDetectedCodeString;
+
+  /// No description provided for @extractorSourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code String Input'**
+  String get extractorSourceLabel;
+
+  /// No description provided for @extractorSourceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste code strings, escaped JSON, or SQL snippets here...'**
+  String get extractorSourceHint;
+
+  /// No description provided for @extractorOutputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracted Output'**
+  String get extractorOutputLabel;
+
+  /// No description provided for @extractorOutputPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracted text will appear here.'**
+  String get extractorOutputPlaceholder;
+
+  /// No description provided for @extractorDetectedKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected Type'**
+  String get extractorDetectedKind;
+
+  /// No description provided for @extractorSegments.
+  ///
+  /// In en, this message translates to:
+  /// **'Segments'**
+  String get extractorSegments;
+
+  /// No description provided for @extractorMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Extraction Mode'**
+  String get extractorMode;
+
+  /// No description provided for @extractorModeQuoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Quoted strings'**
+  String get extractorModeQuoted;
+
+  /// No description provided for @extractorModeRaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw text'**
+  String get extractorModeRaw;
+
+  /// No description provided for @extractorActionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Step'**
+  String get extractorActionsTitle;
+
+  /// No description provided for @extractorOpenJsonFormatter.
+  ///
+  /// In en, this message translates to:
+  /// **'Open JSON Formatter'**
+  String get extractorOpenJsonFormatter;
+
+  /// No description provided for @extractorOpenSqlFormatter.
+  ///
+  /// In en, this message translates to:
+  /// **'Open SQL Formatter'**
+  String get extractorOpenSqlFormatter;
+
+  /// No description provided for @extractorKindJson.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON'**
+  String get extractorKindJson;
+
+  /// No description provided for @extractorKindSql.
+  ///
+  /// In en, this message translates to:
+  /// **'SQL'**
+  String get extractorKindSql;
+
+  /// No description provided for @extractorKindXml.
+  ///
+  /// In en, this message translates to:
+  /// **'XML'**
+  String get extractorKindXml;
+
+  /// No description provided for @extractorKindText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get extractorKindText;
+
+  /// No description provided for @extractorWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} warning(s)'**
+  String extractorWarnings(int count);
+
+  /// No description provided for @labelJson.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON'**
+  String get labelJson;
+
+  /// No description provided for @labelYaml.
+  ///
+  /// In en, this message translates to:
+  /// **'YAML'**
+  String get labelYaml;
+
+  /// No description provided for @labelBase64.
+  ///
+  /// In en, this message translates to:
+  /// **'Base64'**
+  String get labelBase64;
+
+  /// No description provided for @labelHtmlEntities.
+  ///
+  /// In en, this message translates to:
+  /// **'HTML Entities'**
+  String get labelHtmlEntities;
+
+  /// No description provided for @labelUrlEncoded.
+  ///
+  /// In en, this message translates to:
+  /// **'URL Encoded'**
+  String get labelUrlEncoded;
+
+  /// No description provided for @hintPasteJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste JSON here...'**
+  String get hintPasteJson;
+
+  /// No description provided for @hintPasteYaml.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste YAML here...'**
+  String get hintPasteYaml;
+
+  /// No description provided for @hintPasteXml.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste XML here...'**
+  String get hintPasteXml;
+
+  /// No description provided for @hintPasteSql.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste SQL here...'**
+  String get hintPasteSql;
+
+  /// No description provided for @hintPasteJsonDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste JSON document here...'**
+  String get hintPasteJsonDocument;
+
+  /// No description provided for @hintTextToEncode.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to encode...'**
+  String get hintTextToEncode;
+
+  /// No description provided for @hintBase64ToDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'Base64 to decode...'**
+  String get hintBase64ToDecode;
+
+  /// No description provided for @hintHtmlEntitiesToDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'HTML entities to decode...'**
+  String get hintHtmlEntitiesToDecode;
+
+  /// No description provided for @hintUrlEncodedToDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'URL encoded text to decode...'**
+  String get hintUrlEncodedToDecode;
+
+  /// No description provided for @hintPasteJwt.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste JWT token here...'**
+  String get hintPasteJwt;
+
+  /// No description provided for @hintRegexPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter regex pattern (e.g. \\d+)...'**
+  String get hintRegexPattern;
+
+  /// No description provided for @hintRegexTestString.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter test string...'**
+  String get hintRegexTestString;
+
+  /// No description provided for @hintJsonPathExpression.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter JSONPath expression (e.g. \$.store.book[*].author)...'**
+  String get hintJsonPathExpression;
+
+  /// No description provided for @labelPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get labelPattern;
+
+  /// No description provided for @labelTestString.
+  ///
+  /// In en, this message translates to:
+  /// **'Test String'**
+  String get labelTestString;
+
+  /// No description provided for @labelMatchPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Preview'**
+  String get labelMatchPreview;
+
+  /// No description provided for @labelGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get labelGroups;
+
+  /// No description provided for @labelRegexCaseInsensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Case-insensitive (i)'**
+  String get labelRegexCaseInsensitive;
+
+  /// No description provided for @labelRegexMultiline.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiline (m)'**
+  String get labelRegexMultiline;
+
+  /// No description provided for @labelRegexDotAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Dot-all (s)'**
+  String get labelRegexDotAll;
+
+  /// No description provided for @labelHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Header'**
+  String get labelHeader;
+
+  /// No description provided for @labelPayload.
+  ///
+  /// In en, this message translates to:
+  /// **'Payload'**
+  String get labelPayload;
+
+  /// No description provided for @labelSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature'**
+  String get labelSignature;
+
+  /// No description provided for @labelExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get labelExpires;
+
+  /// No description provided for @labelIssuedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued At'**
+  String get labelIssuedAt;
+
+  /// No description provided for @labelNotBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Before'**
+  String get labelNotBefore;
+
+  /// No description provided for @labelHexInput.
+  ///
+  /// In en, this message translates to:
+  /// **'HEX Input'**
+  String get labelHexInput;
+
+  /// No description provided for @labelPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get labelPreview;
+
+  /// No description provided for @labelColorValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Values'**
+  String get labelColorValues;
+
+  /// No description provided for @labelHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get labelHistory;
+
+  /// No description provided for @labelCurrentTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Time'**
+  String get labelCurrentTime;
+
+  /// No description provided for @labelIso8601.
+  ///
+  /// In en, this message translates to:
+  /// **'ISO 8601'**
+  String get labelIso8601;
+
+  /// No description provided for @labelDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get labelDate;
+
+  /// No description provided for @labelTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get labelTime;
+
+  /// No description provided for @labelDayOfWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Week'**
+  String get labelDayOfWeek;
+
+  /// No description provided for @labelRelative.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative'**
+  String get labelRelative;
+
+  /// No description provided for @labelTimestampMs.
+  ///
+  /// In en, this message translates to:
+  /// **'Timestamp (ms)'**
+  String get labelTimestampMs;
+
+  /// No description provided for @labelTimestampSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Timestamp (s)'**
+  String get labelTimestampSeconds;
+
+  /// No description provided for @labelMarkdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Markdown'**
+  String get labelMarkdown;
+
+  /// No description provided for @labelConversions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversions'**
+  String get labelConversions;
+
+  /// No description provided for @labelStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get labelStatistics;
+
+  /// No description provided for @labelCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get labelCharacters;
+
+  /// No description provided for @labelNoSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'No Spaces'**
+  String get labelNoSpaces;
+
+  /// No description provided for @labelWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get labelWords;
+
+  /// No description provided for @labelLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get labelLines;
+
+  /// No description provided for @labelSentences.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentences'**
+  String get labelSentences;
+
+  /// No description provided for @labelParagraphs.
+  ///
+  /// In en, this message translates to:
+  /// **'Paragraphs'**
+  String get labelParagraphs;
+
+  /// No description provided for @labelReadingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading Time'**
+  String get labelReadingTime;
+
+  /// No description provided for @labelDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'Diff'**
+  String get labelDiff;
+
+  /// No description provided for @labelUnified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unified'**
+  String get labelUnified;
+
+  /// No description provided for @labelSideBySide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side-by-side'**
+  String get labelSideBySide;
+
+  /// No description provided for @labelTextA.
+  ///
+  /// In en, this message translates to:
+  /// **'Text A'**
+  String get labelTextA;
+
+  /// No description provided for @labelTextB.
+  ///
+  /// In en, this message translates to:
+  /// **'Text B'**
+  String get labelTextB;
+
+  /// No description provided for @labelAddition.
+  ///
+  /// In en, this message translates to:
+  /// **'Addition'**
+  String get labelAddition;
+
+  /// No description provided for @labelDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion'**
+  String get labelDeletion;
+
+  /// No description provided for @labelOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get labelOptions;
+
+  /// No description provided for @labelLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get labelLength;
+
+  /// No description provided for @labelUppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Uppercase (A-Z)'**
+  String get labelUppercase;
+
+  /// No description provided for @labelLowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowercase (a-z)'**
+  String get labelLowercase;
+
+  /// No description provided for @labelDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'Digits (0-9)'**
+  String get labelDigits;
+
+  /// No description provided for @labelSpecialCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Special characters'**
+  String get labelSpecialCharacters;
+
+  /// No description provided for @labelErrorCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Correction'**
+  String get labelErrorCorrection;
+
+  /// No description provided for @labelParagraphCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Paragraphs'**
+  String get labelParagraphCount;
+
+  /// No description provided for @labelSentencesPerParagraph.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentences per paragraph'**
+  String get labelSentencesPerParagraph;
+
+  /// No description provided for @labelDecimal.
+  ///
+  /// In en, this message translates to:
+  /// **'DEC'**
+  String get labelDecimal;
+
+  /// No description provided for @labelHex.
+  ///
+  /// In en, this message translates to:
+  /// **'HEX'**
+  String get labelHex;
+
+  /// No description provided for @labelOctal.
+  ///
+  /// In en, this message translates to:
+  /// **'OCT'**
+  String get labelOctal;
+
+  /// No description provided for @labelBinary.
+  ///
+  /// In en, this message translates to:
+  /// **'BIN'**
+  String get labelBinary;
+
+  /// No description provided for @strengthWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get strengthWeak;
+
+  /// No description provided for @strengthMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get strengthMedium;
+
+  /// No description provided for @strengthStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get strengthStrong;
+
+  /// No description provided for @strengthVeryStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Strong'**
+  String get strengthVeryStrong;
+
+  /// No description provided for @actionSaveToHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to History'**
+  String get actionSaveToHistory;
+
+  /// No description provided for @statusTokenExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Token Expired'**
+  String get statusTokenExpired;
+
+  /// No description provided for @statusTokenValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Token Valid'**
+  String get statusTokenValid;
+
+  /// No description provided for @messageNoMatchesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches found.'**
+  String get messageNoMatchesFound;
+
+  /// No description provided for @messageRegexPreviewPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Test string will appear here...'**
+  String get messageRegexPreviewPlaceholder;
+
+  /// No description provided for @messagePreviewWillAppear.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview will appear here...'**
+  String get messagePreviewWillAppear;
+
+  /// No description provided for @messageStartWithClassicLorem.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with \"Lorem ipsum dolor sit amet...\"'**
+  String get messageStartWithClassicLorem;
+
+  /// No description provided for @messageEnterTextToGenerateQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter text to generate QR code'**
+  String get messageEnterTextToGenerateQr;
+
+  /// No description provided for @errorInvalidJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid JSON: {error}'**
+  String errorInvalidJson(Object error);
+
+  /// No description provided for @errorInvalidJsonPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid JSONPath: {error}'**
+  String errorInvalidJsonPath(Object error);
+
+  /// No description provided for @errorInvalidJwt.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid JWT: must have 3 parts separated by dots'**
+  String get errorInvalidJwt;
+
+  /// No description provided for @resultCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} results'**
+  String resultCount(int count);
+
+  /// No description provided for @matchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} matches found'**
+  String matchCount(int count);
+
+  /// No description provided for @historyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'History (last {count})'**
+  String historyCount(int count);
+
+  /// No description provided for @readingTimeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String readingTimeMinutes(int count);
+
+  /// No description provided for @readingTimeLessThanMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'< 1 min'**
+  String get readingTimeLessThanMinute;
+
+  /// No description provided for @relativeAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'ago'**
+  String get relativeAgo;
+
+  /// No description provided for @relativeFromNow.
+  ///
+  /// In en, this message translates to:
+  /// **'from now'**
+  String get relativeFromNow;
+
+  /// No description provided for @relativeSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}s {suffix}'**
+  String relativeSeconds(int count, String suffix);
+
+  /// No description provided for @relativeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}m {suffix}'**
+  String relativeMinutes(int count, String suffix);
+
+  /// No description provided for @relativeHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}h {suffix}'**
+  String relativeHours(int count, String suffix);
+
+  /// No description provided for @relativeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}d {suffix}'**
+  String relativeDays(int count, String suffix);
+
+  /// No description provided for @relativeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}mo {suffix}'**
+  String relativeMonths(int count, String suffix);
+
+  /// No description provided for @relativeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}y {suffix}'**
+  String relativeYears(int count, String suffix);
+
+  /// No description provided for @labelSizePx.
+  ///
+  /// In en, this message translates to:
+  /// **'Size: {size}px'**
+  String labelSizePx(int size);
+
+  /// No description provided for @hintDateTimeInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Timestamp or date string (e.g. 1714000000, 2024-01-01T00:00:00Z)...'**
+  String get hintDateTimeInput;
+
+  /// No description provided for @hintTextToConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter text to convert...'**
+  String get hintTextToConvert;
+
+  /// No description provided for @hintTypeOrPasteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or paste text here...'**
+  String get hintTypeOrPasteText;
+
+  /// No description provided for @hintTypeMarkdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Type Markdown here...'**
+  String get hintTypeMarkdown;
+
+  /// No description provided for @hintDiffOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter original text...'**
+  String get hintDiffOriginal;
+
+  /// No description provided for @hintDiffModified.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter modified text...'**
+  String get hintDiffModified;
+
+  /// No description provided for @hintTextToHash.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter text to hash...'**
+  String get hintTextToHash;
+
+  /// No description provided for @hintQrInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter text or URL to encode...'**
+  String get hintQrInput;
+
+  /// No description provided for @hintHexColor.
+  ///
+  /// In en, this message translates to:
+  /// **'#000000'**
+  String get hintHexColor;
+
+  /// No description provided for @errorInvalidDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to parse the date/time input.'**
+  String get errorInvalidDateTime;
+
+  /// No description provided for @errorInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid input'**
+  String get errorInvalidInput;
+
+  /// No description provided for @errorCannotDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot decode input'**
+  String get errorCannotDecode;
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard'**
+  String get copiedToClipboard;
+}
+
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>['en', 'zh'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en': return AppLocalizationsEn();
+    case 'zh': return AppLocalizationsZh();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
+}

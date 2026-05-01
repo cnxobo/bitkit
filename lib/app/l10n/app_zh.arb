@@ -1,0 +1,397 @@
+{
+  "@@locale": "zh",
+  "appName": "BitKit",
+  "homeTitle": "开发者工具",
+  "homeSearch": "搜索工具...",
+  "homeSearchResults": "正在显示“{query}”的搜索结果",
+  "@homeSearchResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCollapseCategories": "收起分类",
+  "homeExpandCategories": "展开分类",
+  "homeNoToolsFound": "当前分类下没有匹配的工具",
+  "homeNoToolsFoundDescription": "试试其他关键词，或清除搜索后重新浏览完整工具箱。",
+  "homeToolCount": "{count} 个工具",
+  "@homeToolCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAllTools": "全部工具",
+  "categoryConverters": "转换器",
+  "categoryEncoders": "编码 / 解码器",
+  "categoryFormatters": "格式化器",
+  "categoryGenerators": "生成器",
+  "categoryTesters": "测试器",
+  "categoryText": "文本工具",
+  "categoryColor": "颜色工具",
+  "toolJsonYaml": "JSON ↔ YAML",
+  "toolJsonYamlDesc": "在 JSON 和 YAML 之间转换结构化数据。",
+  "toolCodeExtractor": "代码字符串提纯",
+  "toolCodeExtractorDesc": "从转义和拼接的代码字符串中提取 JSON、SQL 或纯文本。",
+  "toolDateTime": "日期 / 时间",
+  "toolDateTimeDesc": "解析时间戳并查看常见日期格式。",
+  "toolNumberBase": "进制转换",
+  "toolNumberBaseDesc": "在十进制、十六进制、八进制和二进制之间转换。",
+  "toolHtmlEncoder": "HTML 编码 / 解码",
+  "toolHtmlEncoderDesc": "转义或还原 HTML 实体。",
+  "toolUrlEncoder": "URL 编码 / 解码",
+  "toolUrlEncoderDesc": "编码或解码 URL 安全文本。",
+  "toolBase64Encoder": "Base64 编码 / 解码",
+  "toolBase64EncoderDesc": "在文本与 Base64 之间转换。",
+  "toolJwtDecoder": "JWT 解析器",
+  "toolJwtDecoderDesc": "查看 token 的头部、载荷和过期状态。",
+  "toolQrCode": "二维码生成器",
+  "toolQrCodeDesc": "根据文本或链接生成二维码。",
+  "toolJsonFormatter": "JSON 格式化",
+  "toolJsonFormatterDesc": "格式化或压缩 JSON 数据。",
+  "toolSqlFormatter": "SQL 格式化",
+  "toolSqlFormatterDesc": "将原始 SQL 排版为更易读的结构。",
+  "toolXmlFormatter": "XML 格式化",
+  "toolXmlFormatterDesc": "格式化或压缩 XML 文档。",
+  "toolHashGenerator": "哈希生成器",
+  "toolHashGeneratorDesc": "根据文本生成常见哈希值。",
+  "toolLoremIpsum": "Lorem Ipsum",
+  "toolLoremIpsumDesc": "生成用于占位的段落文本。",
+  "toolPasswordGenerator": "密码生成器",
+  "toolPasswordGeneratorDesc": "按规则生成强密码。",
+  "toolRegexTester": "正则测试器",
+  "toolRegexTesterDesc": "用示例文本测试正则表达式。",
+  "toolJsonPath": "JSON Path",
+  "toolJsonPathDesc": "使用 JSONPath 查询 JSON 文档。",
+  "toolMarkdownPreview": "Markdown 预览",
+  "toolMarkdownPreviewDesc": "编写 Markdown 并实时查看渲染结果。",
+  "toolDiffViewer": "文本对比",
+  "toolDiffViewerDesc": "比较两段文本并查看差异。",
+  "toolCaseConverter": "大小写转换",
+  "toolCaseConverterDesc": "在常见命名风格之间切换文本。",
+  "toolTextCounter": "文本统计",
+  "toolTextCounterDesc": "统计字符、单词、行数和阅读时间。",
+  "toolColorPicker": "颜色选择器",
+  "toolColorPickerDesc": "选择颜色并查看多种颜色值。",
+  "toolMaterialPalette": "Material 色板",
+  "toolMaterialPaletteDesc": "浏览 Material 色板并复制颜色值。",
+  "homeBrowseAll": "浏览全部工具",
+  "homeClearSearch": "清除搜索",
+  "homeOpenTool": "打开工具",
+  "homeFiltered": "已筛选",
+  "homeSidebarTitle": "工具箱",
+  "homeSidebarSubtitle": "23 个工具，覆盖 7 个分类",
+  "actionCopy": "复制",
+  "actionPaste": "粘贴",
+  "actionClear": "清空",
+  "actionSwap": "交换",
+  "actionShare": "分享",
+  "actionEncode": "编码",
+  "actionDecode": "解码",
+  "actionFormat": "格式化",
+  "actionMinify": "压缩",
+  "actionGenerate": "生成",
+  "inputLabel": "输入",
+  "outputLabel": "输出",
+  "settingsTitle": "设置",
+  "settingsTheme": "主题",
+  "settingsThemeDescription": "选择 BitKit 如何跟随浅色或深色外观。",
+  "settingsThemeLight": "浅色",
+  "settingsThemeDark": "深色",
+  "settingsThemeSystem": "跟随系统",
+  "settingsLanguage": "语言",
+  "settingsLanguageDescription": "使用系统语言，或强制指定界面语言。",
+  "settingsLanguageSystem": "跟随系统",
+  "settingsLanguageEnglish": "英文",
+  "settingsLanguageChinese": "中文",
+  "settingsAbout": "关于",
+  "settingsAboutDescription": "BitKit 是一个面向常见开发任务的本地优先工具箱。",
+  "settingsVersion": "版本 1.0.0",
+  "settingsCoverage": "23 个工具 · 7 个分类 · 2 种语言",
+  "settingsCurrentTheme": "当前主题：{value}",
+  "@settingsCurrentTheme": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCurrentLanguage": "当前语言：{value}",
+  "@settingsCurrentLanguage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "toolEmptyOutput": "输出会显示在这里。",
+  "settingsClipboard": "剪贴板",
+  "settingsClipboardDescription": "当 BitKit 回到前台时，可以检查剪贴板文本并跳转或推荐匹配的工具。",
+  "settingsClipboardEnabled": "已启用剪贴板推荐",
+  "settingsClipboardDisabled": "已禁用剪贴板推荐",
+  "settingsClipboardBehavior": "只有高置信度内容会直接打开工具，模糊内容只会停留在首页做推荐。",
+  "clipboardSuggestionTitle": "来自剪贴板的推荐",
+  "clipboardDismissSuggestion": "忽略推荐",
+  "clipboardOpenRecommendedTool": "打开推荐工具",
+  "clipboardDetectedJwt": "检测到 JWT Token",
+  "clipboardDetectedBase64": "检测到 Base64 内容",
+  "clipboardDetectedColor": "检测到 HEX 颜色值",
+  "clipboardDetectedDateTime": "检测到时间戳或日期字符串",
+  "clipboardDetectedJson": "检测到 JSON 内容",
+  "clipboardDetectedYaml": "检测到 YAML 内容",
+  "clipboardDetectedXml": "检测到 XML 内容",
+  "clipboardDetectedSql": "检测到 SQL 内容",
+  "clipboardDetectedMarkdown": "检测到 Markdown 内容",
+  "clipboardDetectedUrl": "检测到 URL",
+  "clipboardDetectedCodeString": "检测到转义或拼接的代码字符串",
+  "extractorSourceLabel": "代码字符串输入",
+  "extractorSourceHint": "粘贴代码里的字符串、转义 JSON 或 SQL 片段...",
+  "extractorOutputLabel": "提纯结果",
+  "extractorOutputPlaceholder": "提纯后的文本会显示在这里。",
+  "extractorDetectedKind": "识别类型",
+  "extractorSegments": "片段数",
+  "extractorMode": "提取模式",
+  "extractorModeQuoted": "引号字符串",
+  "extractorModeRaw": "原始文本",
+  "extractorActionsTitle": "下一步",
+  "extractorOpenJsonFormatter": "打开 JSON 格式化",
+  "extractorOpenSqlFormatter": "打开 SQL 格式化",
+  "extractorKindJson": "JSON",
+  "extractorKindSql": "SQL",
+  "extractorKindXml": "XML",
+  "extractorKindText": "文本",
+  "extractorWarnings": "{count} 条警告",
+  "@extractorWarnings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "labelJson": "JSON",
+  "labelYaml": "YAML",
+  "labelBase64": "Base64",
+  "labelHtmlEntities": "HTML 实体",
+  "labelUrlEncoded": "URL 编码",
+  "hintPasteJson": "在此粘贴 JSON...",
+  "hintPasteYaml": "在此粘贴 YAML...",
+  "hintPasteXml": "在此粘贴 XML...",
+  "hintPasteSql": "在此粘贴 SQL...",
+  "hintPasteJsonDocument": "在此粘贴 JSON 文档...",
+  "hintTextToEncode": "输入要编码的文本...",
+  "hintBase64ToDecode": "输入要解码的 Base64...",
+  "hintHtmlEntitiesToDecode": "输入要解码的 HTML 实体...",
+  "hintUrlEncodedToDecode": "输入要解码的 URL 编码文本...",
+  "hintPasteJwt": "在此粘贴 JWT Token...",
+  "hintRegexPattern": "输入正则表达式，例如 \\d+ ...",
+  "hintRegexTestString": "输入待测试文本...",
+  "hintJsonPathExpression": "输入 JSONPath 表达式，例如 $.store.book[*].author ...",
+  "labelPattern": "表达式",
+  "labelTestString": "测试文本",
+  "labelMatchPreview": "匹配预览",
+  "labelGroups": "分组",
+  "labelRegexCaseInsensitive": "忽略大小写 (i)",
+  "labelRegexMultiline": "多行模式 (m)",
+  "labelRegexDotAll": "点号匹配换行 (s)",
+  "labelHeader": "头部",
+  "labelPayload": "载荷",
+  "labelSignature": "签名",
+  "labelExpires": "过期时间",
+  "labelIssuedAt": "签发时间",
+  "labelNotBefore": "生效时间",
+  "labelHexInput": "HEX 输入",
+  "labelPreview": "预览",
+  "labelColorValues": "颜色值",
+  "labelHistory": "历史记录",
+  "labelCurrentTime": "当前时间",
+  "labelIso8601": "ISO 8601",
+  "labelDate": "日期",
+  "labelTime": "时间",
+  "labelDayOfWeek": "星期",
+  "labelRelative": "相对时间",
+  "labelTimestampMs": "时间戳（毫秒）",
+  "labelTimestampSeconds": "时间戳（秒）",
+  "labelMarkdown": "Markdown",
+  "labelConversions": "转换结果",
+  "labelStatistics": "统计",
+  "labelCharacters": "字符数",
+  "labelNoSpaces": "不含空格",
+  "labelWords": "单词数",
+  "labelLines": "行数",
+  "labelSentences": "句子数",
+  "labelParagraphs": "段落数",
+  "labelReadingTime": "阅读时间",
+  "labelDiff": "差异",
+  "labelUnified": "统一视图",
+  "labelSideBySide": "并排视图",
+  "labelTextA": "文本 A",
+  "labelTextB": "文本 B",
+  "labelAddition": "新增",
+  "labelDeletion": "删除",
+  "labelOptions": "选项",
+  "labelLength": "长度",
+  "labelUppercase": "大写字母 (A-Z)",
+  "labelLowercase": "小写字母 (a-z)",
+  "labelDigits": "数字 (0-9)",
+  "labelSpecialCharacters": "特殊字符",
+  "labelErrorCorrection": "纠错级别",
+  "labelParagraphCount": "段落数",
+  "labelSentencesPerParagraph": "每段句数",
+  "labelDecimal": "DEC",
+  "labelHex": "HEX",
+  "labelOctal": "OCT",
+  "labelBinary": "BIN",
+  "strengthWeak": "弱",
+  "strengthMedium": "中",
+  "strengthStrong": "强",
+  "strengthVeryStrong": "很强",
+  "actionSaveToHistory": "保存到历史",
+  "statusTokenExpired": "Token 已过期",
+  "statusTokenValid": "Token 有效",
+  "messageNoMatchesFound": "没有匹配结果。",
+  "messageRegexPreviewPlaceholder": "测试文本会显示在这里...",
+  "messagePreviewWillAppear": "预览会显示在这里...",
+  "messageStartWithClassicLorem": "以“Lorem ipsum dolor sit amet...”开头",
+  "messageEnterTextToGenerateQr": "输入文本后生成二维码",
+  "errorInvalidJson": "JSON 无效：{error}",
+  "@errorInvalidJson": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "errorInvalidJsonPath": "JSONPath 无效：{error}",
+  "@errorInvalidJsonPath": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "errorInvalidJwt": "JWT 无效：必须由 3 段点分结构组成",
+  "resultCount": "{count} 个结果",
+  "@resultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matchCount": "找到 {count} 个匹配",
+  "@matchCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyCount": "历史记录（最近 {count} 个）",
+  "@historyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readingTimeMinutes": "{count} 分钟",
+  "@readingTimeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readingTimeLessThanMinute": "少于 1 分钟",
+  "relativeAgo": "前",
+  "relativeFromNow": "后",
+  "relativeSeconds": "{count} 秒{suffix}",
+  "@relativeSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeMinutes": "{count} 分钟{suffix}",
+  "@relativeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeHours": "{count} 小时{suffix}",
+  "@relativeHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeDays": "{count} 天{suffix}",
+  "@relativeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeMonths": "{count} 个月{suffix}",
+  "@relativeMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeYears": "{count} 年{suffix}",
+  "@relativeYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "labelSizePx": "尺寸：{size}px",
+  "@labelSizePx": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "hintDateTimeInput": "输入时间戳或日期字符串，例如 1714000000、2024-01-01T00:00:00Z ...",
+  "hintTextToConvert": "输入要转换的文本...",
+  "hintTypeOrPasteText": "输入或粘贴文本...",
+  "hintTypeMarkdown": "输入 Markdown...",
+  "hintDiffOriginal": "输入原始文本...",
+  "hintDiffModified": "输入修改后文本...",
+  "hintTextToHash": "输入要计算哈希的文本...",
+  "hintQrInput": "输入要编码的文本或 URL...",
+  "hintHexColor": "#000000",
+  "errorInvalidDateTime": "无法解析日期或时间输入。",
+  "errorInvalidInput": "输入无效",
+  "errorCannotDecode": "无法解码输入",
+  "copiedToClipboard": "已复制到剪贴板"
+}

@@ -1,0 +1,397 @@
+{
+  "@@locale": "en",
+  "appName": "BitKit",
+  "homeTitle": "Developer Tools",
+  "homeSearch": "Search tools...",
+  "homeSearchResults": "Showing results for \"{query}\"",
+  "@homeSearchResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCollapseCategories": "Collapse categories",
+  "homeExpandCategories": "Expand categories",
+  "homeNoToolsFound": "No matching tools in this category",
+  "homeNoToolsFoundDescription": "Try another keyword, or clear the search to browse the full toolbox again.",
+  "homeToolCount": "{count} tools",
+  "@homeToolCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAllTools": "All tools",
+  "categoryConverters": "Converters",
+  "categoryEncoders": "Encoders / Decoders",
+  "categoryFormatters": "Formatters",
+  "categoryGenerators": "Generators",
+  "categoryTesters": "Testers",
+  "categoryText": "Text",
+  "categoryColor": "Color",
+  "toolJsonYaml": "JSON ↔ YAML",
+  "toolJsonYamlDesc": "Convert structured data between JSON and YAML.",
+  "toolCodeExtractor": "Code String Extractor",
+  "toolCodeExtractorDesc": "Extract JSON, SQL, or text from escaped code strings.",
+  "toolDateTime": "Date / Time",
+  "toolDateTimeDesc": "Parse timestamps and inspect common date formats.",
+  "toolNumberBase": "Number Base",
+  "toolNumberBaseDesc": "Convert values across decimal, hex, octal, and binary.",
+  "toolHtmlEncoder": "HTML Encode / Decode",
+  "toolHtmlEncoderDesc": "Escape or unescape HTML entities.",
+  "toolUrlEncoder": "URL Encode / Decode",
+  "toolUrlEncoderDesc": "Encode or decode URL-safe text.",
+  "toolBase64Encoder": "Base64 Encode / Decode",
+  "toolBase64EncoderDesc": "Transform text to and from Base64.",
+  "toolJwtDecoder": "JWT Decoder",
+  "toolJwtDecoderDesc": "Inspect token header, payload, and expiry state.",
+  "toolQrCode": "QR Code Generator",
+  "toolQrCodeDesc": "Generate QR codes from text or links.",
+  "toolJsonFormatter": "JSON Formatter",
+  "toolJsonFormatterDesc": "Pretty-print or minify JSON payloads.",
+  "toolSqlFormatter": "SQL Formatter",
+  "toolSqlFormatterDesc": "Format raw SQL into a more readable layout.",
+  "toolXmlFormatter": "XML Formatter",
+  "toolXmlFormatterDesc": "Pretty-print or compact XML documents.",
+  "toolHashGenerator": "Hash Generator",
+  "toolHashGeneratorDesc": "Generate common hashes from plain text input.",
+  "toolLoremIpsum": "Lorem Ipsum",
+  "toolLoremIpsumDesc": "Generate placeholder paragraphs for mock content.",
+  "toolPasswordGenerator": "Password Generator",
+  "toolPasswordGeneratorDesc": "Create strong passwords with adjustable rules.",
+  "toolRegexTester": "Regex Tester",
+  "toolRegexTesterDesc": "Test regular expressions against sample text.",
+  "toolJsonPath": "JSON Path",
+  "toolJsonPathDesc": "Query JSON documents with JSONPath expressions.",
+  "toolMarkdownPreview": "Markdown Preview",
+  "toolMarkdownPreviewDesc": "Write Markdown and preview the rendered result.",
+  "toolDiffViewer": "Text Diff",
+  "toolDiffViewerDesc": "Compare two text blocks and inspect changes.",
+  "toolCaseConverter": "Case Converter",
+  "toolCaseConverterDesc": "Switch text between common naming conventions.",
+  "toolTextCounter": "Text Counter",
+  "toolTextCounterDesc": "Count characters, words, lines, and reading time.",
+  "toolColorPicker": "Color Picker",
+  "toolColorPickerDesc": "Pick a color and inspect multiple color values.",
+  "toolMaterialPalette": "Material Palette",
+  "toolMaterialPaletteDesc": "Browse Material color swatches and copy values.",
+  "homeBrowseAll": "Browse all tools",
+  "homeClearSearch": "Clear search",
+  "homeOpenTool": "Open tool",
+  "homeFiltered": "Filtered",
+  "homeSidebarTitle": "Toolbox",
+  "homeSidebarSubtitle": "23 tools across 7 categories",
+  "actionCopy": "Copy",
+  "actionPaste": "Paste",
+  "actionClear": "Clear",
+  "actionSwap": "Swap",
+  "actionShare": "Share",
+  "actionEncode": "Encode",
+  "actionDecode": "Decode",
+  "actionFormat": "Format",
+  "actionMinify": "Minify",
+  "actionGenerate": "Generate",
+  "inputLabel": "Input",
+  "outputLabel": "Output",
+  "settingsTitle": "Settings",
+  "settingsTheme": "Theme",
+  "settingsThemeDescription": "Choose how BitKit follows light and dark appearance.",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsThemeSystem": "System",
+  "settingsLanguage": "Language",
+  "settingsLanguageDescription": "Use the system language or force a specific interface language.",
+  "settingsLanguageSystem": "System",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageChinese": "Chinese",
+  "settingsAbout": "About",
+  "settingsAboutDescription": "BitKit is a local-first toolbox for common developer tasks.",
+  "settingsVersion": "Version 1.0.0",
+  "settingsCoverage": "23 tools · 7 categories · 2 languages",
+  "settingsCurrentTheme": "Current theme: {value}",
+  "@settingsCurrentTheme": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCurrentLanguage": "Current language: {value}",
+  "@settingsCurrentLanguage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "toolEmptyOutput": "Output will appear here.",
+  "settingsClipboard": "Clipboard",
+  "settingsClipboardDescription": "When BitKit returns to the foreground, it can inspect clipboard text and route you to a matching tool.",
+  "settingsClipboardEnabled": "Clipboard suggestions enabled",
+  "settingsClipboardDisabled": "Clipboard suggestions disabled",
+  "settingsClipboardBehavior": "Only high-confidence content opens directly. Ambiguous content stays on the home page as a recommendation.",
+  "clipboardSuggestionTitle": "Recommended from clipboard",
+  "clipboardDismissSuggestion": "Dismiss recommendation",
+  "clipboardOpenRecommendedTool": "Open recommended tool",
+  "clipboardDetectedJwt": "Detected a JWT token",
+  "clipboardDetectedBase64": "Detected Base64 content",
+  "clipboardDetectedColor": "Detected a HEX color value",
+  "clipboardDetectedDateTime": "Detected a timestamp or date string",
+  "clipboardDetectedJson": "Detected JSON content",
+  "clipboardDetectedYaml": "Detected YAML content",
+  "clipboardDetectedXml": "Detected XML content",
+  "clipboardDetectedSql": "Detected SQL content",
+  "clipboardDetectedMarkdown": "Detected Markdown content",
+  "clipboardDetectedUrl": "Detected a URL",
+  "clipboardDetectedCodeString": "Detected an escaped or concatenated code string",
+  "extractorSourceLabel": "Code String Input",
+  "extractorSourceHint": "Paste code strings, escaped JSON, or SQL snippets here...",
+  "extractorOutputLabel": "Extracted Output",
+  "extractorOutputPlaceholder": "Extracted text will appear here.",
+  "extractorDetectedKind": "Detected Type",
+  "extractorSegments": "Segments",
+  "extractorMode": "Extraction Mode",
+  "extractorModeQuoted": "Quoted strings",
+  "extractorModeRaw": "Raw text",
+  "extractorActionsTitle": "Next Step",
+  "extractorOpenJsonFormatter": "Open JSON Formatter",
+  "extractorOpenSqlFormatter": "Open SQL Formatter",
+  "extractorKindJson": "JSON",
+  "extractorKindSql": "SQL",
+  "extractorKindXml": "XML",
+  "extractorKindText": "Text",
+  "extractorWarnings": "{count} warning(s)",
+  "@extractorWarnings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "labelJson": "JSON",
+  "labelYaml": "YAML",
+  "labelBase64": "Base64",
+  "labelHtmlEntities": "HTML Entities",
+  "labelUrlEncoded": "URL Encoded",
+  "hintPasteJson": "Paste JSON here...",
+  "hintPasteYaml": "Paste YAML here...",
+  "hintPasteXml": "Paste XML here...",
+  "hintPasteSql": "Paste SQL here...",
+  "hintPasteJsonDocument": "Paste JSON document here...",
+  "hintTextToEncode": "Text to encode...",
+  "hintBase64ToDecode": "Base64 to decode...",
+  "hintHtmlEntitiesToDecode": "HTML entities to decode...",
+  "hintUrlEncodedToDecode": "URL encoded text to decode...",
+  "hintPasteJwt": "Paste JWT token here...",
+  "hintRegexPattern": "Enter regex pattern (e.g. \\d+)...",
+  "hintRegexTestString": "Enter test string...",
+  "hintJsonPathExpression": "Enter JSONPath expression (e.g. $.store.book[*].author)...",
+  "labelPattern": "Pattern",
+  "labelTestString": "Test String",
+  "labelMatchPreview": "Match Preview",
+  "labelGroups": "Groups",
+  "labelRegexCaseInsensitive": "Case-insensitive (i)",
+  "labelRegexMultiline": "Multiline (m)",
+  "labelRegexDotAll": "Dot-all (s)",
+  "labelHeader": "Header",
+  "labelPayload": "Payload",
+  "labelSignature": "Signature",
+  "labelExpires": "Expires",
+  "labelIssuedAt": "Issued At",
+  "labelNotBefore": "Not Before",
+  "labelHexInput": "HEX Input",
+  "labelPreview": "Preview",
+  "labelColorValues": "Color Values",
+  "labelHistory": "History",
+  "labelCurrentTime": "Current Time",
+  "labelIso8601": "ISO 8601",
+  "labelDate": "Date",
+  "labelTime": "Time",
+  "labelDayOfWeek": "Day of Week",
+  "labelRelative": "Relative",
+  "labelTimestampMs": "Timestamp (ms)",
+  "labelTimestampSeconds": "Timestamp (s)",
+  "labelMarkdown": "Markdown",
+  "labelConversions": "Conversions",
+  "labelStatistics": "Statistics",
+  "labelCharacters": "Characters",
+  "labelNoSpaces": "No Spaces",
+  "labelWords": "Words",
+  "labelLines": "Lines",
+  "labelSentences": "Sentences",
+  "labelParagraphs": "Paragraphs",
+  "labelReadingTime": "Reading Time",
+  "labelDiff": "Diff",
+  "labelUnified": "Unified",
+  "labelSideBySide": "Side-by-side",
+  "labelTextA": "Text A",
+  "labelTextB": "Text B",
+  "labelAddition": "Addition",
+  "labelDeletion": "Deletion",
+  "labelOptions": "Options",
+  "labelLength": "Length",
+  "labelUppercase": "Uppercase (A-Z)",
+  "labelLowercase": "Lowercase (a-z)",
+  "labelDigits": "Digits (0-9)",
+  "labelSpecialCharacters": "Special characters",
+  "labelErrorCorrection": "Error Correction",
+  "labelParagraphCount": "Paragraphs",
+  "labelSentencesPerParagraph": "Sentences per paragraph",
+  "labelDecimal": "DEC",
+  "labelHex": "HEX",
+  "labelOctal": "OCT",
+  "labelBinary": "BIN",
+  "strengthWeak": "Weak",
+  "strengthMedium": "Medium",
+  "strengthStrong": "Strong",
+  "strengthVeryStrong": "Very Strong",
+  "actionSaveToHistory": "Save to History",
+  "statusTokenExpired": "Token Expired",
+  "statusTokenValid": "Token Valid",
+  "messageNoMatchesFound": "No matches found.",
+  "messageRegexPreviewPlaceholder": "Test string will appear here...",
+  "messagePreviewWillAppear": "Preview will appear here...",
+  "messageStartWithClassicLorem": "Start with \"Lorem ipsum dolor sit amet...\"",
+  "messageEnterTextToGenerateQr": "Enter text to generate QR code",
+  "errorInvalidJson": "Invalid JSON: {error}",
+  "@errorInvalidJson": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "errorInvalidJsonPath": "Invalid JSONPath: {error}",
+  "@errorInvalidJsonPath": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "errorInvalidJwt": "Invalid JWT: must have 3 parts separated by dots",
+  "resultCount": "{count} results",
+  "@resultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matchCount": "{count} matches found",
+  "@matchCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyCount": "History (last {count})",
+  "@historyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readingTimeMinutes": "{count} min",
+  "@readingTimeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readingTimeLessThanMinute": "< 1 min",
+  "relativeAgo": "ago",
+  "relativeFromNow": "from now",
+  "relativeSeconds": "{count}s {suffix}",
+  "@relativeSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeMinutes": "{count}m {suffix}",
+  "@relativeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeHours": "{count}h {suffix}",
+  "@relativeHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeDays": "{count}d {suffix}",
+  "@relativeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeMonths": "{count}mo {suffix}",
+  "@relativeMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeYears": "{count}y {suffix}",
+  "@relativeYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "labelSizePx": "Size: {size}px",
+  "@labelSizePx": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "hintDateTimeInput": "Timestamp or date string (e.g. 1714000000, 2024-01-01T00:00:00Z)...",
+  "hintTextToConvert": "Enter text to convert...",
+  "hintTypeOrPasteText": "Type or paste text here...",
+  "hintTypeMarkdown": "Type Markdown here...",
+  "hintDiffOriginal": "Enter original text...",
+  "hintDiffModified": "Enter modified text...",
+  "hintTextToHash": "Enter text to hash...",
+  "hintQrInput": "Enter text or URL to encode...",
+  "hintHexColor": "#000000",
+  "errorInvalidDateTime": "Unable to parse the date/time input.",
+  "errorInvalidInput": "Invalid input",
+  "errorCannotDecode": "Cannot decode input",
+  "copiedToClipboard": "Copied to clipboard"
+}
