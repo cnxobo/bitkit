@@ -32,7 +32,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeNoToolsFound => 'No matching tools in this category';
 
   @override
-  String get homeNoToolsFoundDescription => 'Try another keyword, or clear the search to browse the full toolbox again.';
+  String get homeNoToolsFoundDescription =>
+      'Try another keyword, or clear the search to browse the full toolbox again.';
 
   @override
   String homeToolCount(int count) {
@@ -67,25 +68,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolJsonYaml => 'JSON ↔ YAML';
 
   @override
-  String get toolJsonYamlDesc => 'Convert structured data between JSON and YAML.';
+  String get toolJsonYamlDesc =>
+      'Convert structured data between JSON and YAML.';
 
   @override
   String get toolCodeExtractor => 'Code String Extractor';
 
   @override
-  String get toolCodeExtractorDesc => 'Extract JSON, SQL, or text from escaped code strings.';
+  String get toolCodeExtractorDesc =>
+      'Extract JSON, SQL, or text from escaped code strings.';
 
   @override
   String get toolDateTime => 'Date / Time';
 
   @override
-  String get toolDateTimeDesc => 'Parse timestamps and inspect common date formats.';
+  String get toolDateTimeDesc =>
+      'Parse timestamps and inspect common date formats.';
 
   @override
   String get toolNumberBase => 'Number Base';
 
   @override
-  String get toolNumberBaseDesc => 'Convert values across decimal, hex, octal, and binary.';
+  String get toolNumberBaseDesc =>
+      'Convert values across decimal, hex, octal, and binary.';
 
   @override
   String get toolHtmlEncoder => 'HTML Encode / Decode';
@@ -109,7 +114,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolJwtDecoder => 'JWT Decoder';
 
   @override
-  String get toolJwtDecoderDesc => 'Inspect token header, payload, and expiry state.';
+  String get toolJwtDecoderDesc =>
+      'Inspect token header, payload, and expiry state.';
 
   @override
   String get toolQrCode => 'QR Code Generator';
@@ -124,10 +130,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolJsonFormatterDesc => 'Pretty-print or minify JSON payloads.';
 
   @override
+  String get toolJsonExplorer => 'JSON Explorer';
+
+  @override
+  String get toolJsonExplorerDesc =>
+      'Browse JSON with Finder-style columns, search, JSONPath, and rich value insights.';
+
+  @override
   String get toolSqlFormatter => 'SQL Formatter';
 
   @override
-  String get toolSqlFormatterDesc => 'Format raw SQL into a more readable layout.';
+  String get toolSqlFormatterDesc =>
+      'Format raw SQL into a more readable layout.';
 
   @override
   String get toolXmlFormatter => 'XML Formatter';
@@ -139,67 +153,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolHashGenerator => 'Hash Generator';
 
   @override
-  String get toolHashGeneratorDesc => 'Generate common hashes from plain text input.';
+  String get toolHashGeneratorDesc =>
+      'Generate common hashes from plain text input.';
 
   @override
   String get toolLoremIpsum => 'Lorem Ipsum';
 
   @override
-  String get toolLoremIpsumDesc => 'Generate placeholder paragraphs for mock content.';
+  String get toolLoremIpsumDesc =>
+      'Generate placeholder paragraphs for mock content.';
 
   @override
   String get toolPasswordGenerator => 'Password Generator';
 
   @override
-  String get toolPasswordGeneratorDesc => 'Create strong passwords with adjustable rules.';
+  String get toolPasswordGeneratorDesc =>
+      'Create strong passwords with adjustable rules.';
 
   @override
   String get toolRegexTester => 'Regex Tester';
 
   @override
-  String get toolRegexTesterDesc => 'Test regular expressions against sample text.';
+  String get toolRegexTesterDesc =>
+      'Test regular expressions against sample text.';
 
   @override
   String get toolJsonPath => 'JSON Path';
 
   @override
-  String get toolJsonPathDesc => 'Query JSON documents with JSONPath expressions.';
+  String get toolJsonPathDesc =>
+      'Query JSON documents with JSONPath expressions.';
 
   @override
   String get toolMarkdownPreview => 'Markdown Preview';
 
   @override
-  String get toolMarkdownPreviewDesc => 'Write Markdown and preview the rendered result.';
+  String get toolMarkdownPreviewDesc =>
+      'Write Markdown and preview the rendered result.';
 
   @override
   String get toolDiffViewer => 'Text Diff';
 
   @override
-  String get toolDiffViewerDesc => 'Compare two text blocks and inspect changes.';
+  String get toolDiffViewerDesc =>
+      'Compare two text blocks and inspect changes.';
 
   @override
   String get toolCaseConverter => 'Case Converter';
 
   @override
-  String get toolCaseConverterDesc => 'Switch text between common naming conventions.';
+  String get toolCaseConverterDesc =>
+      'Switch text between common naming conventions.';
 
   @override
   String get toolTextCounter => 'Text Counter';
 
   @override
-  String get toolTextCounterDesc => 'Count characters, words, lines, and reading time.';
+  String get toolTextCounterDesc =>
+      'Count characters, words, lines, and reading time.';
 
   @override
   String get toolColorPicker => 'Color Picker';
 
   @override
-  String get toolColorPickerDesc => 'Pick a color and inspect multiple color values.';
+  String get toolColorPickerDesc =>
+      'Pick a color and inspect multiple color values.';
 
   @override
   String get toolMaterialPalette => 'Material Palette';
 
   @override
-  String get toolMaterialPaletteDesc => 'Browse Material color swatches and copy values.';
+  String get toolMaterialPaletteDesc =>
+      'Browse Material color swatches and copy values.';
 
   @override
   String get homeBrowseAll => 'Browse all tools';
@@ -217,7 +242,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSidebarTitle => 'Toolbox';
 
   @override
-  String get homeSidebarSubtitle => '23 tools across 7 categories';
+  String get homeSidebarSubtitle => '24 tools across 7 categories';
 
   @override
   String get actionCopy => 'Copy';
@@ -262,7 +287,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTheme => 'Theme';
 
   @override
-  String get settingsThemeDescription => 'Choose how BitKit follows light and dark appearance.';
+  String get settingsThemeDescription =>
+      'Choose how BitKit follows light and dark appearance.';
 
   @override
   String get settingsThemeLight => 'Light';
@@ -277,7 +303,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguage => 'Language';
 
   @override
-  String get settingsLanguageDescription => 'Use the system language or force a specific interface language.';
+  String get settingsLanguageDescription =>
+      'Use the system language or force a specific interface language.';
 
   @override
   String get settingsLanguageSystem => 'System';
@@ -292,13 +319,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAbout => 'About';
 
   @override
-  String get settingsAboutDescription => 'BitKit is a local-first toolbox for common developer tasks.';
+  String get settingsAboutDescription =>
+      'BitKit is a local-first toolbox for common developer tasks.';
 
   @override
   String get settingsVersion => 'Version 1.0.0';
 
   @override
-  String get settingsCoverage => '23 tools · 7 categories · 2 languages';
+  String get settingsCoverage => '24 tools · 7 categories · 2 languages';
 
   @override
   String settingsCurrentTheme(String value) {
@@ -317,7 +345,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsClipboard => 'Clipboard';
 
   @override
-  String get settingsClipboardDescription => 'When BitKit returns to the foreground, it can inspect clipboard text and route you to a matching tool.';
+  String get settingsClipboardDescription =>
+      'When BitKit returns to the foreground, it can inspect clipboard text and route you to a matching tool.';
 
   @override
   String get settingsClipboardEnabled => 'Clipboard suggestions enabled';
@@ -326,7 +355,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsClipboardDisabled => 'Clipboard suggestions disabled';
 
   @override
-  String get settingsClipboardBehavior => 'Only high-confidence content opens directly. Ambiguous content stays on the home page as a recommendation.';
+  String get settingsClipboardBehavior =>
+      'Only high-confidence content opens directly. Ambiguous content stays on the home page as a recommendation.';
 
   @override
   String get clipboardSuggestionTitle => 'Recommended from clipboard';
@@ -368,13 +398,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clipboardDetectedUrl => 'Detected a URL';
 
   @override
-  String get clipboardDetectedCodeString => 'Detected an escaped or concatenated code string';
+  String get clipboardDetectedCodeString =>
+      'Detected an escaped or concatenated code string';
 
   @override
   String get extractorSourceLabel => 'Code String Input';
 
   @override
-  String get extractorSourceHint => 'Paste code strings, escaped JSON, or SQL snippets here...';
+  String get extractorSourceHint =>
+      'Paste code strings, escaped JSON, or SQL snippets here...';
 
   @override
   String get extractorOutputLabel => 'Extracted Output';
@@ -427,6 +459,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelJson => 'JSON';
 
   @override
+  String get labelJsonPath => 'JSONPath';
+
+  @override
   String get labelYaml => 'YAML';
 
   @override
@@ -475,7 +510,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hintRegexTestString => 'Enter test string...';
 
   @override
-  String get hintJsonPathExpression => 'Enter JSONPath expression (e.g. \$.store.book[*].author)...';
+  String get hintJsonPathExpression =>
+      'Enter JSONPath expression (e.g. \$.store.book[*].author)...';
 
   @override
   String get labelPattern => 'Pattern';
@@ -667,13 +703,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get messageNoMatchesFound => 'No matches found.';
 
   @override
-  String get messageRegexPreviewPlaceholder => 'Test string will appear here...';
+  String get messageRegexPreviewPlaceholder =>
+      'Test string will appear here...';
 
   @override
   String get messagePreviewWillAppear => 'Preview will appear here...';
 
   @override
-  String get messageStartWithClassicLorem => 'Start with \"Lorem ipsum dolor sit amet...\"';
+  String get messageStartWithClassicLorem =>
+      'Start with \"Lorem ipsum dolor sit amet...\"';
 
   @override
   String get messageEnterTextToGenerateQr => 'Enter text to generate QR code';
@@ -689,7 +727,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get errorInvalidJwt => 'Invalid JWT: must have 3 parts separated by dots';
+  String get errorInvalidJwt =>
+      'Invalid JWT: must have 3 parts separated by dots';
 
   @override
   String resultCount(int count) {
@@ -756,7 +795,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hintDateTimeInput => 'Timestamp or date string (e.g. 1714000000, 2024-01-01T00:00:00Z)...';
+  String get hintDateTimeInput =>
+      'Timestamp or date string (e.g. 1714000000, 2024-01-01T00:00:00Z)...';
 
   @override
   String get hintTextToConvert => 'Enter text to convert...';
@@ -793,4 +833,99 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copiedToClipboard => 'Copied to clipboard';
+
+  @override
+  String get jsonExplorerInputTitle => 'Start with JSON';
+
+  @override
+  String get jsonExplorerInputDescription =>
+      'Paste a JSON document, open a local JSON file, or load the sample to begin exploring.';
+
+  @override
+  String get jsonExplorerOpenFile => 'Open file';
+
+  @override
+  String get jsonExplorerChangeJson => 'Change JSON';
+
+  @override
+  String get jsonExplorerBrowse => 'Browse';
+
+  @override
+  String get jsonExplorerDetails => 'Details';
+
+  @override
+  String get jsonExplorerParse => 'Parse';
+
+  @override
+  String get jsonExplorerSample => 'Sample';
+
+  @override
+  String get jsonExplorerParsing => 'Parsing JSON...';
+
+  @override
+  String get jsonExplorerParsed => 'JSON parsed';
+
+  @override
+  String jsonExplorerStats(int nodes, int objects, int arrays, int depth) {
+    return '$nodes nodes · $objects objects · $arrays arrays · depth $depth';
+  }
+
+  @override
+  String get jsonExplorerSearchHint => 'Search key, path, or value...';
+
+  @override
+  String get jsonExplorerCopyPath => 'Copy path';
+
+  @override
+  String get jsonExplorerCopyValue => 'Copy value';
+
+  @override
+  String get jsonExplorerCopyFormatted => 'Copy formatted';
+
+  @override
+  String get jsonExplorerExpandStringJson => 'Expand JSON string';
+
+  @override
+  String get jsonExplorerOpenUrl => 'Open URL';
+
+  @override
+  String get jsonExplorerPreviewImage => 'Preview image';
+
+  @override
+  String get jsonExplorerImageLoadFailed => 'Image preview failed.';
+
+  @override
+  String get jsonExplorerLargeInputNotice =>
+      'Large input detected. Parsing may take a few seconds.';
+
+  @override
+  String get jsonExplorerEmptyFile => 'The selected file is empty.';
+
+  @override
+  String jsonExplorerLoadedFile(String name, String size) {
+    return 'Loaded $name ($size)';
+  }
+
+  @override
+  String jsonExplorerFileReadError(Object error) {
+    return 'Could not read file: $error';
+  }
+
+  @override
+  String get jsonExplorerLargeStringJsonTitle => 'Large JSON string';
+
+  @override
+  String get jsonExplorerLargeStringJsonMessage =>
+      'This string is over 1 MB. Expanding it may take a few seconds.';
+
+  @override
+  String get jsonExplorerParsedStringColumn => 'Parsed string';
+
+  @override
+  String jsonExplorerResultsLimited(int count) {
+    return 'Showing first $count results.';
+  }
+
+  @override
+  String get jsonExplorerCannotOpenUrl => 'Could not open URL.';
 }

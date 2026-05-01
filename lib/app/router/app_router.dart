@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:bitkit/app/home/home_page.dart';
 import 'package:bitkit/app/router/app_shell.dart';
 import 'package:bitkit/app/settings/settings_page.dart';
+import 'package:bitkit/features/formatters/json_explorer/json_explorer_page.dart';
 import 'package:bitkit/features/formatters/json_formatter/json_formatter_page.dart';
 import 'package:bitkit/features/formatters/sql_formatter/sql_formatter_page.dart';
 import 'package:bitkit/features/formatters/xml_formatter/xml_formatter_page.dart';
@@ -86,6 +87,13 @@ final appRouter = GoRouter(
           path: '/formatters/json',
           builder:
               (_, state) => JsonFormatterPage(
+                initialInput: state.uri.queryParameters['prefill'],
+              ),
+        ),
+        GoRoute(
+          path: '/formatters/json-explorer',
+          builder:
+              (_, state) => JsonExplorerPage(
                 initialInput: state.uri.queryParameters['prefill'],
               ),
         ),

@@ -112,9 +112,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     l10n,
                     clipboardSuggestion.primaryTool,
                   ),
-                  onOpen:
-                      () =>
-                          context.go(clipboardSuggestion.primaryTool.routePath),
+                  onOpen: () => context.go(clipboardSuggestion.routeLocation),
                   onDismiss: () {
                     ref.read(clipboardSuggestionProvider).dismissSuggestion();
                   },

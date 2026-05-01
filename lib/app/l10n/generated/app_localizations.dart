@@ -62,7 +62,8 @@ import 'app_localizations_zh.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,17 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('zh')
+    Locale('zh'),
   ];
 
   /// No description provided for @appName.
@@ -317,6 +320,18 @@ abstract class AppLocalizations {
   /// **'Pretty-print or minify JSON payloads.'**
   String get toolJsonFormatterDesc;
 
+  /// No description provided for @toolJsonExplorer.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON Explorer'**
+  String get toolJsonExplorer;
+
+  /// No description provided for @toolJsonExplorerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse JSON with Finder-style columns, search, JSONPath, and rich value insights.'**
+  String get toolJsonExplorerDesc;
+
   /// No description provided for @toolSqlFormatter.
   ///
   /// In en, this message translates to:
@@ -506,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeSidebarSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'23 tools across 7 categories'**
+  /// **'24 tools across 7 categories'**
   String get homeSidebarSubtitle;
 
   /// No description provided for @actionCopy.
@@ -668,7 +683,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCoverage.
   ///
   /// In en, this message translates to:
-  /// **'23 tools · 7 categories · 2 languages'**
+  /// **'24 tools · 7 categories · 2 languages'**
   String get settingsCoverage;
 
   /// No description provided for @settingsCurrentTheme.
@@ -910,6 +925,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'JSON'**
   String get labelJson;
+
+  /// No description provided for @labelJsonPath.
+  ///
+  /// In en, this message translates to:
+  /// **'JSONPath'**
+  String get labelJsonPath;
 
   /// No description provided for @labelYaml.
   ///
@@ -1594,9 +1615,178 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copied to clipboard'**
   String get copiedToClipboard;
+
+  /// No description provided for @jsonExplorerInputTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with JSON'**
+  String get jsonExplorerInputTitle;
+
+  /// No description provided for @jsonExplorerInputDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a JSON document, open a local JSON file, or load the sample to begin exploring.'**
+  String get jsonExplorerInputDescription;
+
+  /// No description provided for @jsonExplorerOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open file'**
+  String get jsonExplorerOpenFile;
+
+  /// No description provided for @jsonExplorerChangeJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Change JSON'**
+  String get jsonExplorerChangeJson;
+
+  /// No description provided for @jsonExplorerBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse'**
+  String get jsonExplorerBrowse;
+
+  /// No description provided for @jsonExplorerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get jsonExplorerDetails;
+
+  /// No description provided for @jsonExplorerParse.
+  ///
+  /// In en, this message translates to:
+  /// **'Parse'**
+  String get jsonExplorerParse;
+
+  /// No description provided for @jsonExplorerSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample'**
+  String get jsonExplorerSample;
+
+  /// No description provided for @jsonExplorerParsing.
+  ///
+  /// In en, this message translates to:
+  /// **'Parsing JSON...'**
+  String get jsonExplorerParsing;
+
+  /// No description provided for @jsonExplorerParsed.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON parsed'**
+  String get jsonExplorerParsed;
+
+  /// No description provided for @jsonExplorerStats.
+  ///
+  /// In en, this message translates to:
+  /// **'{nodes} nodes · {objects} objects · {arrays} arrays · depth {depth}'**
+  String jsonExplorerStats(int nodes, int objects, int arrays, int depth);
+
+  /// No description provided for @jsonExplorerSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search key, path, or value...'**
+  String get jsonExplorerSearchHint;
+
+  /// No description provided for @jsonExplorerCopyPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy path'**
+  String get jsonExplorerCopyPath;
+
+  /// No description provided for @jsonExplorerCopyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy value'**
+  String get jsonExplorerCopyValue;
+
+  /// No description provided for @jsonExplorerCopyFormatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy formatted'**
+  String get jsonExplorerCopyFormatted;
+
+  /// No description provided for @jsonExplorerExpandStringJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand JSON string'**
+  String get jsonExplorerExpandStringJson;
+
+  /// No description provided for @jsonExplorerOpenUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Open URL'**
+  String get jsonExplorerOpenUrl;
+
+  /// No description provided for @jsonExplorerPreviewImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview image'**
+  String get jsonExplorerPreviewImage;
+
+  /// No description provided for @jsonExplorerImageLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Image preview failed.'**
+  String get jsonExplorerImageLoadFailed;
+
+  /// No description provided for @jsonExplorerLargeInputNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Large input detected. Parsing may take a few seconds.'**
+  String get jsonExplorerLargeInputNotice;
+
+  /// No description provided for @jsonExplorerEmptyFile.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file is empty.'**
+  String get jsonExplorerEmptyFile;
+
+  /// No description provided for @jsonExplorerLoadedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded {name} ({size})'**
+  String jsonExplorerLoadedFile(String name, String size);
+
+  /// No description provided for @jsonExplorerFileReadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read file: {error}'**
+  String jsonExplorerFileReadError(Object error);
+
+  /// No description provided for @jsonExplorerLargeStringJsonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Large JSON string'**
+  String get jsonExplorerLargeStringJsonTitle;
+
+  /// No description provided for @jsonExplorerLargeStringJsonMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This string is over 1 MB. Expanding it may take a few seconds.'**
+  String get jsonExplorerLargeStringJsonMessage;
+
+  /// No description provided for @jsonExplorerParsedStringColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Parsed string'**
+  String get jsonExplorerParsedStringColumn;
+
+  /// No description provided for @jsonExplorerResultsLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing first {count} results.'**
+  String jsonExplorerResultsLimited(int count);
+
+  /// No description provided for @jsonExplorerCannotOpenUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open URL.'**
+  String get jsonExplorerCannotOpenUrl;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1605,25 +1795,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'zh': return AppLocalizationsZh();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

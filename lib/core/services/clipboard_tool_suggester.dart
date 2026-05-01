@@ -98,9 +98,9 @@ class ClipboardToolSuggester {
 
     if (_looksLikeJson(input)) {
       return const ClipboardToolMatch.suggest(
-        toolId: 'json_formatter',
+        toolId: 'json_explorer',
         reason: ClipboardMatchReason.json,
-        alternatives: ['json_yaml', 'json_path'],
+        alternatives: ['json_formatter', 'json_yaml', 'json_path'],
       );
     }
 

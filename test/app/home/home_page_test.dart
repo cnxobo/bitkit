@@ -29,6 +29,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('JSON ↔ YAML'), findsOneWidget);
+    expect(find.text('JSON Explorer'), findsOneWidget);
     expect(find.text('Date / Time'), findsNothing);
   });
 

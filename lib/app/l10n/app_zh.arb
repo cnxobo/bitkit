@@ -51,6 +51,8 @@
   "toolQrCodeDesc": "根据文本或链接生成二维码。",
   "toolJsonFormatter": "JSON 格式化",
   "toolJsonFormatterDesc": "格式化或压缩 JSON 数据。",
+  "toolJsonExplorer": "JSON Explorer",
+  "toolJsonExplorerDesc": "用 Finder 式分栏、搜索、JSONPath 和类型识别浏览 JSON。",
   "toolSqlFormatter": "SQL 格式化",
   "toolSqlFormatterDesc": "将原始 SQL 排版为更易读的结构。",
   "toolXmlFormatter": "XML 格式化",
@@ -82,7 +84,7 @@
   "homeOpenTool": "打开工具",
   "homeFiltered": "已筛选",
   "homeSidebarTitle": "工具箱",
-  "homeSidebarSubtitle": "23 个工具，覆盖 7 个分类",
+  "homeSidebarSubtitle": "24 个工具，覆盖 7 个分类",
   "actionCopy": "复制",
   "actionPaste": "粘贴",
   "actionClear": "清空",
@@ -109,7 +111,7 @@
   "settingsAbout": "关于",
   "settingsAboutDescription": "BitKit 是一个面向常见开发任务的本地优先工具箱。",
   "settingsVersion": "版本 1.0.0",
-  "settingsCoverage": "23 个工具 · 7 个分类 · 2 种语言",
+  "settingsCoverage": "24 个工具 · 7 个分类 · 2 种语言",
   "settingsCurrentTheme": "当前主题：{value}",
   "@settingsCurrentTheme": {
     "placeholders": {
@@ -171,6 +173,7 @@
     }
   },
   "labelJson": "JSON",
+  "labelJsonPath": "JSONPath",
   "labelYaml": "YAML",
   "labelBase64": "Base64",
   "labelHtmlEntities": "HTML 实体",
@@ -394,4 +397,57 @@
   "errorInvalidInput": "输入无效",
   "errorCannotDecode": "无法解码输入",
   "copiedToClipboard": "已复制到剪贴板"
+  ,
+  "jsonExplorerInputTitle": "从 JSON 开始",
+  "jsonExplorerInputDescription": "粘贴 JSON 文档、打开本地 JSON 文件，或载入示例后开始导览。",
+  "jsonExplorerOpenFile": "打开文件",
+  "jsonExplorerChangeJson": "更换 JSON",
+  "jsonExplorerBrowse": "浏览",
+  "jsonExplorerDetails": "详情",
+  "jsonExplorerParse": "解析",
+  "jsonExplorerSample": "示例",
+  "jsonExplorerParsing": "正在解析 JSON...",
+  "jsonExplorerParsed": "JSON 已解析",
+  "jsonExplorerStats": "{nodes} 个节点 · {objects} 个对象 · {arrays} 个数组 · 深度 {depth}",
+  "@jsonExplorerStats": {
+    "placeholders": {
+      "nodes": { "type": "int" },
+      "objects": { "type": "int" },
+      "arrays": { "type": "int" },
+      "depth": { "type": "int" }
+    }
+  },
+  "jsonExplorerSearchHint": "搜索 key、路径或值...",
+  "jsonExplorerCopyPath": "复制路径",
+  "jsonExplorerCopyValue": "复制值",
+  "jsonExplorerCopyFormatted": "复制格式化 JSON",
+  "jsonExplorerExpandStringJson": "展开 JSON 字符串",
+  "jsonExplorerOpenUrl": "打开 URL",
+  "jsonExplorerPreviewImage": "预览图片",
+  "jsonExplorerImageLoadFailed": "图片预览失败。",
+  "jsonExplorerLargeInputNotice": "检测到大输入，解析可能需要几秒。",
+  "jsonExplorerEmptyFile": "所选文件为空。",
+  "jsonExplorerLoadedFile": "已载入 {name}（{size}）",
+  "@jsonExplorerLoadedFile": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "size": { "type": "String" }
+    }
+  },
+  "jsonExplorerFileReadError": "无法读取文件：{error}",
+  "@jsonExplorerFileReadError": {
+    "placeholders": {
+      "error": { "type": "Object" }
+    }
+  },
+  "jsonExplorerLargeStringJsonTitle": "较大的 JSON 字符串",
+  "jsonExplorerLargeStringJsonMessage": "这个字符串超过 1 MB，展开可能需要几秒。",
+  "jsonExplorerParsedStringColumn": "解析后的字符串",
+  "jsonExplorerResultsLimited": "仅显示前 {count} 个结果。",
+  "@jsonExplorerResultsLimited": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "jsonExplorerCannotOpenUrl": "无法打开 URL。"
 }

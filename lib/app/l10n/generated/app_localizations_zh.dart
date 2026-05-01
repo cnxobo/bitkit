@@ -124,6 +124,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get toolJsonFormatterDesc => '格式化或压缩 JSON 数据。';
 
   @override
+  String get toolJsonExplorer => 'JSON Explorer';
+
+  @override
+  String get toolJsonExplorerDesc => '用 Finder 式分栏、搜索、JSONPath 和类型识别浏览 JSON。';
+
+  @override
   String get toolSqlFormatter => 'SQL 格式化';
 
   @override
@@ -217,7 +223,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeSidebarTitle => '工具箱';
 
   @override
-  String get homeSidebarSubtitle => '23 个工具，覆盖 7 个分类';
+  String get homeSidebarSubtitle => '24 个工具，覆盖 7 个分类';
 
   @override
   String get actionCopy => '复制';
@@ -298,7 +304,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsVersion => '版本 1.0.0';
 
   @override
-  String get settingsCoverage => '23 个工具 · 7 个分类 · 2 种语言';
+  String get settingsCoverage => '24 个工具 · 7 个分类 · 2 种语言';
 
   @override
   String settingsCurrentTheme(String value) {
@@ -317,7 +323,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsClipboard => '剪贴板';
 
   @override
-  String get settingsClipboardDescription => '当 BitKit 回到前台时，可以检查剪贴板文本并跳转或推荐匹配的工具。';
+  String get settingsClipboardDescription =>
+      '当 BitKit 回到前台时，可以检查剪贴板文本并跳转或推荐匹配的工具。';
 
   @override
   String get settingsClipboardEnabled => '已启用剪贴板推荐';
@@ -427,6 +434,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labelJson => 'JSON';
 
   @override
+  String get labelJsonPath => 'JSONPath';
+
+  @override
   String get labelYaml => 'YAML';
 
   @override
@@ -475,7 +485,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hintRegexTestString => '输入待测试文本...';
 
   @override
-  String get hintJsonPathExpression => '输入 JSONPath 表达式，例如 \$.store.book[*].author ...';
+  String get hintJsonPathExpression =>
+      '输入 JSONPath 表达式，例如 \$.store.book[*].author ...';
 
   @override
   String get labelPattern => '表达式';
@@ -673,7 +684,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get messagePreviewWillAppear => '预览会显示在这里...';
 
   @override
-  String get messageStartWithClassicLorem => '以“Lorem ipsum dolor sit amet...”开头';
+  String get messageStartWithClassicLorem =>
+      '以“Lorem ipsum dolor sit amet...”开头';
 
   @override
   String get messageEnterTextToGenerateQr => '输入文本后生成二维码';
@@ -756,7 +768,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get hintDateTimeInput => '输入时间戳或日期字符串，例如 1714000000、2024-01-01T00:00:00Z ...';
+  String get hintDateTimeInput =>
+      '输入时间戳或日期字符串，例如 1714000000、2024-01-01T00:00:00Z ...';
 
   @override
   String get hintTextToConvert => '输入要转换的文本...';
@@ -793,4 +806,97 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get copiedToClipboard => '已复制到剪贴板';
+
+  @override
+  String get jsonExplorerInputTitle => '从 JSON 开始';
+
+  @override
+  String get jsonExplorerInputDescription =>
+      '粘贴 JSON 文档、打开本地 JSON 文件，或载入示例后开始导览。';
+
+  @override
+  String get jsonExplorerOpenFile => '打开文件';
+
+  @override
+  String get jsonExplorerChangeJson => '更换 JSON';
+
+  @override
+  String get jsonExplorerBrowse => '浏览';
+
+  @override
+  String get jsonExplorerDetails => '详情';
+
+  @override
+  String get jsonExplorerParse => '解析';
+
+  @override
+  String get jsonExplorerSample => '示例';
+
+  @override
+  String get jsonExplorerParsing => '正在解析 JSON...';
+
+  @override
+  String get jsonExplorerParsed => 'JSON 已解析';
+
+  @override
+  String jsonExplorerStats(int nodes, int objects, int arrays, int depth) {
+    return '$nodes 个节点 · $objects 个对象 · $arrays 个数组 · 深度 $depth';
+  }
+
+  @override
+  String get jsonExplorerSearchHint => '搜索 key、路径或值...';
+
+  @override
+  String get jsonExplorerCopyPath => '复制路径';
+
+  @override
+  String get jsonExplorerCopyValue => '复制值';
+
+  @override
+  String get jsonExplorerCopyFormatted => '复制格式化 JSON';
+
+  @override
+  String get jsonExplorerExpandStringJson => '展开 JSON 字符串';
+
+  @override
+  String get jsonExplorerOpenUrl => '打开 URL';
+
+  @override
+  String get jsonExplorerPreviewImage => '预览图片';
+
+  @override
+  String get jsonExplorerImageLoadFailed => '图片预览失败。';
+
+  @override
+  String get jsonExplorerLargeInputNotice => '检测到大输入，解析可能需要几秒。';
+
+  @override
+  String get jsonExplorerEmptyFile => '所选文件为空。';
+
+  @override
+  String jsonExplorerLoadedFile(String name, String size) {
+    return '已载入 $name（$size）';
+  }
+
+  @override
+  String jsonExplorerFileReadError(Object error) {
+    return '无法读取文件：$error';
+  }
+
+  @override
+  String get jsonExplorerLargeStringJsonTitle => '较大的 JSON 字符串';
+
+  @override
+  String get jsonExplorerLargeStringJsonMessage => '这个字符串超过 1 MB，展开可能需要几秒。';
+
+  @override
+  String get jsonExplorerParsedStringColumn => '解析后的字符串';
+
+  @override
+  String jsonExplorerResultsLimited(int count) {
+    return '仅显示前 $count 个结果。';
+  }
+
+  @override
+  String get jsonExplorerCannotOpenUrl => '无法打开 URL。';
 }

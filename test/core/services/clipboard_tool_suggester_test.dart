@@ -24,8 +24,11 @@ void main() {
       final match = suggester.analyze(json);
 
       expect(match.type, ClipboardMatchType.suggest);
-      expect(match.primaryToolId, 'json_formatter');
-      expect(match.alternativeToolIds, containsAll(['json_yaml', 'json_path']));
+      expect(match.primaryToolId, 'json_explorer');
+      expect(
+        match.alternativeToolIds,
+        containsAll(['json_formatter', 'json_yaml', 'json_path']),
+      );
       expect(match.reason, ClipboardMatchReason.json);
     });
 

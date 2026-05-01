@@ -107,6 +107,9 @@ class JsonExplorerService {
   const JsonExplorerService();
 
   Future<JsonExplorerParseResult> parseAsync(String input) {
+    if (input.length < 64 * 1024) {
+      return SynchronousFuture(parseJsonExplorerSync(input));
+    }
     return compute(parseJsonExplorerSync, input);
   }
 
@@ -247,7 +250,10 @@ class JsonExplorerService {
       );
     }
     if (value is! String) {
-      return JsonExplorerInsight(label: typeLabel(value), kind: JsonExplorerInsightKind.text);
+      return JsonExplorerInsight(
+        label: typeLabel(value),
+        kind: JsonExplorerInsightKind.text,
+      );
     }
 
     if (looksLikeStringifiedJson(value)) {
@@ -268,7 +274,9 @@ class JsonExplorerService {
 
     final parsedDate = DateTime.tryParse(trimmed);
     if (parsedDate != null &&
-        (trimmed.contains('-') || trimmed.contains('T') || trimmed.contains(':'))) {
+        (trimmed.contains('-') ||
+            trimmed.contains('T') ||
+            trimmed.contains(':'))) {
       return JsonExplorerInsight(
         kind: JsonExplorerInsightKind.dateTime,
         label: 'date/time',
@@ -282,13 +290,19 @@ class JsonExplorerService {
         uri.host.isNotEmpty) {
       final image = _looksLikeImageUrl(uri.path);
       return JsonExplorerInsight(
-        kind: image ? JsonExplorerInsightKind.imageUrl : JsonExplorerInsightKind.url,
+        kind:
+            image
+                ? JsonExplorerInsightKind.imageUrl
+                : JsonExplorerInsightKind.url,
         label: image ? 'image URL' : 'URL',
         detail: trimmed,
       );
     }
 
-    return const JsonExplorerInsight(kind: JsonExplorerInsightKind.text, label: 'string');
+    return const JsonExplorerInsight(
+      kind: JsonExplorerInsightKind.text,
+      label: 'string',
+    );
   }
 }
 
@@ -350,7 +364,9 @@ String _pathSegment(Object segment) {
   return "['$escaped']";
 }
 
-List<JsonExplorerSearchResult> _searchJsonExplorerSync(Map<String, Object?> args) {
+List<JsonExplorerSearchResult> _searchJsonExplorerSync(
+  Map<String, Object?> args,
+) {
   final input = args['input']! as String;
   final query = (args['query']! as String).trim().toLowerCase();
   final limit = args['limit']! as int;
@@ -401,10 +417,17 @@ void _visitForSearch(
     }
   } else if (value is List) {
     for (var index = 0; index < value.length; index++) {
-      _visitForSearch(value[index], [...pathSegments, index], query, limit, results);
+      _visitForSearch(
+        value[index],
+        [...pathSegments, index],
+        query,
+        limit,
+        results,
+      );
       if (results.length >= limit) return;
     }
-  } else if (value is String && value.length <= jsonExplorerStringJsonSoftLimit) {
+  } else if (value is String &&
+      value.length <= jsonExplorerStringJsonSoftLimit) {
     final parsed = _tryParseStringJson(value);
     if (parsed != null) {
       _visitParsedStringForSearch(
@@ -431,9 +454,11 @@ void _visitParsedStringForSearch(
 
   final virtualPath =
       '${jsonExplorerPath(realPathSegments)} -> parsed ${jsonExplorerPath(parsedSegments)}';
-  final key = parsedSegments.isEmpty ? 'parsed' : parsedSegments.last.toString();
+  final key =
+      parsedSegments.isEmpty ? 'parsed' : parsedSegments.last.toString();
   final preview = jsonExplorerPreview(value);
-  final haystack = '$virtualPath $key $preview ${typeLabel(value)}'.toLowerCase();
+  final haystack =
+      '$virtualPath $key $preview ${typeLabel(value)}'.toLowerCase();
   if (haystack.contains(query)) {
     results.add(
       JsonExplorerSearchResult(

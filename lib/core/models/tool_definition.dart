@@ -124,6 +124,14 @@ const allTools = <ToolDefinition>[
     routePath: '/formatters/json',
   ),
   ToolDefinition(
+    id: 'json_explorer',
+    nameL10nKey: 'toolJsonExplorer',
+    descriptionL10nKey: 'toolJsonExplorerDesc',
+    icon: Icons.view_column_outlined,
+    category: ToolCategory.formatters,
+    routePath: '/formatters/json-explorer',
+  ),
+  ToolDefinition(
     id: 'sql_formatter',
     nameL10nKey: 'toolSqlFormatter',
     descriptionL10nKey: 'toolSqlFormatterDesc',

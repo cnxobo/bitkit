@@ -51,6 +51,8 @@
   "toolQrCodeDesc": "Generate QR codes from text or links.",
   "toolJsonFormatter": "JSON Formatter",
   "toolJsonFormatterDesc": "Pretty-print or minify JSON payloads.",
+  "toolJsonExplorer": "JSON Explorer",
+  "toolJsonExplorerDesc": "Browse JSON with Finder-style columns, search, JSONPath, and rich value insights.",
   "toolSqlFormatter": "SQL Formatter",
   "toolSqlFormatterDesc": "Format raw SQL into a more readable layout.",
   "toolXmlFormatter": "XML Formatter",
@@ -82,7 +84,7 @@
   "homeOpenTool": "Open tool",
   "homeFiltered": "Filtered",
   "homeSidebarTitle": "Toolbox",
-  "homeSidebarSubtitle": "23 tools across 7 categories",
+  "homeSidebarSubtitle": "24 tools across 7 categories",
   "actionCopy": "Copy",
   "actionPaste": "Paste",
   "actionClear": "Clear",
@@ -109,7 +111,7 @@
   "settingsAbout": "About",
   "settingsAboutDescription": "BitKit is a local-first toolbox for common developer tasks.",
   "settingsVersion": "Version 1.0.0",
-  "settingsCoverage": "23 tools · 7 categories · 2 languages",
+  "settingsCoverage": "24 tools · 7 categories · 2 languages",
   "settingsCurrentTheme": "Current theme: {value}",
   "@settingsCurrentTheme": {
     "placeholders": {
@@ -171,6 +173,7 @@
     }
   },
   "labelJson": "JSON",
+  "labelJsonPath": "JSONPath",
   "labelYaml": "YAML",
   "labelBase64": "Base64",
   "labelHtmlEntities": "HTML Entities",
@@ -394,4 +397,57 @@
   "errorInvalidInput": "Invalid input",
   "errorCannotDecode": "Cannot decode input",
   "copiedToClipboard": "Copied to clipboard"
+  ,
+  "jsonExplorerInputTitle": "Start with JSON",
+  "jsonExplorerInputDescription": "Paste a JSON document, open a local JSON file, or load the sample to begin exploring.",
+  "jsonExplorerOpenFile": "Open file",
+  "jsonExplorerChangeJson": "Change JSON",
+  "jsonExplorerBrowse": "Browse",
+  "jsonExplorerDetails": "Details",
+  "jsonExplorerParse": "Parse",
+  "jsonExplorerSample": "Sample",
+  "jsonExplorerParsing": "Parsing JSON...",
+  "jsonExplorerParsed": "JSON parsed",
+  "jsonExplorerStats": "{nodes} nodes · {objects} objects · {arrays} arrays · depth {depth}",
+  "@jsonExplorerStats": {
+    "placeholders": {
+      "nodes": { "type": "int" },
+      "objects": { "type": "int" },
+      "arrays": { "type": "int" },
+      "depth": { "type": "int" }
+    }
+  },
+  "jsonExplorerSearchHint": "Search key, path, or value...",
+  "jsonExplorerCopyPath": "Copy path",
+  "jsonExplorerCopyValue": "Copy value",
+  "jsonExplorerCopyFormatted": "Copy formatted",
+  "jsonExplorerExpandStringJson": "Expand JSON string",
+  "jsonExplorerOpenUrl": "Open URL",
+  "jsonExplorerPreviewImage": "Preview image",
+  "jsonExplorerImageLoadFailed": "Image preview failed.",
+  "jsonExplorerLargeInputNotice": "Large input detected. Parsing may take a few seconds.",
+  "jsonExplorerEmptyFile": "The selected file is empty.",
+  "jsonExplorerLoadedFile": "Loaded {name} ({size})",
+  "@jsonExplorerLoadedFile": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "size": { "type": "String" }
+    }
+  },
+  "jsonExplorerFileReadError": "Could not read file: {error}",
+  "@jsonExplorerFileReadError": {
+    "placeholders": {
+      "error": { "type": "Object" }
+    }
+  },
+  "jsonExplorerLargeStringJsonTitle": "Large JSON string",
+  "jsonExplorerLargeStringJsonMessage": "This string is over 1 MB. Expanding it may take a few seconds.",
+  "jsonExplorerParsedStringColumn": "Parsed string",
+  "jsonExplorerResultsLimited": "Showing first {count} results.",
+  "@jsonExplorerResultsLimited": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "jsonExplorerCannotOpenUrl": "Could not open URL."
 }

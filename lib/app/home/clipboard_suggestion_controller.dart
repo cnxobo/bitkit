@@ -52,6 +52,7 @@ class ClipboardSuggestionController extends ChangeNotifier {
                   .whereType<ToolDefinition>()
                   .toList(),
           reason: match.reason!,
+          routeLocation: _suggestLocation(tool, match, normalized),
         );
         notifyListeners();
         if (currentRouteLocation != '/') {
@@ -77,7 +78,23 @@ class ClipboardSuggestionController extends ChangeNotifier {
     ClipboardToolMatch match,
     String clipboardText,
   ) {
-    if (match.reason != ClipboardMatchReason.jwt) {
+    if (match.reason != ClipboardMatchReason.jwt &&
+        match.reason != ClipboardMatchReason.json) {
+      return tool.routePath;
+    }
+
+    return Uri(
+      path: tool.routePath,
+      queryParameters: {'prefill': clipboardText},
+    ).toString();
+  }
+
+  String _suggestLocation(
+    ToolDefinition tool,
+    ClipboardToolMatch match,
+    String clipboardText,
+  ) {
+    if (match.reason != ClipboardMatchReason.json) {
       return tool.routePath;
     }
 
@@ -98,10 +115,12 @@ class ClipboardToolSuggestion {
   final ToolDefinition primaryTool;
   final List<ToolDefinition> alternatives;
   final ClipboardMatchReason reason;
+  final String routeLocation;
 
   const ClipboardToolSuggestion({
     required this.primaryTool,
     required this.alternatives,
     required this.reason,
+    required this.routeLocation,
   });
 }
