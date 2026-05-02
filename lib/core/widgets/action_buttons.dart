@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
+import 'package:bitkit/core/utils/app_feedback.dart';
 import 'package:bitkit/core/utils/clipboard_helper.dart';
 
 class ActionButton extends StatelessWidget {
@@ -7,6 +9,7 @@ class ActionButton extends StatelessWidget {
   final String tooltip;
   final VoidCallback onPressed;
   final Color? color;
+  final String? shortcutLabel;
 
   const ActionButton({
     super.key,
@@ -14,19 +17,25 @@ class ActionButton extends StatelessWidget {
     required this.tooltip,
     required this.onPressed,
     this.color,
+    this.shortcutLabel,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final effectiveTooltip =
+        shortcutLabel == null ? tooltip : '$tooltip ($shortcutLabel)';
     return IconButton.outlined(
       icon: Icon(icon, size: 20),
-      tooltip: tooltip,
+      tooltip: effectiveTooltip,
       onPressed: onPressed,
       color: color ?? theme.colorScheme.onSurface,
       style: IconButton.styleFrom(
-        fixedSize: const Size(42, 42),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+        fixedSize: const Size(
+          AppControlSize.iconButton,
+          AppControlSize.iconButton,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: AppRadii.mdRadius),
         side: BorderSide(color: theme.colorScheme.outlineVariant),
         backgroundColor: theme.colorScheme.surfaceContainerLow,
       ),
@@ -44,19 +53,14 @@ class CopyButton extends StatelessWidget {
     return ActionButton(
       icon: Icons.copy,
       tooltip: l10n.actionCopy,
+      shortcutLabel: 'Ctrl+C',
       onPressed:
           text.isEmpty
-              ? () {}
+              ? () => AppFeedback.nothingToCopy(context)
               : () async {
                 await copyToClipboard(text);
                 if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(l10n.copiedToClipboard),
-                      duration: Duration(seconds: 1),
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
+                  AppFeedback.copied(context);
                 }
               },
     );
@@ -73,9 +77,14 @@ class PasteButton extends StatelessWidget {
     return ActionButton(
       icon: Icons.paste,
       tooltip: l10n.actionPaste,
+      shortcutLabel: 'Ctrl+V',
       onPressed: () async {
         final text = await pasteFromClipboard();
-        if (text != null) onPasted(text);
+        if (text == null || text.isEmpty) {
+          if (context.mounted) AppFeedback.nothingToPaste(context);
+          return;
+        }
+        onPasted(text);
       },
     );
   }
@@ -91,6 +100,7 @@ class ClearButton extends StatelessWidget {
     return ActionButton(
       icon: Icons.clear,
       tooltip: l10n.actionClear,
+      shortcutLabel: 'Ctrl+L',
       onPressed: onCleared,
     );
   }
@@ -106,7 +116,10 @@ class ShareButton extends StatelessWidget {
     return ActionButton(
       icon: Icons.share,
       tooltip: l10n.actionShare,
-      onPressed: text.isEmpty ? () {} : () => shareText(text),
+      onPressed:
+          text.isEmpty
+              ? () => AppFeedback.nothingToCopy(context)
+              : () => shareText(text),
     );
   }
 }

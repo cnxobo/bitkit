@@ -51,6 +51,14 @@ class _JsonYamlPageState extends State<JsonYamlPage> {
     return ToolScaffold(
       title: l10n.toolJsonYaml,
       icon: Icons.swap_horiz,
+      onClear: () {
+        setState(() {
+          _input = '';
+          _output = '';
+          _error = null;
+        });
+      },
+      onPrimaryAction: _convert,
       body: ToolBody(
         input: InputPanel(
           label: _isJsonToYaml ? l10n.labelJson : l10n.labelYaml,

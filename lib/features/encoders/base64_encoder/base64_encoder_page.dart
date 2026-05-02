@@ -47,6 +47,14 @@ class _Base64EncoderPageState extends State<Base64EncoderPage> {
     return ToolScaffold(
       title: l10n.toolBase64Encoder,
       icon: Icons.lock_outline,
+      onClear: () {
+        setState(() {
+          _input = '';
+          _output = '';
+          _error = null;
+        });
+      },
+      onPrimaryAction: _convert,
       body: ToolBody(
         input: InputPanel(
           label: _isEncode ? l10n.inputLabel : l10n.labelBase64,

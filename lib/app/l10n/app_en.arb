@@ -85,6 +85,7 @@
   "homeFiltered": "Filtered",
   "homeSidebarTitle": "Toolbox",
   "homeSidebarSubtitle": "24 tools across 7 categories",
+  "homeRecentTools": "Recent tools",
   "actionCopy": "Copy",
   "actionPaste": "Paste",
   "actionClear": "Clear",
@@ -398,6 +399,24 @@
   "errorCannotDecode": "Cannot decode input",
   "copiedToClipboard": "Copied to clipboard"
   ,
+  "feedbackNothingToCopy": "Nothing to copy.",
+  "feedbackNothingToPaste": "Clipboard is empty.",
+  "toolStatusCharacters": "{count} chars",
+  "@toolStatusCharacters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolStatusLines": "{count} lines",
+  "@toolStatusLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "jsonExplorerInputTitle": "Start with JSON",
   "jsonExplorerInputDescription": "Paste a JSON document, open a local JSON file, or load the sample to begin exploring.",
   "jsonExplorerOpenFile": "Open file",

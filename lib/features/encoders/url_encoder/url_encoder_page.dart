@@ -47,6 +47,14 @@ class _UrlEncoderPageState extends State<UrlEncoderPage> {
     return ToolScaffold(
       title: l10n.toolUrlEncoder,
       icon: Icons.link,
+      onClear: () {
+        setState(() {
+          _input = '';
+          _output = '';
+          _error = null;
+        });
+      },
+      onPrimaryAction: _convert,
       body: ToolBody(
         input: InputPanel(
           label: _isEncode ? l10n.inputLabel : l10n.labelUrlEncoded,

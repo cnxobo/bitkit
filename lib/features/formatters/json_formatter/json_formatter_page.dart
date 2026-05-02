@@ -79,6 +79,14 @@ class _JsonFormatterPageState extends State<JsonFormatterPage> {
     return ToolScaffold(
       title: l10n.toolJsonFormatter,
       icon: Icons.data_object,
+      onClear: () {
+        setState(() {
+          _input = '';
+          _output = '';
+          _error = null;
+        });
+      },
+      onPrimaryAction: _format,
       body: ToolBody(
         input: InputPanel(
           label: l10n.inputLabel,

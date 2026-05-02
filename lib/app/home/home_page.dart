@@ -1,6 +1,8 @@
 import 'package:bitkit/app/home/clipboard_suggestion_controller.dart';
+import 'package:bitkit/app/home/recent_tools_controller.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/app/router/app_shell.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:bitkit/core/models/tool_definition.dart';
 import 'package:bitkit/core/models/tool_localizations.dart';
 import 'package:bitkit/core/services/clipboard_tool_suggester.dart';
@@ -45,6 +47,11 @@ class _HomePageState extends ConsumerState<HomePage> {
             : getCategoryName(l10n, selectedCategory);
     final clipboardSuggestion =
         ref.watch(clipboardSuggestionProvider).suggestion;
+    final recentTools = ref.watch(recentToolsProvider).tools;
+    final showRecentTools =
+        selectedCategory == null &&
+        searchQuery.isEmpty &&
+        recentTools.isNotEmpty;
 
     void setSearchQuery(String value) {
       if (shell != null) {
@@ -68,10 +75,10 @@ class _HomePageState extends ConsumerState<HomePage> {
         top: false,
         child: Padding(
           padding: EdgeInsets.fromLTRB(
-            compact ? 16 : 70,
-            compact ? 16 : 64,
-            compact ? 16 : 70,
-            24,
+            AppSpacing.pageHorizontal(context),
+            AppSpacing.pageTop(context),
+            AppSpacing.pageHorizontal(context),
+            AppSpacing.xxl,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +90,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   onSearchChanged: setSearchQuery,
                   onCategorySelected: selectCategory,
                 ),
-                const SizedBox(height: 22),
+                const SizedBox(height: AppSpacing.xl),
               ],
               Text(
                 title,
@@ -91,7 +98,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: AppSpacing.lg),
               if (searchQuery.isNotEmpty) ...[
                 Text(
                   l10n.homeSearchResults(searchQuery),
@@ -99,7 +106,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.md),
               ],
               if (clipboardSuggestion != null) ...[
                 _ClipboardSuggestionCard(
@@ -117,7 +124,14 @@ class _HomePageState extends ConsumerState<HomePage> {
                     ref.read(clipboardSuggestionProvider).dismissSuggestion();
                   },
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.lg),
+              ],
+              if (showRecentTools) ...[
+                _RecentToolsStrip(
+                  tools: recentTools,
+                  onOpen: (tool) => context.go(tool.routePath),
+                ),
+                const SizedBox(height: AppSpacing.lg),
               ],
               Expanded(
                 child:
@@ -128,10 +142,10 @@ class _HomePageState extends ConsumerState<HomePage> {
                         : GridView.builder(
                           gridDelegate:
                               SliverGridDelegateWithMaxCrossAxisExtent(
-                                maxCrossAxisExtent: compact ? 180 : 220,
-                                mainAxisSpacing: compact ? 12 : 40,
-                                crossAxisSpacing: 20,
-                                childAspectRatio: compact ? 0.74 : 0.55,
+                                maxCrossAxisExtent: compact ? 180 : 198,
+                                mainAxisSpacing: compact ? 12 : 14,
+                                crossAxisSpacing: compact ? 12 : 14,
+                                mainAxisExtent: compact ? 226 : 198,
                               ),
                           itemCount: selectedTools.length,
                           itemBuilder: (context, index) {
@@ -288,26 +302,39 @@ class _ToolCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final compact = MediaQuery.sizeOf(context).width < 720;
+    final iconSize = compact ? 44.0 : 40.0;
+
     return Card(
       clipBehavior: Clip.antiAlias,
       elevation: 0,
       child: InkWell(
         onTap: onTap,
+        mouseCursor: SystemMouseCursors.click,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 18),
+          padding: EdgeInsets.fromLTRB(
+            compact ? 20 : 14,
+            compact ? 20 : 14,
+            compact ? 20 : 14,
+            compact ? 18 : 12,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Center(
+              Align(
+                alignment: Alignment.center,
+                child: SizedBox(
+                  key: Key('tool_icon_tile_${tool.id}'),
+                  width: iconSize,
+                  height: iconSize,
                   child: Icon(
                     tool.icon,
-                    size: 72,
+                    size: iconSize,
                     color: theme.colorScheme.onSurface,
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: compact ? 18 : 14),
               Text(
                 name,
                 style: theme.textTheme.titleMedium?.copyWith(
@@ -331,6 +358,55 @@ class _ToolCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _RecentToolsStrip extends StatelessWidget {
+  final List<ToolDefinition> tools;
+  final ValueChanged<ToolDefinition> onOpen;
+
+  const _RecentToolsStrip({required this.tools, required this.onOpen});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.homeRecentTools,
+          style: theme.textTheme.titleSmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        SizedBox(
+          height: 42,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: tools.length,
+            separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.sm),
+            itemBuilder: (context, index) {
+              final tool = tools[index];
+              return OutlinedButton.icon(
+                onPressed: () => onOpen(tool),
+                icon: Icon(tool.icon, size: 18),
+                label: Text(
+                  getToolName(l10n, tool),
+                  overflow: TextOverflow.ellipsis,
+                ),
+                style: OutlinedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  maximumSize: const Size(220, 40),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }

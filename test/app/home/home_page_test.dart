@@ -10,6 +10,11 @@ void main() {
     expect(find.text('All tools'), findsWidgets);
     expect(find.text('JSON ↔ YAML'), findsOneWidget);
     expect(find.text('JWT Decoder'), findsOneWidget);
+
+    final iconTile = tester.getSize(
+      find.byKey(const Key('tool_icon_tile_json_yaml')),
+    );
+    expect(iconTile.width, iconTile.height);
   });
 
   testWidgets('switching categories updates visible tools', (tester) async {
@@ -52,5 +57,19 @@ void main() {
     await tester.tap(find.widgetWithText(ChoiceChip, 'All tools'));
     await tester.pumpAndSettle();
     expect(find.text('JSON ↔ YAML'), findsOneWidget);
+  });
+
+  testWidgets('shows recent tools from local preferences', (tester) async {
+    await pumpTestApp(
+      tester,
+      child: const HomePage(),
+      prefs: const {
+        'home.recent_tools': <String>['jwt_decoder', 'json_formatter'],
+      },
+    );
+
+    expect(find.text('Recent tools'), findsOneWidget);
+    expect(find.text('JWT Decoder'), findsWidgets);
+    expect(find.text('JSON Formatter'), findsWidgets);
   });
 }

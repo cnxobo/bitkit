@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 
 class AppTheme {
   static const _seedColor = Color(0xFF0067C0);
@@ -46,7 +47,7 @@ class AppTheme {
     final textTheme = _applyFontFallbacks(baseTheme.textTheme);
     final primaryTextTheme = _applyFontFallbacks(baseTheme.primaryTextTheme);
 
-    final radius = BorderRadius.circular(6);
+    final radius = AppRadii.mdRadius;
 
     return ThemeData(
       colorScheme: colorScheme,
@@ -96,7 +97,7 @@ class AppTheme {
         fillColor: colorScheme.surfaceContainerLow,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 12,
-          vertical: 12,
+          vertical: 10,
         ),
         border: OutlineInputBorder(
           borderRadius: radius,

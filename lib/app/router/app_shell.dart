@@ -1,7 +1,11 @@
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
+import 'package:bitkit/app/home/recent_tools_controller.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:bitkit/core/models/tool_definition.dart';
 import 'package:bitkit/core/models/tool_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class AppShellScope extends InheritedWidget {
@@ -30,26 +34,51 @@ class AppShellScope extends InheritedWidget {
   }
 }
 
-class AppShell extends StatefulWidget {
+class AppShell extends ConsumerStatefulWidget {
   final Widget child;
   final String location;
 
   const AppShell({super.key, required this.child, required this.location});
 
   @override
-  State<AppShell> createState() => _AppShellState();
+  ConsumerState<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends ConsumerState<AppShell> {
   final _searchController = TextEditingController();
+  final _searchFocusNode = FocusNode();
+  final _shellFocusNode = FocusNode();
   String _searchQuery = '';
   ToolCategory? _selectedCategory;
   bool _isSidebarCollapsed = false;
+  bool _shouldFocusSearch = false;
+  String? _recordedLocation;
 
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_handleGlobalKey);
     _searchController.dispose();
+    _searchFocusNode.dispose();
+    _shellFocusNode.dispose();
     super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant AppShell oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.location != widget.location) {
+      _scheduleRecordCurrentTool();
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_handleGlobalKey);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _scheduleRecordCurrentTool();
+      if (mounted) _shellFocusNode.requestFocus();
+    });
   }
 
   void _setSearchQuery(String value) {
@@ -62,11 +91,66 @@ class _AppShellState extends State<AppShell> {
     if (widget.location != '/') context.go('/');
   }
 
+  void _focusSearch() {
+    if (widget.location != '/') context.go('/');
+    setState(() => _selectedCategory = null);
+    _shouldFocusSearch = true;
+    void requestSearchFocus() {
+      if (!mounted) return;
+      FocusScope.of(context).requestFocus(_searchFocusNode);
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => requestSearchFocus());
+    Future<void>(requestSearchFocus);
+  }
+
+  void _clearOrUnfocus() {
+    if (_searchQuery.isNotEmpty) {
+      _searchController.clear();
+      _setSearchQuery('');
+      return;
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
+  }
+
+  void _scheduleRecordCurrentTool() {
+    if (_recordedLocation == widget.location) return;
+    final tool = allTools.cast<ToolDefinition?>().firstWhere(
+      (item) => item?.routePath == widget.location,
+      orElse: () => null,
+    );
+    if (tool == null) return;
+    _recordedLocation = widget.location;
+    Future<void>(() {
+      if (mounted) ref.read(recentToolsProvider).recordTool(tool.id);
+    });
+  }
+
+  bool _handleGlobalKey(KeyEvent event) {
+    return _handleShortcutEvent(event);
+  }
+
+  bool _handleShortcutEvent(KeyEvent event) {
+    if (event is! KeyDownEvent) return false;
+    final keyboard = HardwareKeyboard.instance;
+    final modifierPressed = keyboard.isControlPressed || keyboard.isMetaPressed;
+    if (modifierPressed && event.logicalKey == LogicalKeyboardKey.keyK) {
+      _focusSearch();
+      return true;
+    }
+    if (modifierPressed && event.logicalKey == LogicalKeyboardKey.comma) {
+      context.go('/settings');
+      return true;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.escape) {
+      _clearOrUnfocus();
+      return true;
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final compact = MediaQuery.sizeOf(context).width < 720;
-
     final scopedChild = AppShellScope(
       searchQuery: _searchQuery,
       selectedCategory: _selectedCategory,
@@ -74,6 +158,27 @@ class _AppShellState extends State<AppShell> {
       onCategorySelected: _selectCategory,
       child: widget.child,
     );
+
+    final shell = KeyboardListener(
+      autofocus: true,
+      focusNode: _shellFocusNode,
+      onKeyEvent: _handleShortcutEvent,
+      child: _buildShell(context, scopedChild),
+    );
+
+    return shell;
+  }
+
+  Widget _buildShell(BuildContext context, Widget scopedChild) {
+    final theme = Theme.of(context);
+    final compact = MediaQuery.sizeOf(context).width < AppBreakpoints.compact;
+
+    if (_shouldFocusSearch && !compact) {
+      _shouldFocusSearch = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) FocusScope.of(context).requestFocus(_searchFocusNode);
+      });
+    }
 
     if (compact) {
       return Scaffold(
@@ -106,6 +211,7 @@ class _AppShellState extends State<AppShell> {
           _DevToysSidebar(
             location: widget.location,
             searchController: _searchController,
+            searchFocusNode: _searchFocusNode,
             searchQuery: _searchQuery,
             selectedCategory: _selectedCategory,
             isCollapsed: _isSidebarCollapsed,
@@ -130,6 +236,7 @@ class _AppShellState extends State<AppShell> {
 class _DevToysSidebar extends StatelessWidget {
   final String location;
   final TextEditingController searchController;
+  final FocusNode searchFocusNode;
   final String searchQuery;
   final ToolCategory? selectedCategory;
   final bool isCollapsed;
@@ -140,6 +247,7 @@ class _DevToysSidebar extends StatelessWidget {
   const _DevToysSidebar({
     required this.location,
     required this.searchController,
+    required this.searchFocusNode,
     required this.searchQuery,
     required this.selectedCategory,
     required this.isCollapsed,
@@ -170,66 +278,52 @@ class _DevToysSidebar extends StatelessWidget {
       color: theme.colorScheme.surfaceContainerLowest,
       child: Column(
         children: [
-          SizedBox(
-            height: 60,
+          Padding(
+            padding: EdgeInsets.fromLTRB(8, 8, isCollapsed ? 0 : 20, 12),
             child: Row(
               children: [
-                const SizedBox(width: 8),
-                IconButton(
-                  tooltip:
-                      isCollapsed
-                          ? l10n.homeExpandCategories
-                          : l10n.homeCollapseCategories,
-                  icon: const Icon(Icons.menu, size: 22),
-                  onPressed: onToggleCollapsed,
+                SizedBox(
+                  width: isCollapsed ? 48 : 44,
+                  height: AppControlSize.searchHeight,
+                  child: IconButton(
+                    tooltip:
+                        isCollapsed
+                            ? l10n.homeExpandCategories
+                            : l10n.homeCollapseCategories,
+                    icon: const Icon(Icons.menu, size: 22),
+                    onPressed: onToggleCollapsed,
+                  ),
                 ),
                 if (!isCollapsed) ...[
                   const SizedBox(width: 8),
-                  Container(
-                    width: 22,
-                    height: 22,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.primary,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: const Icon(
-                      Icons.code,
-                      color: Colors.white,
-                      size: 15,
+                  Expanded(
+                    child: SizedBox(
+                      height: AppControlSize.searchHeight,
+                      child: SearchBar(
+                        controller: searchController,
+                        focusNode: searchFocusNode,
+                        hintText: l10n.homeSearch,
+                        leading: const Icon(Icons.search, size: 20),
+                        trailing:
+                            searchQuery.isEmpty
+                                ? null
+                                : [
+                                  IconButton(
+                                    icon: const Icon(Icons.close, size: 18),
+                                    onPressed: () {
+                                      searchController.clear();
+                                      onSearchChanged('');
+                                    },
+                                  ),
+                                ],
+                        onChanged: onSearchChanged,
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  Text('BitKit', style: theme.textTheme.titleSmall),
                 ],
               ],
             ),
           ),
-          if (!isCollapsed)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-              child: SizedBox(
-                height: 42,
-                child: SearchBar(
-                  controller: searchController,
-                  hintText: l10n.homeSearch,
-                  leading: const Icon(Icons.search, size: 20),
-                  trailing:
-                      searchQuery.isEmpty
-                          ? null
-                          : [
-                            IconButton(
-                              icon: const Icon(Icons.close, size: 18),
-                              onPressed: () {
-                                searchController.clear();
-                                onSearchChanged('');
-                              },
-                            ),
-                          ],
-                  onChanged: onSearchChanged,
-                ),
-              ),
-            ),
           Expanded(
             child: ListView(
               padding: EdgeInsets.fromLTRB(
@@ -309,8 +403,9 @@ class _SidebarItem extends StatelessWidget {
     final item = InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(6),
+      mouseCursor: SystemMouseCursors.click,
       child: Container(
-        height: 46,
+        height: AppControlSize.sidebarItem,
         decoration: BoxDecoration(
           color:
               selected

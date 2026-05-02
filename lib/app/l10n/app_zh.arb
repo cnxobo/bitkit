@@ -85,6 +85,7 @@
   "homeFiltered": "已筛选",
   "homeSidebarTitle": "工具箱",
   "homeSidebarSubtitle": "24 个工具，覆盖 7 个分类",
+  "homeRecentTools": "最近使用",
   "actionCopy": "复制",
   "actionPaste": "粘贴",
   "actionClear": "清空",
@@ -398,6 +399,24 @@
   "errorCannotDecode": "无法解码输入",
   "copiedToClipboard": "已复制到剪贴板"
   ,
+  "feedbackNothingToCopy": "没有可复制的内容。",
+  "feedbackNothingToPaste": "剪贴板为空。",
+  "toolStatusCharacters": "{count} 个字符",
+  "@toolStatusCharacters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolStatusLines": "{count} 行",
+  "@toolStatusLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "jsonExplorerInputTitle": "从 JSON 开始",
   "jsonExplorerInputDescription": "粘贴 JSON 文档、打开本地 JSON 文件，或载入示例后开始导览。",
   "jsonExplorerOpenFile": "打开文件",

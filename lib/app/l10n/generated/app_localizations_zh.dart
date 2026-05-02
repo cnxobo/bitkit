@@ -226,6 +226,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeSidebarSubtitle => '24 个工具，覆盖 7 个分类';
 
   @override
+  String get homeRecentTools => '最近使用';
+
+  @override
   String get actionCopy => '复制';
 
   @override
@@ -323,8 +326,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsClipboard => '剪贴板';
 
   @override
-  String get settingsClipboardDescription =>
-      '当 BitKit 回到前台时，可以检查剪贴板文本并跳转或推荐匹配的工具。';
+  String get settingsClipboardDescription => '当 BitKit 回到前台时，可以检查剪贴板文本并跳转或推荐匹配的工具。';
 
   @override
   String get settingsClipboardEnabled => '已启用剪贴板推荐';
@@ -485,8 +487,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hintRegexTestString => '输入待测试文本...';
 
   @override
-  String get hintJsonPathExpression =>
-      '输入 JSONPath 表达式，例如 \$.store.book[*].author ...';
+  String get hintJsonPathExpression => '输入 JSONPath 表达式，例如 \$.store.book[*].author ...';
 
   @override
   String get labelPattern => '表达式';
@@ -684,8 +685,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get messagePreviewWillAppear => '预览会显示在这里...';
 
   @override
-  String get messageStartWithClassicLorem =>
-      '以“Lorem ipsum dolor sit amet...”开头';
+  String get messageStartWithClassicLorem => '以“Lorem ipsum dolor sit amet...”开头';
 
   @override
   String get messageEnterTextToGenerateQr => '输入文本后生成二维码';
@@ -768,8 +768,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get hintDateTimeInput =>
-      '输入时间戳或日期字符串，例如 1714000000、2024-01-01T00:00:00Z ...';
+  String get hintDateTimeInput => '输入时间戳或日期字符串，例如 1714000000、2024-01-01T00:00:00Z ...';
 
   @override
   String get hintTextToConvert => '输入要转换的文本...';
@@ -808,11 +807,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get copiedToClipboard => '已复制到剪贴板';
 
   @override
+  String get feedbackNothingToCopy => '没有可复制的内容。';
+
+  @override
+  String get feedbackNothingToPaste => '剪贴板为空。';
+
+  @override
+  String toolStatusCharacters(int count) {
+    return '$count 个字符';
+  }
+
+  @override
+  String toolStatusLines(int count) {
+    return '$count 行';
+  }
+
+  @override
   String get jsonExplorerInputTitle => '从 JSON 开始';
 
   @override
-  String get jsonExplorerInputDescription =>
-      '粘贴 JSON 文档、打开本地 JSON 文件，或载入示例后开始导览。';
+  String get jsonExplorerInputDescription => '粘贴 JSON 文档、打开本地 JSON 文件，或载入示例后开始导览。';
 
   @override
   String get jsonExplorerOpenFile => '打开文件';

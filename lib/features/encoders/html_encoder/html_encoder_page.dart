@@ -47,6 +47,14 @@ class _HtmlEncoderPageState extends State<HtmlEncoderPage> {
     return ToolScaffold(
       title: l10n.toolHtmlEncoder,
       icon: Icons.code,
+      onClear: () {
+        setState(() {
+          _input = '';
+          _output = '';
+          _error = null;
+        });
+      },
+      onPrimaryAction: _convert,
       body: ToolBody(
         input: InputPanel(
           label: _isEncode ? l10n.inputLabel : l10n.labelHtmlEntities,
