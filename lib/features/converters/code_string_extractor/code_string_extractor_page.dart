@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class CodeStringExtractorPage extends StatefulWidget {
-  const CodeStringExtractorPage({super.key});
+  final String? initialInput;
+
+  const CodeStringExtractorPage({super.key, this.initialInput});
 
   @override
   State<CodeStringExtractorPage> createState() =>
@@ -23,6 +25,24 @@ class _CodeStringExtractorPageState extends State<CodeStringExtractorPage> {
     segmentCount: 0,
     kind: ExtractedContentKind.text,
   );
+
+  @override
+  void initState() {
+    super.initState();
+    _applyInitialInput();
+  }
+
+  @override
+  void didUpdateWidget(covariant CodeStringExtractorPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialInput == oldWidget.initialInput) return;
+    _applyInitialInput();
+  }
+
+  void _applyInitialInput() {
+    _input = widget.initialInput ?? '';
+    _result = _extractor.extract(_input);
+  }
 
   void _extract() {
     setState(() {

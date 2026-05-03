@@ -52,6 +52,17 @@ void main() {
       expect(match.primaryToolId, isNull);
     });
 
+    test('auto-opens Base64 encoder for unicode text content', () {
+      const text =
+          '5L2g5b6I6L+R77yM5Lmf5b6I6L+c77yM5Zyo6ISR5rW36YeM77yM5Lmf5Zyo5b+D6YeM77yM5ZSv54us5LiN5Zyo5oiR6Lqr6L6544CC';
+
+      final match = suggester.analyze(text);
+
+      expect(match.type, ClipboardMatchType.autoOpen);
+      expect(match.primaryToolId, 'base64_encoder');
+      expect(match.reason, ClipboardMatchReason.base64);
+    });
+
     test('does not misclassify short random text as base64', () {
       const text = 'YWJjZA==';
 

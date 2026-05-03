@@ -8,7 +8,9 @@ import 'package:bitkit/core/widgets/input_output_panels.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
 
 class DateTimePage extends StatefulWidget {
-  const DateTimePage({super.key});
+  final String? initialInput;
+
+  const DateTimePage({super.key, this.initialInput});
 
   @override
   State<DateTimePage> createState() => _DateTimePageState();
@@ -26,9 +28,32 @@ class _DateTimePageState extends State<DateTimePage> {
   @override
   void initState() {
     super.initState();
+    _input = widget.initialInput ?? '';
+    if (_input.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _convert();
+      });
+    }
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() => _now = DateTime.now());
     });
+  }
+
+  @override
+  void didUpdateWidget(covariant DateTimePage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialInput == oldWidget.initialInput) return;
+    _input = widget.initialInput ?? '';
+    if (_input.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _convert();
+      });
+    } else {
+      setState(() {
+        _results = [];
+        _error = null;
+      });
+    }
   }
 
   @override

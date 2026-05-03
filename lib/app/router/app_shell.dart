@@ -1,4 +1,5 @@
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
+import 'package:bitkit/app/home/clipboard_suggestion_controller.dart';
 import 'package:bitkit/app/home/recent_tools_controller.dart';
 import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:bitkit/core/models/tool_definition.dart';
@@ -158,12 +159,35 @@ class _AppShellState extends ConsumerState<AppShell> {
       onCategorySelected: _selectCategory,
       child: widget.child,
     );
+    final autoOpenReturn =
+        ref.watch(clipboardSuggestionProvider).autoOpenReturn;
+    final childWithClipboardReturn =
+        autoOpenReturn == null
+            ? scopedChild
+            : Column(
+              children: [
+                _ClipboardAutoOpenReturnBanner(
+                  autoOpenReturn: autoOpenReturn,
+                  onReturn:
+                      () =>
+                          ref
+                              .read(clipboardSuggestionProvider)
+                              .returnFromAutoOpen(),
+                  onDismiss:
+                      () =>
+                          ref
+                              .read(clipboardSuggestionProvider)
+                              .dismissAutoOpenReturn(),
+                ),
+                Expanded(child: scopedChild),
+              ],
+            );
 
     final shell = KeyboardListener(
       autofocus: true,
       focusNode: _shellFocusNode,
       onKeyEvent: _handleShortcutEvent,
-      child: _buildShell(context, scopedChild),
+      child: _buildShell(context, childWithClipboardReturn),
     );
 
     return shell;
@@ -228,6 +252,70 @@ class _AppShellState extends ConsumerState<AppShell> {
           ),
           Expanded(child: scopedChild),
         ],
+      ),
+    );
+  }
+}
+
+class _ClipboardAutoOpenReturnBanner extends StatelessWidget {
+  final ClipboardAutoOpenReturn autoOpenReturn;
+  final VoidCallback onReturn;
+  final VoidCallback onDismiss;
+
+  const _ClipboardAutoOpenReturnBanner({
+    required this.autoOpenReturn,
+    required this.onReturn,
+    required this.onDismiss,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final toolName = getToolName(l10n, autoOpenReturn.targetTool);
+    final materialL10n = MaterialLocalizations.of(context);
+
+    return Material(
+      color: theme.colorScheme.primaryContainer,
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.pageHorizontal(context),
+            vertical: AppSpacing.sm,
+          ),
+          child: Row(
+            children: [
+              Icon(
+                Icons.content_paste_go_outlined,
+                size: 20,
+                color: theme.colorScheme.onPrimaryContainer,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  '${l10n.clipboardSuggestionTitle} · $toolName',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onPrimaryContainer,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              TextButton.icon(
+                onPressed: onReturn,
+                icon: const Icon(Icons.arrow_back),
+                label: Text(materialL10n.backButtonTooltip),
+              ),
+              IconButton(
+                onPressed: onDismiss,
+                icon: const Icon(Icons.close),
+                tooltip: materialL10n.closeButtonTooltip,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

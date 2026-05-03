@@ -310,10 +310,10 @@ class ClipboardToolSuggester {
     if (value.isEmpty) return 0;
     final printableCount =
         value.runes.where((rune) {
-          return rune == 9 ||
-              rune == 10 ||
-              rune == 13 ||
-              (rune >= 32 && rune <= 126);
+          if (rune == 0xFFFD) return false;
+          if (rune == 9 || rune == 10 || rune == 13) return true;
+          if (rune < 32 || (rune >= 0x7F && rune <= 0x9F)) return false;
+          return true;
         }).length;
     return printableCount / value.runes.length;
   }

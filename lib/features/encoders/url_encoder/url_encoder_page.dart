@@ -6,7 +6,14 @@ import 'package:bitkit/core/widgets/input_output_panels.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
 
 class UrlEncoderPage extends StatefulWidget {
-  const UrlEncoderPage({super.key});
+  final String? initialInput;
+  final bool initialDecode;
+
+  const UrlEncoderPage({
+    super.key,
+    this.initialInput,
+    this.initialDecode = false,
+  });
 
   @override
   State<UrlEncoderPage> createState() => _UrlEncoderPageState();
@@ -19,6 +26,32 @@ class _UrlEncoderPageState extends State<UrlEncoderPage> {
   String _output = '';
   String? _error;
   bool _isEncode = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _applyInitialInput();
+  }
+
+  @override
+  void didUpdateWidget(covariant UrlEncoderPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialInput == oldWidget.initialInput &&
+        widget.initialDecode == oldWidget.initialDecode) {
+      return;
+    }
+    _applyInitialInput();
+  }
+
+  void _applyInitialInput() {
+    _input = widget.initialInput ?? '';
+    _isEncode = !widget.initialDecode;
+    if (_input.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _convert();
+      });
+    }
+  }
 
   void _convert() {
     if (_input.trim().isEmpty) {

@@ -31,6 +31,21 @@ class _JsonFormatterPageState extends State<JsonFormatterPage> {
     }
   }
 
+  @override
+  void didUpdateWidget(covariant JsonFormatterPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialInput == oldWidget.initialInput) return;
+    _input = widget.initialInput ?? '';
+    if (_input.isNotEmpty) {
+      _format();
+    } else {
+      setState(() {
+        _output = '';
+        _error = null;
+      });
+    }
+  }
+
   void _format() {
     if (_input.trim().isEmpty) {
       setState(() {

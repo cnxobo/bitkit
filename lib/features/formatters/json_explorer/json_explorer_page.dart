@@ -79,6 +79,19 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
   }
 
   @override
+  void didUpdateWidget(covariant JsonExplorerPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialInput == oldWidget.initialInput) return;
+    final initial = widget.initialInput;
+    _inputController.text = initial ?? '';
+    if (initial != null && initial.isNotEmpty) {
+      unawaited(_parseInput());
+    } else {
+      _clear();
+    }
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_parsedInitialInput) return;

@@ -5,7 +5,9 @@ import 'package:bitkit/core/widgets/tool_scaffold.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
 class ColorPickerPage extends StatefulWidget {
-  const ColorPickerPage({super.key});
+  final String? initialInput;
+
+  const ColorPickerPage({super.key, this.initialInput});
 
   @override
   State<ColorPickerPage> createState() => _ColorPickerPageState();
@@ -19,7 +21,23 @@ class _ColorPickerPageState extends State<ColorPickerPage> {
   @override
   void initState() {
     super.initState();
+    final initialColor = _parseHex(widget.initialInput ?? '');
+    if (initialColor != null) {
+      _currentColor = initialColor;
+    }
     _hexController.text = _toHex(_currentColor);
+  }
+
+  @override
+  void didUpdateWidget(covariant ColorPickerPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialInput == oldWidget.initialInput) return;
+    final initialColor = _parseHex(widget.initialInput ?? '');
+    if (initialColor == null) return;
+    setState(() {
+      _currentColor = initialColor;
+      _hexController.text = _toHex(initialColor);
+    });
   }
 
   String _toHex(Color color) {
@@ -39,6 +57,24 @@ class _ColorPickerPageState extends State<ColorPickerPage> {
     return 'rgba(${color.r.toInt()}, ${color.g.toInt()}, ${color.b.toInt()}, ${(color.a).toStringAsFixed(2)})';
   }
 
+  Color? _parseHex(String hex) {
+    var normalized = hex.trim();
+    if (normalized.startsWith('#')) normalized = normalized.substring(1);
+    if (normalized.length == 3) {
+      normalized =
+          normalized[0] +
+          normalized[0] +
+          normalized[1] +
+          normalized[1] +
+          normalized[2] +
+          normalized[2];
+    }
+    if (normalized.length != 6) return null;
+    final value = int.tryParse(normalized, radix: 16);
+    if (value == null) return null;
+    return Color(value | 0xFF000000);
+  }
+
   void _addToHistory(Color color) {
     setState(() {
       _history.removeWhere((c) => c.toARGB32() == color.toARGB32());
@@ -48,16 +84,9 @@ class _ColorPickerPageState extends State<ColorPickerPage> {
   }
 
   void _updateFromHex(String hex) {
-    hex = hex.trim();
-    if (hex.startsWith('#')) hex = hex.substring(1);
-    if (hex.length == 3) {
-      hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
-    }
-    if (hex.length == 6) {
-      final value = int.tryParse(hex, radix: 16);
-      if (value != null) {
-        setState(() => _currentColor = Color(value | 0xFF000000));
-      }
+    final color = _parseHex(hex);
+    if (color != null) {
+      setState(() => _currentColor = color);
     }
   }
 

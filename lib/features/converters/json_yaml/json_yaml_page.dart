@@ -6,7 +6,14 @@ import 'package:bitkit/core/widgets/input_output_panels.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
 
 class JsonYamlPage extends StatefulWidget {
-  const JsonYamlPage({super.key});
+  final String? initialInput;
+  final bool initialYamlToJson;
+
+  const JsonYamlPage({
+    super.key,
+    this.initialInput,
+    this.initialYamlToJson = false,
+  });
 
   @override
   State<JsonYamlPage> createState() => _JsonYamlPageState();
@@ -19,6 +26,32 @@ class _JsonYamlPageState extends State<JsonYamlPage> {
   String _output = '';
   String? _error;
   bool _isJsonToYaml = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _applyInitialInput();
+  }
+
+  @override
+  void didUpdateWidget(covariant JsonYamlPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialInput == oldWidget.initialInput &&
+        widget.initialYamlToJson == oldWidget.initialYamlToJson) {
+      return;
+    }
+    _applyInitialInput();
+  }
+
+  void _applyInitialInput() {
+    _input = widget.initialInput ?? '';
+    _isJsonToYaml = !widget.initialYamlToJson;
+    if (_input.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _convert();
+      });
+    }
+  }
 
   void _convert() {
     if (_input.trim().isEmpty) {

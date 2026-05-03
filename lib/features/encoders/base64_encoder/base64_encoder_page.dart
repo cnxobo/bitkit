@@ -6,7 +6,14 @@ import 'package:bitkit/core/widgets/input_output_panels.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
 
 class Base64EncoderPage extends StatefulWidget {
-  const Base64EncoderPage({super.key});
+  final String? initialInput;
+  final bool initialDecode;
+
+  const Base64EncoderPage({
+    super.key,
+    this.initialInput,
+    this.initialDecode = false,
+  });
 
   @override
   State<Base64EncoderPage> createState() => _Base64EncoderPageState();
@@ -19,6 +26,32 @@ class _Base64EncoderPageState extends State<Base64EncoderPage> {
   String _output = '';
   String? _error;
   bool _isEncode = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _applyInitialInput();
+  }
+
+  @override
+  void didUpdateWidget(covariant Base64EncoderPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialInput == oldWidget.initialInput &&
+        widget.initialDecode == oldWidget.initialDecode) {
+      return;
+    }
+    _applyInitialInput();
+  }
+
+  void _applyInitialInput() {
+    _input = widget.initialInput ?? '';
+    _isEncode = !widget.initialDecode;
+    if (_input.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _convert();
+      });
+    }
+  }
 
   void _convert() {
     if (_input.trim().isEmpty) {

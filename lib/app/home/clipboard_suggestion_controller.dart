@@ -21,11 +21,13 @@ class ClipboardSuggestionController extends ChangeNotifier {
   final ClipboardToolSuggester _suggester;
 
   ClipboardToolSuggestion? _suggestion;
+  ClipboardAutoOpenReturn? _autoOpenReturn;
   String? _lastHandledClipboard;
 
   ClipboardToolSuggestion? get suggestion => _suggestion;
+  ClipboardAutoOpenReturn? get autoOpenReturn => _autoOpenReturn;
 
-  Future<void> handleAppResumed() async {
+  Future<void> handleWindowActivated() async {
     final clipboardText = await pasteFromClipboard();
     final normalized = clipboardText?.trim();
     if (normalized == null || normalized.isEmpty) return;
@@ -37,6 +39,7 @@ class ClipboardSuggestionController extends ChangeNotifier {
     switch (match.type) {
       case ClipboardMatchType.none:
         _suggestion = null;
+        _autoOpenReturn = null;
         notifyListeners();
         if (currentRouteLocation != '/') {
           appRouter.go('/');
@@ -44,6 +47,7 @@ class ClipboardSuggestionController extends ChangeNotifier {
       case ClipboardMatchType.suggest:
         final tool = findToolById(match.primaryToolId!);
         if (tool == null) return;
+        _autoOpenReturn = null;
         _suggestion = ClipboardToolSuggestion(
           primaryTool: tool,
           alternatives:
@@ -60,47 +64,73 @@ class ClipboardSuggestionController extends ChangeNotifier {
         }
       case ClipboardMatchType.autoOpen:
         _suggestion = null;
-        notifyListeners();
         final tool = findToolById(match.primaryToolId!);
         if (tool != null) {
-          final targetLocation = _autoOpenLocation(tool, match, normalized);
+          final targetLocation = _toolLocation(tool, match, normalized);
           final currentLocation =
               appRouter.routeInformationProvider.value.uri.toString();
           if (currentLocation != targetLocation) {
+            final currentPath = Uri.parse(currentLocation).path;
+            final targetPath = Uri.parse(targetLocation).path;
+            _autoOpenReturn =
+                currentPath == targetPath
+                    ? null
+                    : ClipboardAutoOpenReturn(
+                      previousLocation: currentLocation,
+                      targetTool: tool,
+                      reason: match.reason!,
+                    );
+            notifyListeners();
             appRouter.go(targetLocation);
+          } else {
+            _autoOpenReturn = null;
+            notifyListeners();
           }
         }
     }
-  }
-
-  String _autoOpenLocation(
-    ToolDefinition tool,
-    ClipboardToolMatch match,
-    String clipboardText,
-  ) {
-    if (match.reason != ClipboardMatchReason.jwt &&
-        match.reason != ClipboardMatchReason.json) {
-      return tool.routePath;
-    }
-
-    return Uri(
-      path: tool.routePath,
-      queryParameters: {'prefill': clipboardText},
-    ).toString();
   }
 
   String _suggestLocation(
     ToolDefinition tool,
     ClipboardToolMatch match,
     String clipboardText,
+  ) => _toolLocation(tool, match, clipboardText);
+
+  @visibleForTesting
+  String debugToolLocation(
+    ToolDefinition tool,
+    ClipboardToolMatch match,
+    String clipboardText,
+  ) => _toolLocation(tool, match, clipboardText);
+
+  String _toolLocation(
+    ToolDefinition tool,
+    ClipboardToolMatch match,
+    String clipboardText,
   ) {
-    if (match.reason != ClipboardMatchReason.json) {
-      return tool.routePath;
+    final queryParameters = <String, String>{'prefill': clipboardText};
+    switch (match.reason) {
+      case ClipboardMatchReason.base64:
+        queryParameters['mode'] = 'decode';
+      case ClipboardMatchReason.yaml:
+        queryParameters['mode'] = 'yamlToJson';
+      case ClipboardMatchReason.url:
+        queryParameters['mode'] = 'encode';
+      case ClipboardMatchReason.jwt:
+      case ClipboardMatchReason.colorHex:
+      case ClipboardMatchReason.dateTime:
+      case ClipboardMatchReason.json:
+      case ClipboardMatchReason.xml:
+      case ClipboardMatchReason.sql:
+      case ClipboardMatchReason.markdown:
+      case ClipboardMatchReason.codeString:
+      case null:
+        break;
     }
 
     return Uri(
       path: tool.routePath,
-      queryParameters: {'prefill': clipboardText},
+      queryParameters: queryParameters,
     ).toString();
   }
 
@@ -109,6 +139,32 @@ class ClipboardSuggestionController extends ChangeNotifier {
     _suggestion = null;
     notifyListeners();
   }
+
+  void dismissAutoOpenReturn() {
+    if (_autoOpenReturn == null) return;
+    _autoOpenReturn = null;
+    notifyListeners();
+  }
+
+  void returnFromAutoOpen() {
+    final destination = _autoOpenReturn?.previousLocation;
+    if (destination == null) return;
+    _autoOpenReturn = null;
+    notifyListeners();
+    appRouter.go(destination);
+  }
+}
+
+class ClipboardAutoOpenReturn {
+  final String previousLocation;
+  final ToolDefinition targetTool;
+  final ClipboardMatchReason reason;
+
+  const ClipboardAutoOpenReturn({
+    required this.previousLocation,
+    required this.targetTool,
+    required this.reason,
+  });
 }
 
 class ClipboardToolSuggestion {

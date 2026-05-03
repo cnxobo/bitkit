@@ -6,7 +6,9 @@ import 'package:bitkit/core/widgets/input_output_panels.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
 
 class XmlFormatterPage extends StatefulWidget {
-  const XmlFormatterPage({super.key});
+  final String? initialInput;
+
+  const XmlFormatterPage({super.key, this.initialInput});
 
   @override
   State<XmlFormatterPage> createState() => _XmlFormatterPageState();
@@ -18,6 +20,28 @@ class _XmlFormatterPageState extends State<XmlFormatterPage> {
   String _input = '';
   String _output = '';
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _applyInitialInput();
+  }
+
+  @override
+  void didUpdateWidget(covariant XmlFormatterPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialInput == oldWidget.initialInput) return;
+    _applyInitialInput();
+  }
+
+  void _applyInitialInput() {
+    _input = widget.initialInput ?? '';
+    if (_input.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _format();
+      });
+    }
+  }
 
   void _format() {
     if (_input.trim().isEmpty) {

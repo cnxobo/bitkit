@@ -44,15 +44,26 @@ final appRouter = GoRouter(
         // Converters
         GoRoute(
           path: '/converters/code-extractor',
-          builder: (_, __) => const CodeStringExtractorPage(),
+          builder:
+              (_, state) => CodeStringExtractorPage(
+                initialInput: state.uri.queryParameters['prefill'],
+              ),
         ),
         GoRoute(
           path: '/converters/json-yaml',
-          builder: (_, __) => const JsonYamlPage(),
+          builder:
+              (_, state) => JsonYamlPage(
+                initialInput: state.uri.queryParameters['prefill'],
+                initialYamlToJson:
+                    state.uri.queryParameters['mode'] == 'yamlToJson',
+              ),
         ),
         GoRoute(
           path: '/converters/date-time',
-          builder: (_, __) => const DateTimePage(),
+          builder:
+              (_, state) => DateTimePage(
+                initialInput: state.uri.queryParameters['prefill'],
+              ),
         ),
         GoRoute(
           path: '/converters/number-base',
@@ -65,11 +76,19 @@ final appRouter = GoRouter(
         ),
         GoRoute(
           path: '/encoders/url',
-          builder: (_, __) => const UrlEncoderPage(),
+          builder:
+              (_, state) => UrlEncoderPage(
+                initialInput: state.uri.queryParameters['prefill'],
+                initialDecode: state.uri.queryParameters['mode'] == 'decode',
+              ),
         ),
         GoRoute(
           path: '/encoders/base64',
-          builder: (_, __) => const Base64EncoderPage(),
+          builder:
+              (_, state) => Base64EncoderPage(
+                initialInput: state.uri.queryParameters['prefill'],
+                initialDecode: state.uri.queryParameters['mode'] == 'decode',
+              ),
         ),
         GoRoute(
           path: '/encoders/jwt',
@@ -106,7 +125,10 @@ final appRouter = GoRouter(
         ),
         GoRoute(
           path: '/formatters/xml',
-          builder: (_, __) => const XmlFormatterPage(),
+          builder:
+              (_, state) => XmlFormatterPage(
+                initialInput: state.uri.queryParameters['prefill'],
+              ),
         ),
         // Generators
         GoRoute(
@@ -133,7 +155,10 @@ final appRouter = GoRouter(
         // Text
         GoRoute(
           path: '/text/markdown-preview',
-          builder: (_, __) => const MarkdownPreviewPage(),
+          builder:
+              (_, state) => MarkdownPreviewPage(
+                initialInput: state.uri.queryParameters['prefill'],
+              ),
         ),
         GoRoute(path: '/text/diff', builder: (_, __) => const DiffViewerPage()),
         GoRoute(
@@ -147,7 +172,10 @@ final appRouter = GoRouter(
         // Color
         GoRoute(
           path: '/color/picker',
-          builder: (_, __) => const ColorPickerPage(),
+          builder:
+              (_, state) => ColorPickerPage(
+                initialInput: state.uri.queryParameters['prefill'],
+              ),
         ),
         GoRoute(
           path: '/color/palette',

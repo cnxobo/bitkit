@@ -45,7 +45,7 @@ class _BitKitAppState extends ConsumerState<BitKitApp>
     if (state != AppLifecycleState.resumed) return;
     final settings = ref.read(appSettingsProvider);
     if (!settings.clipboardSuggestionsEnabled) return;
-    ref.read(clipboardSuggestionProvider).handleAppResumed();
+    ref.read(clipboardSuggestionProvider).handleWindowActivated();
   }
 
   @override

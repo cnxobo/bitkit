@@ -5,7 +5,9 @@ import 'package:bitkit/core/widgets/action_buttons.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 
 class MarkdownPreviewPage extends StatefulWidget {
-  const MarkdownPreviewPage({super.key});
+  final String? initialInput;
+
+  const MarkdownPreviewPage({super.key, this.initialInput});
 
   @override
   State<MarkdownPreviewPage> createState() => _MarkdownPreviewPageState();
@@ -47,8 +49,22 @@ void main() {
   @override
   void initState() {
     super.initState();
-    _controller.text = _defaultMarkdown;
-    _markdown = _defaultMarkdown;
+    _applyInitialInput();
+  }
+
+  @override
+  void didUpdateWidget(covariant MarkdownPreviewPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialInput == oldWidget.initialInput) return;
+    _applyInitialInput();
+  }
+
+  void _applyInitialInput() {
+    final initial = widget.initialInput;
+    final markdown =
+        initial == null || initial.isEmpty ? _defaultMarkdown : initial;
+    _controller.text = markdown;
+    _markdown = markdown;
   }
 
   @override
