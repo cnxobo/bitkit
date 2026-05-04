@@ -76,7 +76,7 @@ fi
 app_bundle="$(basename "$app_path")"
 app_name="${app_bundle%.app}"
 display_name="${APP_DISPLAY_NAME:-BitKit}"
-version="$(awk '/^version:/ {print $2; exit}' pubspec.yaml | tr '+' '-')"
+version="$(awk '/^version:/ {print $2; exit}' pubspec.yaml | tr -d '\r' | tr '+' '-')"
 version="${version:-dev}"
 
 dist_dir="$repo_root/dist/macos"
