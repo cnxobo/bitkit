@@ -58,6 +58,7 @@ if [[ -z "$pod_bin" ]]; then
 fi
 
 echo "Using Flutter: $flutter_bin"
+export PATH="$(dirname "$flutter_bin"):$(dirname "$pod_bin"):$PATH"
 "$flutter_bin" --version
 
 echo "Resolving Flutter dependencies..."
