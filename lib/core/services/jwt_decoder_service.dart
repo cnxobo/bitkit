@@ -1,5 +1,27 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
+
+enum JwtAlgorithm {
+  hs256('HS256'),
+  hs384('HS384'),
+  hs512('HS512');
+
+  final String name;
+  const JwtAlgorithm(this.name);
+
+  Hash get hash {
+    switch (this) {
+      case JwtAlgorithm.hs256:
+        return sha256;
+      case JwtAlgorithm.hs384:
+        return sha384;
+      case JwtAlgorithm.hs512:
+        return sha512;
+    }
+  }
+}
+
 class JwtDecodeResult {
   final Map<String, dynamic> header;
   final Map<String, dynamic> payload;
@@ -22,6 +44,32 @@ class JwtDecodeResult {
 
 class JwtDecoderService {
   const JwtDecoderService();
+
+  String create({
+    required Map<String, dynamic> header,
+    required Map<String, dynamic> payload,
+    required JwtAlgorithm algorithm,
+    required String secret,
+  }) {
+    if (secret.isEmpty) {
+      throw ArgumentError.value(secret, 'secret', 'Secret cannot be empty');
+    }
+
+    final effectiveHeader = <String, dynamic>{
+      'typ': 'JWT',
+      ...header,
+      'alg': algorithm.name,
+    };
+    final encodedHeader = _encodeJsonPart(effectiveHeader);
+    final encodedPayload = _encodeJsonPart(payload);
+    final signingInput = '$encodedHeader.$encodedPayload';
+    final signature = Hmac(
+      algorithm.hash,
+      utf8.encode(secret),
+    ).convert(utf8.encode(signingInput));
+
+    return '$signingInput.${_encodeBytes(signature.bytes)}';
+  }
 
   JwtDecodeResult decode(String token, {DateTime? now}) {
     final trimmed = token.trim();
@@ -57,6 +105,14 @@ class JwtDecoderService {
       return decoded.map((key, value) => MapEntry(key.toString(), value));
     }
     throw FormatException('Invalid JWT $label: expected a JSON object');
+  }
+
+  String _encodeJsonPart(Map<String, dynamic> value) {
+    return _encodeBytes(utf8.encode(jsonEncode(value)));
+  }
+
+  String _encodeBytes(List<int> bytes) {
+    return base64Url.encode(bytes).replaceAll(RegExp(r'=+$'), '');
   }
 
   DateTime? _jwtNumericDate(Object? value) {

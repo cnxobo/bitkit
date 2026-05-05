@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
@@ -106,16 +107,16 @@ class _JsonPathTesterPageState extends State<JsonPathTesterPage> {
                           : Icons.data_object,
                   color:
                       _error != null
-                          ? theme.colorScheme.errorContainer
+                          ? theme.palette.dangerContainer
                           : _results.isNotEmpty
-                          ? theme.colorScheme.primaryContainer
-                          : theme.colorScheme.surfaceContainerHigh,
+                          ? theme.palette.accentContainer
+                          : theme.palette.elevatedBackground,
                   foregroundColor:
                       _error != null
-                          ? theme.colorScheme.onErrorContainer
+                          ? theme.palette.onDangerContainer
                           : _results.isNotEmpty
-                          ? theme.colorScheme.onPrimaryContainer
-                          : theme.colorScheme.onSurface,
+                          ? theme.palette.onAccentContainer
+                          : theme.palette.textPrimary,
                 ),
               ],
             ),
@@ -131,7 +132,7 @@ class _JsonPathTesterPageState extends State<JsonPathTesterPage> {
                         Text(
                           l10n.labelJson,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.primary,
+                            color: theme.palette.accent,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -174,7 +175,7 @@ class _JsonPathTesterPageState extends State<JsonPathTesterPage> {
                         Text(
                           l10n.toolJsonPath,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.primary,
+                            color: theme.palette.accent,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -207,14 +208,14 @@ class _JsonPathTesterPageState extends State<JsonPathTesterPage> {
 
             if (_error != null)
               _JsonPathCallout(
-                color: theme.colorScheme.errorContainer,
-                foregroundColor: theme.colorScheme.onErrorContainer,
+                color: theme.palette.dangerContainer,
+                foregroundColor: theme.palette.onDangerContainer,
                 icon: Icons.error_outline,
                 title: l10n.errorInvalidInput,
                 child: SelectableText(
                   _error!,
                   style: TextStyle(
-                    color: theme.colorScheme.onErrorContainer,
+                    color: theme.palette.onDangerContainer,
                     fontFamily: 'monospace',
                     fontSize: 12,
                   ),
@@ -223,15 +224,15 @@ class _JsonPathTesterPageState extends State<JsonPathTesterPage> {
 
             if (_error == null && _results.isNotEmpty) ...[
               _JsonPathCallout(
-                color: theme.colorScheme.secondaryContainer,
-                foregroundColor: theme.colorScheme.onSecondaryContainer,
+                color: theme.palette.secondaryContainer,
+                foregroundColor: theme.palette.onSecondaryContainer,
                 icon: Icons.dataset_linked_outlined,
                 title: l10n.resultCount(_results.length),
                 trailing: CopyButton(text: _results.join('\n---\n')),
                 child: Text(
                   _pathController.text.trim(),
                   style: TextStyle(
-                    color: theme.colorScheme.onSecondaryContainer,
+                    color: theme.palette.onSecondaryContainer,
                     fontFamily: 'monospace',
                   ),
                 ),
@@ -253,14 +254,14 @@ class _JsonPathTesterPageState extends State<JsonPathTesterPage> {
                                 vertical: 2,
                               ),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.primaryContainer,
+                                color: theme.palette.accentContainer,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
                                 '#${index + 1}',
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: theme.colorScheme.onPrimaryContainer,
+                                  color: theme.palette.onAccentContainer,
                                   fontSize: 12,
                                 ),
                               ),
@@ -284,8 +285,8 @@ class _JsonPathTesterPageState extends State<JsonPathTesterPage> {
               }),
             ] else if (_error == null && hasQuery) ...[
               _JsonPathCallout(
-                color: theme.colorScheme.surfaceContainerHigh,
-                foregroundColor: theme.colorScheme.onSurface,
+                color: theme.palette.elevatedBackground,
+                foregroundColor: theme.palette.textPrimary,
                 icon: Icons.search_off_outlined,
                 title: l10n.messageNoMatchesFound,
                 child: Text(
@@ -294,7 +295,7 @@ class _JsonPathTesterPageState extends State<JsonPathTesterPage> {
                       ? l10n.messagePreviewWillAppear
                       : l10n.hintJsonPathExpression,
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                    color: theme.palette.textMuted,
                   ),
                 ),
               ),

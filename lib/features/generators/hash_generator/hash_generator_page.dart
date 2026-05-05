@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
@@ -45,7 +46,7 @@ class _HashGeneratorPageState extends State<HashGeneratorPage> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.primaryContainer,
+                    color: theme.palette.accentContainer,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
@@ -53,7 +54,7 @@ class _HashGeneratorPageState extends State<HashGeneratorPage> {
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
-                      color: theme.colorScheme.onPrimaryContainer,
+                      color: theme.palette.onAccentContainer,
                     ),
                   ),
                 ),
@@ -83,8 +84,7 @@ class _HashGeneratorPageState extends State<HashGeneratorPage> {
               style: TextStyle(
                 fontFamily: 'monospace',
                 fontSize: 13,
-                color:
-                    value.isEmpty ? theme.colorScheme.onSurfaceVariant : null,
+                color: value.isEmpty ? theme.palette.textMuted : null,
               ),
             ),
           ],
@@ -129,7 +129,7 @@ class _HashGeneratorPageState extends State<HashGeneratorPage> {
                 Text(
                   l10n.inputLabel,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: Theme.of(context).colorScheme.primary,
+                    color: Theme.of(context).palette.accent,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

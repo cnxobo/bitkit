@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
@@ -57,20 +58,20 @@ class _TextCounterPageState extends State<TextCounterPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, size: 20, color: theme.colorScheme.primary),
+            Icon(icon, size: 20, color: theme.palette.accent),
             const SizedBox(height: 8),
             Text(
               value,
               style: theme.textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: theme.colorScheme.onSurface,
+                color: theme.palette.textPrimary,
               ),
             ),
             const SizedBox(height: 4),
             Text(
               label,
               style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+                color: theme.palette.textMuted,
               ),
             ),
           ],
@@ -106,7 +107,7 @@ class _TextCounterPageState extends State<TextCounterPage> {
                         Text(
                           l10n.inputLabel,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.primary,
+                            color: theme.palette.accent,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -139,7 +140,7 @@ class _TextCounterPageState extends State<TextCounterPage> {
             Text(
               l10n.labelStatistics,
               style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.primary,
+                color: theme.palette.accent,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -229,7 +230,7 @@ class _CounterSummaryChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: theme.colorScheme.primaryContainer,
+        color: theme.palette.accentContainer,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -238,7 +239,7 @@ class _CounterSummaryChip extends StatelessWidget {
           Text(
             label,
             style: theme.textTheme.labelSmall?.copyWith(
-              color: theme.colorScheme.onPrimaryContainer,
+              color: theme.palette.onAccentContainer,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -246,7 +247,7 @@ class _CounterSummaryChip extends StatelessWidget {
           Text(
             value,
             style: theme.textTheme.labelLarge?.copyWith(
-              color: theme.colorScheme.onPrimaryContainer,
+              color: theme.palette.onAccentContainer,
               fontWeight: FontWeight.w700,
             ),
           ),

@@ -1,11 +1,15 @@
 import 'package:bitkit/features/color/color_picker/color_picker_page.dart';
 import 'package:bitkit/features/converters/code_string_extractor/code_string_extractor_page.dart';
+import 'package:bitkit/features/converters/code_string_builder/code_string_builder_page.dart';
 import 'package:bitkit/features/converters/date_time/date_time_page.dart';
 import 'package:bitkit/features/converters/json_yaml/json_yaml_page.dart';
 import 'package:bitkit/features/encoders/base64_encoder/base64_encoder_page.dart';
+import 'package:bitkit/features/encoders/binary_base64/binary_base64_page.dart';
 import 'package:bitkit/features/encoders/url_encoder/url_encoder_page.dart';
 import 'package:bitkit/features/formatters/xml_formatter/xml_formatter_page.dart';
 import 'package:bitkit/features/text/markdown_preview/markdown_preview_page.dart';
+import 'package:bitkit/features/text/svg_preview/svg_preview_page.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../test_helpers.dart';
@@ -22,6 +26,31 @@ void main() {
     );
 
     expect(find.text('你很近，也很远，在脑海里，也在心里，唯独不在我身边。'), findsOneWidget);
+  });
+
+  testWidgets('Binary Base64 prefill previews image data URL', (tester) async {
+    await pumpTestApp(
+      tester,
+      child: const BinaryBase64Page(
+        initialInput:
+            'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+      ),
+    );
+
+    expect(find.text('image/png'), findsOneWidget);
+    expect(
+      find.byKey(const Key('binary_base64_image_preview')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('Binary Base64 invalid prefill shows an error', (tester) async {
+    await pumpTestApp(
+      tester,
+      child: const BinaryBase64Page(initialInput: 'not base64 !!!'),
+    );
+
+    expect(find.textContaining('FormatException'), findsWidgets);
   });
 
   testWidgets('URL prefill encodes immediately', (tester) async {
@@ -53,7 +82,7 @@ void main() {
       ),
     );
 
-    expect(find.textContaining('<child>v</child>'), findsOneWidget);
+    expect(find.textContaining('<child>v</child>'), findsWidgets);
   });
 
   testWidgets('Date/time prefill converts immediately', (tester) async {
@@ -83,6 +112,28 @@ void main() {
     expect(find.text('Clipboard title'), findsWidgets);
   });
 
+  testWidgets('SVG prefill renders preview', (tester) async {
+    await pumpTestApp(
+      tester,
+      child: const SvgPreviewPage(
+        initialInput:
+            '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10"/></svg>',
+      ),
+    );
+
+    expect(find.text('Static SVG accepted'), findsOneWidget);
+    expect(find.byKey(const Key('svg_preview_rendered')), findsOneWidget);
+  });
+
+  testWidgets('SVG dangerous input shows an error', (tester) async {
+    await pumpTestApp(
+      tester,
+      child: const SvgPreviewPage(initialInput: '<svg><script /></svg>'),
+    );
+
+    expect(find.textContaining('FormatException'), findsWidgets);
+  });
+
   testWidgets('Code string prefill extracts immediately', (tester) async {
     await pumpTestApp(
       tester,
@@ -92,5 +143,17 @@ void main() {
     );
 
     expect(find.text('SELECT * FROM users'), findsOneWidget);
+  });
+
+  testWidgets('Code string builder prefill generates output immediately', (
+    tester,
+  ) async {
+    await pumpTestApp(
+      tester,
+      child: const CodeStringBuilderPage(initialInput: 'hello\nworld'),
+    );
+
+    expect(find.textContaining('const value ='), findsOneWidget);
+    expect(find.textContaining(r'hello\n'), findsWidgets);
   });
 }

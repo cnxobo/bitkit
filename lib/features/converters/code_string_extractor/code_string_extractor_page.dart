@@ -4,6 +4,7 @@ import 'package:bitkit/core/widgets/action_buttons.dart';
 import 'package:bitkit/core/widgets/input_output_panels.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:go_router/go_router.dart';
 
 class CodeStringExtractorPage extends StatefulWidget {
@@ -143,14 +144,14 @@ class _CodeStringExtractorPageState extends State<CodeStringExtractorPage> {
                     _ExtractorChip(
                       label: l10n.extractorDetectedKind,
                       value: _kindLabel(l10n, _result.kind),
-                      color: theme.colorScheme.primaryContainer,
-                      foregroundColor: theme.colorScheme.onPrimaryContainer,
+                      color: theme.palette.accentContainer,
+                      foregroundColor: theme.palette.onAccentContainer,
                     ),
                     _ExtractorChip(
                       label: l10n.extractorSegments,
                       value: _result.segmentCount.toString(),
-                      color: theme.colorScheme.secondaryContainer,
-                      foregroundColor: theme.colorScheme.onSecondaryContainer,
+                      color: theme.palette.secondaryContainer,
+                      foregroundColor: theme.palette.onSecondaryContainer,
                     ),
                     _ExtractorChip(
                       label: l10n.extractorMode,
@@ -158,8 +159,8 @@ class _CodeStringExtractorPageState extends State<CodeStringExtractorPage> {
                           _result.usedQuotedExtraction
                               ? l10n.extractorModeQuoted
                               : l10n.extractorModeRaw,
-                      color: theme.colorScheme.tertiaryContainer,
-                      foregroundColor: theme.colorScheme.onTertiaryContainer,
+                      color: theme.palette.secondaryContainer,
+                      foregroundColor: theme.palette.onSecondaryContainer,
                     ),
                   ],
                 ),
@@ -192,7 +193,7 @@ class _CodeStringExtractorPageState extends State<CodeStringExtractorPage> {
                     Text(
                       l10n.extractorActionsTitle,
                       style: theme.textTheme.titleSmall?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: theme.palette.accent,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -230,7 +231,7 @@ class _CodeStringExtractorPageState extends State<CodeStringExtractorPage> {
                       Text(
                         l10n.extractorWarnings(_result.warnings.length),
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
+                          color: theme.palette.textMuted,
                         ),
                       ),
                     ],

@@ -1,6 +1,7 @@
 import 'package:bitkit/app/router/app_router.dart';
 import 'package:bitkit/core/models/tool_definition.dart';
 import 'package:bitkit/core/services/clipboard_tool_suggester.dart';
+import 'package:bitkit/core/services/pending_tool_payload_store.dart';
 import 'package:bitkit/core/utils/clipboard_helper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,7 +29,16 @@ class ClipboardSuggestionController extends ChangeNotifier {
   ClipboardAutoOpenReturn? get autoOpenReturn => _autoOpenReturn;
 
   Future<void> handleWindowActivated() async {
-    final clipboardText = await pasteFromClipboard();
+    try {
+      final clipboardText = await pasteFromClipboard();
+      handleClipboardText(clipboardText);
+    } catch (_) {
+      return;
+    }
+  }
+
+  @visibleForTesting
+  void handleClipboardText(String? clipboardText) {
     final normalized = clipboardText?.trim();
     if (normalized == null || normalized.isEmpty) return;
     if (_lastHandledClipboard == normalized) return;
@@ -41,10 +51,13 @@ class ClipboardSuggestionController extends ChangeNotifier {
         _suggestion = null;
         _autoOpenReturn = null;
         notifyListeners();
-        if (currentRouteLocation != '/') {
-          appRouter.go('/');
-        }
       case ClipboardMatchType.suggest:
+        if (currentRouteLocation != '/') {
+          _suggestion = null;
+          _autoOpenReturn = null;
+          notifyListeners();
+          return;
+        }
         final tool = findToolById(match.primaryToolId!);
         if (tool == null) return;
         _autoOpenReturn = null;
@@ -59,9 +72,6 @@ class ClipboardSuggestionController extends ChangeNotifier {
           routeLocation: _suggestLocation(tool, match, normalized),
         );
         notifyListeners();
-        if (currentRouteLocation != '/') {
-          appRouter.go('/');
-        }
       case ClipboardMatchType.autoOpen:
         _suggestion = null;
         final tool = findToolById(match.primaryToolId!);
@@ -108,10 +118,26 @@ class ClipboardSuggestionController extends ChangeNotifier {
     ClipboardToolMatch match,
     String clipboardText,
   ) {
-    final queryParameters = <String, String>{'prefill': clipboardText};
+    final queryParameters = <String, String>{};
+    final shouldUsePayload =
+        clipboardText.length > pendingToolPayloadPrefillLimit ||
+        match.reason == ClipboardMatchReason.binaryBase64 ||
+        (match.reason == ClipboardMatchReason.svg &&
+            clipboardText.toLowerCase().startsWith('data:image/svg+xml'));
+    if (shouldUsePayload) {
+      queryParameters['payloadId'] = PendingToolPayloadStore.instance.putText(
+        clipboardText,
+      );
+    } else {
+      queryParameters['prefill'] = clipboardText;
+    }
     switch (match.reason) {
       case ClipboardMatchReason.base64:
         queryParameters['mode'] = 'decode';
+      case ClipboardMatchReason.binaryBase64:
+        break;
+      case ClipboardMatchReason.svg:
+        break;
       case ClipboardMatchReason.yaml:
         queryParameters['mode'] = 'yamlToJson';
       case ClipboardMatchReason.url:
@@ -124,6 +150,7 @@ class ClipboardSuggestionController extends ChangeNotifier {
       case ClipboardMatchReason.sql:
       case ClipboardMatchReason.markdown:
       case ClipboardMatchReason.codeString:
+      case ClipboardMatchReason.multilineText:
       case null:
         break;
     }

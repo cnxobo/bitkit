@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
@@ -79,8 +80,8 @@ class _RegexTesterPageState extends State<RegexTesterPage> {
         TextSpan(
           text: text.substring(match.start, match.end),
           style: TextStyle(
-            backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.3),
-            color: theme.colorScheme.onSurface,
+            backgroundColor: theme.palette.accent.withValues(alpha: 0.3),
+            color: theme.palette.textPrimary,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -140,22 +141,22 @@ class _RegexTesterPageState extends State<RegexTesterPage> {
                           : Icons.code,
                   color:
                       hasError
-                          ? theme.colorScheme.errorContainer
+                          ? theme.palette.dangerContainer
                           : hasPattern
-                          ? theme.colorScheme.primaryContainer
-                          : theme.colorScheme.surfaceContainerHigh,
+                          ? theme.palette.accentContainer
+                          : theme.palette.elevatedBackground,
                   foregroundColor:
                       hasError
-                          ? theme.colorScheme.onErrorContainer
+                          ? theme.palette.onDangerContainer
                           : hasPattern
-                          ? theme.colorScheme.onPrimaryContainer
-                          : theme.colorScheme.onSurface,
+                          ? theme.palette.onAccentContainer
+                          : theme.palette.textPrimary,
                 ),
                 _RegexStatusChip(
                   label: l10n.resultCount(_matches.length),
                   icon: Icons.rule_folder_outlined,
-                  color: theme.colorScheme.secondaryContainer,
-                  foregroundColor: theme.colorScheme.onSecondaryContainer,
+                  color: theme.palette.secondaryContainer,
+                  foregroundColor: theme.palette.onSecondaryContainer,
                 ),
               ],
             ),
@@ -171,7 +172,7 @@ class _RegexTesterPageState extends State<RegexTesterPage> {
                         Text(
                           l10n.labelPattern,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.primary,
+                            color: theme.palette.accent,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -213,7 +214,7 @@ class _RegexTesterPageState extends State<RegexTesterPage> {
                     Text(
                       l10n.labelOptions,
                       style: theme.textTheme.titleSmall?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: theme.palette.accent,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -265,7 +266,7 @@ class _RegexTesterPageState extends State<RegexTesterPage> {
                         Text(
                           l10n.labelTestString,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.primary,
+                            color: theme.palette.accent,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -299,14 +300,14 @@ class _RegexTesterPageState extends State<RegexTesterPage> {
 
             if (_error != null)
               _FeedbackCard(
-                color: theme.colorScheme.errorContainer,
-                foregroundColor: theme.colorScheme.onErrorContainer,
+                color: theme.palette.dangerContainer,
+                foregroundColor: theme.palette.onDangerContainer,
                 icon: Icons.error_outline,
                 title: l10n.errorInvalidInput,
                 child: SelectableText(
                   _error!,
                   style: TextStyle(
-                    color: theme.colorScheme.onErrorContainer,
+                    color: theme.palette.onDangerContainer,
                     fontFamily: 'monospace',
                     fontSize: 12,
                   ),
@@ -315,8 +316,8 @@ class _RegexTesterPageState extends State<RegexTesterPage> {
 
             if (_error == null && _regex != null) ...[
               _FeedbackCard(
-                color: theme.colorScheme.surfaceContainerHigh,
-                foregroundColor: theme.colorScheme.onSurface,
+                color: theme.palette.elevatedBackground,
+                foregroundColor: theme.palette.textPrimary,
                 icon: Icons.find_in_page_outlined,
                 title: l10n.labelMatchPreview,
                 child: RichText(
@@ -324,7 +325,7 @@ class _RegexTesterPageState extends State<RegexTesterPage> {
                     style: TextStyle(
                       fontFamily: 'monospace',
                       fontSize: 13,
-                      color: theme.colorScheme.onSurface,
+                      color: theme.palette.textPrimary,
                     ),
                     children: _buildHighlightedSpans(),
                   ),
@@ -349,14 +350,14 @@ class _RegexTesterPageState extends State<RegexTesterPage> {
                                   vertical: 2,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: theme.colorScheme.primaryContainer,
+                                  color: theme.palette.accentContainer,
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
                                   '#${index + 1}',
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    color: theme.colorScheme.onPrimaryContainer,
+                                    color: theme.palette.onAccentContainer,
                                     fontSize: 12,
                                   ),
                                 ),
@@ -367,7 +368,7 @@ class _RegexTesterPageState extends State<RegexTesterPage> {
                                 style: TextStyle(
                                   fontFamily: 'monospace',
                                   fontSize: 12,
-                                  color: theme.colorScheme.onSurfaceVariant,
+                                  color: theme.palette.textMuted,
                                 ),
                               ),
                               const Spacer(),
@@ -388,7 +389,7 @@ class _RegexTesterPageState extends State<RegexTesterPage> {
                               l10n.labelGroups,
                               style: TextStyle(
                                 fontSize: 11,
-                                color: theme.colorScheme.onSurfaceVariant,
+                                color: theme.palette.textMuted,
                               ),
                             ),
                             ...List.generate(match.groupCount, (gi) {

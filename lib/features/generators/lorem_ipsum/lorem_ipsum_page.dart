@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
 import 'package:bitkit/core/widgets/input_output_panels.dart';
@@ -204,7 +205,7 @@ class _LoremIpsumPageState extends State<LoremIpsumPage> {
                         Text(
                           l10n.labelOptions,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.primary,
+                            color: theme.palette.accent,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

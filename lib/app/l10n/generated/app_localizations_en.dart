@@ -76,6 +76,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolCodeExtractorDesc => 'Extract JSON, SQL, or text from escaped code strings.';
 
   @override
+  String get toolCodeStringBuilder => 'Code String Builder';
+
+  @override
+  String get toolCodeStringBuilderDesc => 'Turn multiline text into language-specific string code.';
+
+  @override
   String get toolDateTime => 'Date / Time';
 
   @override
@@ -104,6 +110,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolBase64EncoderDesc => 'Transform text to and from Base64.';
+
+  @override
+  String get toolBinaryBase64 => 'Binary Base64 / Data URL';
+
+  @override
+  String get toolBinaryBase64Desc => 'Preview image Data URLs and convert files to Base64.';
 
   @override
   String get toolJwtDecoder => 'JWT Decoder';
@@ -178,6 +190,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolMarkdownPreviewDesc => 'Write Markdown and preview the rendered result.';
 
   @override
+  String get toolSvgPreview => 'SVG Preview';
+
+  @override
+  String get toolSvgPreviewDesc => 'Preview SVG source and convert SVG Data URLs.';
+
+  @override
   String get toolDiffViewer => 'Text Diff';
 
   @override
@@ -223,7 +241,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSidebarTitle => 'Toolbox';
 
   @override
-  String get homeSidebarSubtitle => '24 tools across 7 categories';
+  String get homeSidebarSubtitle => '27 tools across 7 categories';
 
   @override
   String get homeRecentTools => 'Recent tools';
@@ -248,6 +266,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionDecode => 'Decode';
+
+  @override
+  String get actionCreate => 'Create';
 
   @override
   String get actionFormat => 'Format';
@@ -307,7 +328,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsVersion => 'Version 1.0.0';
 
   @override
-  String get settingsCoverage => '24 tools · 7 categories · 2 languages';
+  String get settingsCoverage => '27 tools · 7 categories · 2 languages';
 
   @override
   String settingsCurrentTheme(String value) {
@@ -353,6 +374,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clipboardDetectedBase64 => 'Detected Base64 content';
 
   @override
+  String get clipboardDetectedBinaryBase64 => 'Detected binary Base64 content';
+
+  @override
   String get clipboardDetectedColor => 'Detected a HEX color value';
 
   @override
@@ -368,6 +392,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clipboardDetectedXml => 'Detected XML content';
 
   @override
+  String get clipboardDetectedSvg => 'Detected SVG image content';
+
+  @override
   String get clipboardDetectedSql => 'Detected SQL content';
 
   @override
@@ -378,6 +405,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clipboardDetectedCodeString => 'Detected an escaped or concatenated code string';
+
+  @override
+  String get clipboardDetectedMultilineText => 'Detected multiline text';
 
   @override
   String get extractorSourceLabel => 'Code String Input';
@@ -436,6 +466,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelJson => 'JSON';
 
   @override
+  String get builderInput => 'Multiline Text';
+
+  @override
+  String get builderInputHint => 'Paste text to turn into code string literals...';
+
+  @override
+  String get builderOutput => 'String Code';
+
+  @override
+  String get builderLanguage => 'Language';
+
+  @override
+  String get builderCompatibility => 'Compatibility';
+
+  @override
+  String get builderCompatible => 'Compatible';
+
+  @override
+  String get builderModern => 'Modern';
+
+  @override
+  String get builderOutputStyle => 'Output style';
+
+  @override
+  String get builderStyleLiteral => 'Literal';
+
+  @override
+  String get builderStyleConcatenated => 'Concatenated';
+
+  @override
+  String get builderStyleSingleLine => 'Single line';
+
+  @override
+  String get builderVariableName => 'Variable name';
+
+  @override
+  String get builderIncludeAssignment => 'Generate assignment';
+
+  @override
+  String get builderPreserveTextNewlines => 'Preserve text newlines';
+
+  @override
+  String get builderKeepCodeLineBreaks => 'Keep code line breaks';
+
+  @override
+  String get builderCompactMode => 'Compact mode';
+
+  @override
+  String get builderNormalizedInput => 'Normalized input';
+
+  @override
+  String get builderTrailingNewline => 'Trailing newline';
+
+  @override
+  String get builderModernFallback => 'Modern syntax fell back';
+
+  @override
+  String get builderYes => 'Yes';
+
+  @override
+  String get builderNo => 'No';
+
+  @override
   String get labelJsonPath => 'JSONPath';
 
   @override
@@ -479,6 +572,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hintPasteJwt => 'Paste JWT token here...';
+
+  @override
+  String get hintJwtSecret => 'Secret for HMAC signing...';
 
   @override
   String get hintRegexPattern => 'Enter regex pattern (e.g. \\d+)...';
@@ -619,6 +715,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelOptions => 'Options';
 
   @override
+  String get labelAdvancedOptions => 'Advanced options';
+
+  @override
+  String get labelAlgorithm => 'Algorithm';
+
+  @override
+  String get labelSecret => 'Secret';
+
+  @override
+  String get labelIndent => 'Indent';
+
+  @override
+  String get labelSortKeys => 'Sort keys';
+
+  @override
+  String get labelBase64Padding => 'Include Base64 padding';
+
+  @override
+  String get binaryBase64OpenFile => 'Open file';
+
+  @override
+  String get binaryBase64Input => 'Data URL or Base64';
+
+  @override
+  String get binaryBase64InputHint => 'Paste data:image/png;base64,... or image Base64...';
+
+  @override
+  String get binaryBase64Details => 'Details';
+
+  @override
+  String get binaryBase64DataUrl => 'Data URL';
+
+  @override
+  String get binaryBase64MimeType => 'MIME type';
+
+  @override
+  String get binaryBase64Size => 'Size';
+
+  @override
+  String get binaryBase64PreviewAvailable => 'Image preview available';
+
+  @override
+  String get binaryBase64PreviewUnavailable => 'Preview unavailable';
+
+  @override
+  String get binaryBase64ShareDecodedFile => 'Share decoded file';
+
+  @override
   String get labelLength => 'Length';
 
   @override
@@ -689,6 +833,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get messageEnterTextToGenerateQr => 'Enter text to generate QR code';
+
+  @override
+  String get messageJwtDecodeNotVerify => 'JWT decoding only parses token contents. It does not verify signatures unless you create a signed token with a secret.';
 
   @override
   String errorInvalidJson(Object error) {
@@ -780,6 +927,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hintTypeMarkdown => 'Type Markdown here...';
 
   @override
+  String get svgPreviewOpenFile => 'Open SVG file';
+
+  @override
+  String get svgPreviewInput => 'SVG Source or Data URL';
+
+  @override
+  String get svgPreviewInputHint => 'Paste <svg ...> or data:image/svg+xml,...';
+
+  @override
+  String get svgPreviewDetails => 'Details';
+
+  @override
+  String get svgPreviewSource => 'SVG Source';
+
+  @override
+  String get svgPreviewDataUrl => 'SVG Data URL';
+
+  @override
+  String get svgPreviewSourceKind => 'Source';
+
+  @override
+  String get svgPreviewSize => 'Size';
+
+  @override
+  String get svgPreviewSecurity => 'Security';
+
+  @override
+  String get svgPreviewSafeStatic => 'Static SVG accepted';
+
+  @override
+  String get svgPreviewKindSource => 'SVG source';
+
+  @override
+  String get svgPreviewKindDataUrl => 'UTF-8 Data URL';
+
+  @override
+  String get svgPreviewKindBase64DataUrl => 'Base64 Data URL';
+
+  @override
+  String get svgPreviewPreviewUnavailable => 'Preview unavailable';
+
+  @override
   String get hintDiffOriginal => 'Enter original text...';
 
   @override
@@ -847,6 +1036,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get jsonExplorerSample => 'Sample';
 
   @override
+  String get jsonExplorerLoadingFile => 'Loading file...';
+
+  @override
   String get jsonExplorerParsing => 'Parsing JSON...';
 
   @override
@@ -868,6 +1060,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jsonExplorerCopyFormatted => 'Copy formatted';
+
+  @override
+  String get jsonExplorerShowFormatted => 'Show formatted value';
+
+  @override
+  String get jsonExplorerFormattedDeferred => 'Formatted output is deferred for large values. Use Show formatted value or Copy formatted when you need the full JSON.';
+
+  @override
+  String get jsonExplorerRawValue => 'Raw value';
+
+  @override
+  String get jsonExplorerUtcTime => 'UTC time';
+
+  @override
+  String get jsonExplorerLocalTime => 'Local time';
+
+  @override
+  String get jsonExplorerBreadcrumbParsed => 'parsed';
 
   @override
   String get jsonExplorerExpandStringJson => 'Expand JSON string';

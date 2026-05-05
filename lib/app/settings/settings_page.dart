@@ -1,6 +1,7 @@
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/app/settings/app_settings_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -24,7 +25,7 @@ class SettingsPage extends ConsumerWidget {
     };
 
     return Material(
-      color: Theme.of(context).colorScheme.surface,
+      color: Theme.of(context).palette.pageBackground,
       child: SafeArea(
         top: false,
         child: ListView(
@@ -189,9 +190,9 @@ class _SettingsPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
+        color: theme.palette.panelBackground,
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
+        border: Border.all(color: theme.palette.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -199,7 +200,7 @@ class _SettingsPanel extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, size: 22, color: theme.colorScheme.onSurfaceVariant),
+              Icon(icon, size: 22, color: theme.palette.textMuted),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -215,14 +216,14 @@ class _SettingsPanel extends StatelessWidget {
                     Text(
                       summary,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                        color: theme.palette.textMuted,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       description,
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                        color: theme.palette.textMuted,
                       ),
                     ),
                   ],

@@ -7,9 +7,13 @@ import 'package:bitkit/core/services/json_explorer_service.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+String _decodeUtf8Bytes(Uint8List bytes) => utf8.decode(bytes);
 
 class JsonExplorerPage extends StatefulWidget {
   final String? initialInput;
@@ -21,6 +25,8 @@ class JsonExplorerPage extends StatefulWidget {
 }
 
 enum _JsonExplorerStage { input, explore }
+
+enum _JsonExplorerSourceKind { paste, file }
 
 class _JsonExplorerPageState extends State<JsonExplorerPage>
     with TickerProviderStateMixin {
@@ -53,12 +59,18 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
   JsonExplorerStats? _stats;
   String? _error;
   String? _sourceLabel;
+  String? _documentText;
+  _JsonExplorerSourceKind _sourceKind = _JsonExplorerSourceKind.paste;
+  bool _loadingFile = false;
   bool _parsing = false;
   bool _searching = false;
   bool _pathSearching = false;
+  bool _showFullFormattedValue = false;
   bool _parsedInitialInput = false;
   _JsonExplorerStage _stage = _JsonExplorerStage.input;
   int _parseToken = 0;
+  int _searchToken = 0;
+  int _jsonPathToken = 0;
   Timer? _searchDebounce;
 
   List<_ExplorerColumn> _columns = const [];
@@ -68,6 +80,11 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
   List<JsonExplorerSearchResult> _searchResults = const [];
   List<JsonExplorerPathResult> _jsonPathResults = const [];
   String? _queryError;
+
+  bool get _canSaveHistory =>
+      _root != null &&
+      _sourceKind == _JsonExplorerSourceKind.paste &&
+      (_documentText ?? _inputController.text).trim().isNotEmpty;
 
   @override
   void initState() {
@@ -106,6 +123,12 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
     final l10n = AppLocalizations.of(context)!;
     final width = MediaQuery.sizeOf(context).width;
     final compact = width < 900;
+    final body =
+        _stage == _JsonExplorerStage.input
+            ? _buildInputStage(l10n)
+            : compact
+            ? _buildCompactExploreBody(l10n)
+            : _buildWideExploreBody(l10n);
 
     return ToolScaffold(
       title: l10n.toolJsonExplorer,
@@ -114,15 +137,23 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
         IconButton(
           tooltip: l10n.jsonExplorerOpenFile,
           icon: const Icon(Icons.folder_open_outlined),
-          onPressed: _openFile,
+          onPressed: _loadingFile || _parsing ? null : _openFile,
         ),
       ],
       body:
-          _stage == _JsonExplorerStage.input
-              ? _buildInputStage(l10n)
-              : compact
-              ? _buildCompactExploreBody(l10n)
-              : _buildWideExploreBody(l10n),
+          _stage == _JsonExplorerStage.explore && (_loadingFile || _parsing)
+              ? Stack(
+                children: [
+                  body,
+                  _LoadingOverlay(
+                    message:
+                        _loadingFile
+                            ? l10n.jsonExplorerLoadingFile
+                            : l10n.jsonExplorerParsing,
+                  ),
+                ],
+              )
+              : body,
     );
   }
 
@@ -146,7 +177,7 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
               Text(
                 l10n.jsonExplorerInputDescription,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  color: Theme.of(context).palette.textMuted,
                 ),
               ),
               const SizedBox(height: 18),
@@ -218,9 +249,9 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
+        color: theme.palette.panelBackground,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
+        border: Border.all(color: theme.palette.border),
       ),
       child: Row(
         children: [
@@ -246,7 +277,7 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
                       stats.maxDepth,
                     ),
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+                      color: theme.palette.textMuted,
                     ),
                   ),
                 ],
@@ -262,7 +293,7 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
           const SizedBox(width: 8),
           IconButton(
             tooltip: l10n.actionSaveToHistory,
-            onPressed: _root == null ? null : () => _saveHistory(l10n),
+            onPressed: _canSaveHistory ? () => _saveHistory(l10n) : null,
             icon: const Icon(Icons.history),
           ),
         ],
@@ -287,7 +318,7 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
             IconButton(
               tooltip: l10n.jsonExplorerOpenFile,
               icon: const Icon(Icons.folder_open_outlined, size: 20),
-              onPressed: _openFile,
+              onPressed: _loadingFile || _parsing ? null : _openFile,
             ),
             PasteButton(
               onPasted: (value) {
@@ -308,6 +339,7 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
               (_) => setState(() {
                 _error = null;
                 _sourceLabel = null;
+                _sourceKind = _JsonExplorerSourceKind.paste;
               }),
         ),
         const SizedBox(height: 10),
@@ -316,9 +348,14 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
           runSpacing: 8,
           children: [
             FilledButton.icon(
-              onPressed: _parsing ? null : () => _parseInput(),
+              onPressed: _loadingFile || _parsing ? null : () => _parseInput(),
               icon: const Icon(Icons.play_arrow_outlined),
               label: Text(l10n.jsonExplorerParse),
+            ),
+            OutlinedButton.icon(
+              onPressed: _loadingFile || _parsing ? null : _openFile,
+              icon: const Icon(Icons.folder_open_outlined),
+              label: Text(l10n.jsonExplorerOpenFile),
             ),
             OutlinedButton.icon(
               onPressed: () {
@@ -329,7 +366,7 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
               label: Text(l10n.jsonExplorerSample),
             ),
             OutlinedButton.icon(
-              onPressed: _root == null ? null : () => _saveHistory(l10n),
+              onPressed: _canSaveHistory ? () => _saveHistory(l10n) : null,
               icon: const Icon(Icons.history),
               label: Text(l10n.actionSaveToHistory),
             ),
@@ -342,7 +379,7 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
           Text(
             l10n.historyCount(_history.length),
             style: theme.textTheme.titleSmall?.copyWith(
-              color: theme.colorScheme.primary,
+              color: theme.palette.accent,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -366,22 +403,22 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
     final stats = _stats;
     final color =
         _error != null
-            ? theme.colorScheme.errorContainer
-            : theme.colorScheme.surfaceContainerLow;
+            ? theme.palette.dangerContainer
+            : theme.palette.panelBackground;
     final foreground =
         _error != null
-            ? theme.colorScheme.onErrorContainer
-            : theme.colorScheme.onSurface;
+            ? theme.palette.onDangerContainer
+            : theme.palette.textPrimary;
 
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
+        border: Border.all(color: theme.palette.border),
       ),
       child:
-          _parsing
+          _loadingFile || _parsing
               ? Row(
                 children: [
                   const SizedBox(
@@ -390,7 +427,11 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
                     child: CircularProgressIndicator(strokeWidth: 2),
                   ),
                   const SizedBox(width: 10),
-                  Text(l10n.jsonExplorerParsing),
+                  Text(
+                    _loadingFile
+                        ? l10n.jsonExplorerLoadingFile
+                        : l10n.jsonExplorerParsing,
+                  ),
                 ],
               )
               : Column(
@@ -414,7 +455,7 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
                         stats.maxDepth,
                       ),
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                        color: theme.palette.textMuted,
                       ),
                     ),
                   ],
@@ -482,7 +523,7 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
           Text(
             _queryError!,
             style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.error,
+              color: theme.palette.danger,
             ),
           ),
         ],
@@ -490,6 +531,10 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
             _searchResults.isNotEmpty ||
             _jsonPathResults.isNotEmpty)
           _buildResultsStrip(l10n),
+        if (_columns.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          _buildBreadcrumbBar(l10n),
+        ],
         const SizedBox(height: 12),
         Expanded(
           child:
@@ -519,6 +564,13 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
                                     column: _columns[i],
                                     child: child,
                                   ),
+                              onDoubleTap:
+                                  (child) => _expandStringJsonChild(
+                                    columnIndex: i,
+                                    column: _columns[i],
+                                    child: child,
+                                    l10n: l10n,
+                                  ),
                             ),
                         ],
                       ),
@@ -526,6 +578,56 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
                   ),
         ),
       ],
+    );
+  }
+
+  Widget _buildBreadcrumbBar(AppLocalizations l10n) {
+    final theme = Theme.of(context);
+    final items = _breadcrumbItems(l10n);
+    return Container(
+      height: 40,
+      decoration: BoxDecoration(
+        color: theme.palette.panelBackground,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: theme.palette.border),
+      ),
+      child: ListView.separated(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        scrollDirection: Axis.horizontal,
+        itemCount: items.length,
+        separatorBuilder:
+            (context, index) => Icon(
+              Icons.chevron_right,
+              size: 16,
+              color: theme.palette.textMuted,
+            ),
+        itemBuilder: (context, index) {
+          final item = items[index];
+          final inParsedTree = _columns.any((column) => column.fromStringJson);
+          final selected =
+              _samePath(item.realPathSegments, _selectedPathSegments) &&
+              _samePath(item.parsedSegments, _selectedParsedSegments) &&
+              item.fromParsedTree == inParsedTree;
+          return Center(
+            child: TextButton(
+              onPressed: selected ? null : () => _selectBreadcrumbItem(item),
+              style: TextButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                minimumSize: const Size(0, 32),
+              ),
+              child: Text(
+                item.label,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -570,9 +672,9 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
       height: 88,
       margin: const EdgeInsets.only(top: 8),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
+        color: theme.palette.panelBackground,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
+        border: Border.all(color: theme.palette.border),
       ),
       child: ListView(scrollDirection: Axis.horizontal, children: results),
     );
@@ -592,7 +694,12 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
     final realPath = _service.formatPath(_selectedPathSegments);
     final insight = _service.insightFor(value);
     final isJsonString = insight.kind == JsonExplorerInsightKind.jsonString;
-    final prettyValue = _prettyOrPreview(value);
+    final deferFormattedValue = _shouldDeferFormattedValue(value);
+    final showFormattedValue = !deferFormattedValue || _showFullFormattedValue;
+    final displayedValue =
+        showFormattedValue
+            ? _prettyOrPreview(value)
+            : _deferredValuePreview(value, l10n);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -607,6 +714,23 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
         _DetailRow(label: l10n.labelJsonPath, value: path),
         const SizedBox(height: 8),
         _InsightBadge(insight: insight),
+        if (insight.timestamp != null) ...[
+          const SizedBox(height: 8),
+          _DetailRow(
+            label: l10n.jsonExplorerRawValue,
+            value: insight.timestamp!.rawValue,
+          ),
+          const SizedBox(height: 8),
+          _DetailRow(
+            label: l10n.jsonExplorerUtcTime,
+            value: insight.timestamp!.utcIso,
+          ),
+          const SizedBox(height: 8),
+          _DetailRow(
+            label: l10n.jsonExplorerLocalTime,
+            value: insight.timestamp!.localIso,
+          ),
+        ],
         const SizedBox(height: 12),
         Wrap(
           spacing: 8,
@@ -623,10 +747,16 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
               label: Text(l10n.jsonExplorerCopyValue),
             ),
             OutlinedButton.icon(
-              onPressed: () => _copy(prettyValue, l10n),
+              onPressed: () => _copyFormattedValue(value, l10n),
               icon: const Icon(Icons.data_object),
               label: Text(l10n.jsonExplorerCopyFormatted),
             ),
+            if (deferFormattedValue && !_showFullFormattedValue)
+              OutlinedButton.icon(
+                onPressed: () => setState(() => _showFullFormattedValue = true),
+                icon: const Icon(Icons.subject_outlined),
+                label: Text(l10n.jsonExplorerShowFormatted),
+              ),
           ],
         ),
         if (isJsonString) ...[
@@ -660,7 +790,7 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
                   return Container(
                     height: 160,
                     alignment: Alignment.center,
-                    color: theme.colorScheme.surfaceContainerLow,
+                    color: theme.palette.panelBackground,
                     child: const SizedBox(
                       width: 24,
                       height: 24,
@@ -672,7 +802,7 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
                     (_, __, ___) => Container(
                       height: 160,
                       alignment: Alignment.center,
-                      color: theme.colorScheme.errorContainer,
+                      color: theme.palette.dangerContainer,
                       child: Text(l10n.jsonExplorerImageLoadFailed),
                     ),
               ),
@@ -684,12 +814,12 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
           width: double.infinity,
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerLow,
+            color: theme.palette.panelBackground,
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: theme.colorScheme.outlineVariant),
+            border: Border.all(color: theme.palette.border),
           ),
           child: SelectableText(
-            prettyValue,
+            displayedValue,
             style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
           ),
         ),
@@ -697,11 +827,25 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
     );
   }
 
-  Future<void> _parseInput({String? sourceLabel}) async {
+  Future<void> _parseInput({String? sourceLabel}) {
+    return _parseDocument(
+      _inputController.text,
+      sourceLabel: sourceLabel,
+      sourceKind: _JsonExplorerSourceKind.paste,
+    );
+  }
+
+  Future<void> _parseDocument(
+    String input, {
+    String? sourceLabel,
+    required _JsonExplorerSourceKind sourceKind,
+  }) async {
     final l10n = AppLocalizations.of(context)!;
-    final input = _inputController.text;
     final token = ++_parseToken;
+    _searchToken++;
+    _jsonPathToken++;
     _searchDebounce?.cancel();
+    _parsedStringCache.clear();
 
     if (input.trim().isEmpty) {
       setState(() {
@@ -709,17 +853,24 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
         _stats = null;
         _error = null;
         _sourceLabel = null;
+        _documentText = null;
+        _sourceKind = sourceKind;
+        _loadingFile = false;
+        _parsing = false;
         _stage = _JsonExplorerStage.input;
         _columns = const [];
         _selectedValue = null;
         _searchResults = const [];
         _jsonPathResults = const [];
+        _queryError = null;
+        _showFullFormattedValue = false;
       });
       return;
     }
 
     setState(() {
       _parsing = true;
+      _loadingFile = false;
       _error = null;
       _sourceLabel =
           input.length > 10 * 1024 * 1024
@@ -733,6 +884,9 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
       setState(() {
         _root = result.root;
         _stats = result.stats;
+        _documentText = input;
+        _sourceKind = sourceKind;
+        _loadingFile = false;
         _parsing = false;
         _error = null;
         _sourceLabel = sourceLabel ?? l10n.jsonExplorerParsed;
@@ -749,54 +903,85 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
         _selectedPathSegments = const [];
         _selectedParsedSegments = const [];
         _selectedValue = result.root;
+        _searchResults = const [];
+        _jsonPathResults = const [];
         _queryError = null;
+        _showFullFormattedValue = false;
       });
     } catch (e) {
       if (!mounted || token != _parseToken) return;
       setState(() {
         _root = null;
         _stats = null;
+        _documentText = null;
+        _sourceKind = sourceKind;
+        _loadingFile = false;
         _parsing = false;
         _error = l10n.errorInvalidJson(e.toString());
         _stage = _JsonExplorerStage.input;
         _columns = const [];
         _selectedValue = null;
+        _showFullFormattedValue = false;
       });
     }
   }
 
   Future<void> _openFile() async {
     final l10n = AppLocalizations.of(context)!;
+    int? loadToken;
     try {
       final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['json', 'txt'],
-        withData: true,
+        withData: false,
       );
       if (result == null || result.files.isEmpty) return;
 
       final file = result.files.single;
-      final bytes = file.bytes ?? await File(file.path!).readAsBytes();
+      setState(() {
+        _loadingFile = true;
+        _error = null;
+        _sourceLabel = l10n.jsonExplorerLoadingFile;
+      });
+      loadToken = ++_parseToken;
+      final bytes =
+          file.bytes ??
+          (file.path == null
+              ? throw StateError('No file path was provided.')
+              : await File(file.path!).readAsBytes());
+      if (!mounted || loadToken != _parseToken) return;
       if (bytes.isEmpty) {
-        setState(() => _error = l10n.jsonExplorerEmptyFile);
+        setState(() {
+          _loadingFile = false;
+          _error = l10n.jsonExplorerEmptyFile;
+        });
         return;
       }
-      final text = utf8.decode(bytes);
-      _inputController.text = text;
+      final text = await compute(_decodeUtf8Bytes, bytes);
+      if (!mounted || loadToken != _parseToken) return;
       unawaited(
-        _parseInput(
+        _parseDocument(
+          text,
           sourceLabel: l10n.jsonExplorerLoadedFile(
             file.name,
             _formatBytes(bytes.length),
           ),
+          sourceKind: _JsonExplorerSourceKind.file,
         ),
       );
     } catch (e) {
-      setState(() => _error = l10n.jsonExplorerFileReadError(e.toString()));
+      if (!mounted || (loadToken != null && loadToken != _parseToken)) return;
+      setState(() {
+        _loadingFile = false;
+        _error = l10n.jsonExplorerFileReadError(e.toString());
+      });
     }
   }
 
   void _clear() {
+    _parseToken++;
+    _searchToken++;
+    _jsonPathToken++;
     _inputController.clear();
     _searchController.clear();
     _jsonPathController.clear();
@@ -806,16 +991,24 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
       _stats = null;
       _error = null;
       _sourceLabel = null;
+      _documentText = null;
+      _sourceKind = _JsonExplorerSourceKind.paste;
+      _loadingFile = false;
+      _parsing = false;
       _stage = _JsonExplorerStage.input;
       _columns = const [];
       _selectedValue = null;
       _searchResults = const [];
       _jsonPathResults = const [];
       _queryError = null;
+      _showFullFormattedValue = false;
     });
   }
 
   void _returnToInput() {
+    if (_sourceKind == _JsonExplorerSourceKind.file) {
+      _inputController.clear();
+    }
     setState(() {
       _stage = _JsonExplorerStage.input;
       _queryError = null;
@@ -823,7 +1016,8 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
   }
 
   void _saveHistory(AppLocalizations l10n) {
-    final input = _inputController.text;
+    if (_sourceKind != _JsonExplorerSourceKind.paste) return;
+    final input = _documentText ?? _inputController.text;
     if (input.trim().isEmpty) return;
     final label = _sourceLabel ?? l10n.toolJsonExplorer;
     setState(() {
@@ -870,7 +1064,9 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
       _selectedPathSegments = realPath;
       _selectedParsedSegments = parsedPath;
       _selectedValue = childValue;
+      _showFullFormattedValue = false;
     });
+    if (childValue is Map || childValue is List) _scrollColumnsToEnd();
   }
 
   Future<void> _expandSelectedStringJson(AppLocalizations l10n) async {
@@ -917,7 +1113,9 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
         ];
         _selectedParsedSegments = const [];
         _selectedValue = parsed;
+        _showFullFormattedValue = false;
       });
+      _scrollColumnsToEnd();
     } catch (e) {
       setState(() => _queryError = l10n.errorInvalidJson(e.toString()));
     }
@@ -931,8 +1129,14 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
   Future<void> _runSearch() async {
     final l10n = AppLocalizations.of(context)!;
     final query = _searchController.text.trim();
-    if (query.isEmpty || _root == null) {
-      setState(() => _searchResults = const []);
+    final sourceText = _documentText;
+    final parseToken = _parseToken;
+    final searchToken = ++_searchToken;
+    if (query.isEmpty || _root == null || sourceText == null) {
+      setState(() {
+        _searching = false;
+        _searchResults = const [];
+      });
       return;
     }
     setState(() {
@@ -940,8 +1144,12 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
       _queryError = null;
     });
     try {
-      final results = await _service.searchAsync(_inputController.text, query);
-      if (!mounted) return;
+      final results = await _service.searchAsync(sourceText, query);
+      if (!mounted ||
+          parseToken != _parseToken ||
+          searchToken != _searchToken) {
+        return;
+      }
       setState(() {
         _searchResults = results;
         _searching = false;
@@ -951,7 +1159,11 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
                 : null;
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted ||
+          parseToken != _parseToken ||
+          searchToken != _searchToken) {
+        return;
+      }
       setState(() {
         _searching = false;
         _queryError = e.toString();
@@ -962,8 +1174,14 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
   Future<void> _evaluateJsonPath() async {
     final l10n = AppLocalizations.of(context)!;
     final expression = _jsonPathController.text.trim();
-    if (expression.isEmpty || _root == null) {
-      setState(() => _jsonPathResults = const []);
+    final sourceText = _documentText;
+    final parseToken = _parseToken;
+    final jsonPathToken = ++_jsonPathToken;
+    if (expression.isEmpty || _root == null || sourceText == null) {
+      setState(() {
+        _pathSearching = false;
+        _jsonPathResults = const [];
+      });
       return;
     }
     setState(() {
@@ -972,10 +1190,14 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
     });
     try {
       final results = await _service.evaluateJsonPathAsync(
-        _inputController.text,
+        sourceText,
         expression,
       );
-      if (!mounted) return;
+      if (!mounted ||
+          parseToken != _parseToken ||
+          jsonPathToken != _jsonPathToken) {
+        return;
+      }
       setState(() {
         _jsonPathResults = results;
         _pathSearching = false;
@@ -985,7 +1207,11 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
                 : null;
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted ||
+          parseToken != _parseToken ||
+          jsonPathToken != _jsonPathToken) {
+        return;
+      }
       setState(() {
         _pathSearching = false;
         _queryError = l10n.errorInvalidJsonPath(e.toString());
@@ -1011,7 +1237,9 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
       _selectedParsedSegments = const [];
       _selectedValue = value;
       _columns = _columnsForRealPath(pathSegments);
+      _showFullFormattedValue = false;
     });
+    _scrollColumnsToEnd();
   }
 
   void _selectVirtualPath(
@@ -1035,7 +1263,117 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
         ..._columnsForRealPath(realPathSegments),
         ..._columnsForParsedPath(realPathSegments, parsedRoot, parsedSegments),
       ];
+      _showFullFormattedValue = false;
     });
+    _scrollColumnsToEnd();
+  }
+
+  List<_BreadcrumbItem> _breadcrumbItems(AppLocalizations l10n) {
+    final items = <_BreadcrumbItem>[
+      const _BreadcrumbItem(
+        label: r'$',
+        realPathSegments: [],
+        parsedSegments: [],
+        fromParsedTree: false,
+      ),
+    ];
+    final realPath = <Object>[];
+    for (final segment in _selectedPathSegments) {
+      realPath.add(segment);
+      items.add(
+        _BreadcrumbItem(
+          label: _breadcrumbSegmentLabel(segment),
+          realPathSegments: List<Object>.from(realPath),
+          parsedSegments: const [],
+          fromParsedTree: false,
+        ),
+      );
+    }
+
+    final inParsedTree = _columns.any((column) => column.fromStringJson);
+    if (inParsedTree) {
+      items.add(
+        _BreadcrumbItem(
+          label: l10n.jsonExplorerBreadcrumbParsed,
+          realPathSegments: _selectedPathSegments,
+          parsedSegments: const [],
+          fromParsedTree: true,
+        ),
+      );
+      final parsedPath = <Object>[];
+      for (final segment in _selectedParsedSegments) {
+        parsedPath.add(segment);
+        items.add(
+          _BreadcrumbItem(
+            label: _breadcrumbSegmentLabel(segment),
+            realPathSegments: _selectedPathSegments,
+            parsedSegments: List<Object>.from(parsedPath),
+            fromParsedTree: true,
+          ),
+        );
+      }
+    }
+    return items;
+  }
+
+  void _selectBreadcrumbItem(_BreadcrumbItem item) {
+    if (!item.fromParsedTree) {
+      _selectRealPath(item.realPathSegments);
+      return;
+    }
+
+    final realValue = _service.valueAt(_root, item.realPathSegments);
+    if (realValue is! String) {
+      _selectRealPath(item.realPathSegments);
+      return;
+    }
+    final parsedRoot =
+        _parsedStringCache[_service.formatPath(item.realPathSegments)] ??
+        _service.parseStringifiedJson(realValue);
+    if (parsedRoot == null) return;
+    _parsedStringCache[_service.formatPath(item.realPathSegments)] = parsedRoot;
+    final value = _service.valueAt(parsedRoot, item.parsedSegments);
+    _selectVirtualPath(item.realPathSegments, item.parsedSegments, value);
+  }
+
+  Future<void> _expandStringJsonChild({
+    required int columnIndex,
+    required _ExplorerColumn column,
+    required JsonExplorerChild child,
+    required AppLocalizations l10n,
+  }) async {
+    if (child.value is! String ||
+        _service.insightFor(child.value).kind !=
+            JsonExplorerInsightKind.jsonString) {
+      return;
+    }
+    _selectChild(columnIndex: columnIndex, column: column, child: child);
+    await _expandSelectedStringJson(l10n);
+  }
+
+  void _scrollColumnsToEnd() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_columnsScrollController.hasClients) return;
+      final position = _columnsScrollController.position;
+      _columnsScrollController.animateTo(
+        position.maxScrollExtent,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  static bool _samePath(List<Object> a, List<Object> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  static String _breadcrumbSegmentLabel(Object segment) {
+    if (segment is int) return '[$segment]';
+    return segment.toString();
   }
 
   List<_ExplorerColumn> _columnsForRealPath(List<Object> pathSegments) {
@@ -1122,9 +1460,25 @@ class _JsonExplorerPageState extends State<JsonExplorerPage>
     }
   }
 
+  bool _shouldDeferFormattedValue(Object? value) {
+    if (value is! Map && value is! List) return false;
+    if (identical(value, _root) && (_stats?.nodes ?? 0) > 200) return true;
+    return _service.childCountOf(value) > 50;
+  }
+
+  String _deferredValuePreview(Object? value, AppLocalizations l10n) {
+    final preview = _service.preview(value, maxLength: 4000);
+    return '${l10n.jsonExplorerFormattedDeferred}\n\n$preview';
+  }
+
   String _rawValueText(Object? value) {
     if (value is String) return value;
+    if (value is Map || value is List) return _service.preview(value);
     return _prettyOrPreview(value);
+  }
+
+  void _copyFormattedValue(Object? value, AppLocalizations l10n) {
+    _copy(_prettyOrPreview(value), l10n);
   }
 
   void _copy(String value, AppLocalizations l10n) {
@@ -1172,14 +1526,18 @@ class _ExplorerColumn {
   final List<Object> realPathSegments;
   final List<Object> parsedSegments;
   final bool fromStringJson;
+  final List<Object>? childKeys;
 
-  const _ExplorerColumn({
+  _ExplorerColumn({
     required this.title,
     required this.value,
     required this.realPathSegments,
     required this.parsedSegments,
     required this.fromStringJson,
-  });
+  }) : childKeys =
+           value is Map
+               ? value.keys.map((key) => key.toString()).toList(growable: false)
+               : null;
 }
 
 class _JsonExplorerHistoryEntry {
@@ -1196,12 +1554,27 @@ class _JsonExplorerHistoryEntry {
   });
 }
 
+class _BreadcrumbItem {
+  final String label;
+  final List<Object> realPathSegments;
+  final List<Object> parsedSegments;
+  final bool fromParsedTree;
+
+  const _BreadcrumbItem({
+    required this.label,
+    required this.realPathSegments,
+    required this.parsedSegments,
+    required this.fromParsedTree,
+  });
+}
+
 class _ColumnView extends StatelessWidget {
   final _ExplorerColumn column;
   final List<Object> selectedPath;
   final List<Object> selectedParsedPath;
   final JsonExplorerService service;
   final ValueChanged<JsonExplorerChild> onTap;
+  final ValueChanged<JsonExplorerChild> onDoubleTap;
 
   const _ColumnView({
     required this.column,
@@ -1209,23 +1582,24 @@ class _ColumnView extends StatelessWidget {
     required this.selectedParsedPath,
     required this.service,
     required this.onTap,
+    required this.onDoubleTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final children = service.childrenOf(
-      column.value,
-      column.fromStringJson ? column.parsedSegments : column.realPathSegments,
-    );
+    final parentPathSegments =
+        column.fromStringJson ? column.parsedSegments : column.realPathSegments;
+    final childCount =
+        column.childKeys?.length ?? service.childCountOf(column.value);
 
     return Container(
       width: 280,
       margin: const EdgeInsets.only(right: 8),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
+        color: theme.palette.panelBackground,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
+        border: Border.all(color: theme.palette.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1243,12 +1617,13 @@ class _ColumnView extends StatelessWidget {
           const Divider(height: 1),
           Expanded(
             child:
-                children.isEmpty
+                childCount == 0
                     ? const SizedBox()
                     : ListView.builder(
-                      itemCount: children.length,
+                      itemCount: childCount,
                       itemBuilder: (context, index) {
-                        final child = children[index];
+                        final child = _childAt(parentPathSegments, index);
+                        if (child == null) return const SizedBox.shrink();
                         final isContainer =
                             child.value is Map || child.value is List;
                         final selected =
@@ -1264,6 +1639,7 @@ class _ColumnView extends StatelessWidget {
                           isContainer: isContainer,
                           service: service,
                           onTap: () => onTap(child),
+                          onDoubleTap: () => onDoubleTap(child),
                         );
                       },
                     ),
@@ -1280,6 +1656,22 @@ class _ColumnView extends StatelessWidget {
     }
     return true;
   }
+
+  JsonExplorerChild? _childAt(List<Object> parentPathSegments, int index) {
+    final childKeys = column.childKeys;
+    if (childKeys != null) {
+      if (index < 0 || index >= childKeys.length || column.value is! Map) {
+        return null;
+      }
+      final key = childKeys[index];
+      return JsonExplorerChild(
+        key: key,
+        value: (column.value! as Map)[key],
+        pathSegments: [...parentPathSegments, key],
+      );
+    }
+    return service.childAt(column.value, parentPathSegments, index);
+  }
 }
 
 class _ColumnNodeTile extends StatelessWidget {
@@ -1288,6 +1680,7 @@ class _ColumnNodeTile extends StatelessWidget {
   final bool isContainer;
   final JsonExplorerService service;
   final VoidCallback onTap;
+  final VoidCallback onDoubleTap;
 
   const _ColumnNodeTile({
     required this.child,
@@ -1295,6 +1688,7 @@ class _ColumnNodeTile extends StatelessWidget {
     required this.isContainer,
     required this.service,
     required this.onTap,
+    required this.onDoubleTap,
   });
 
   @override
@@ -1302,6 +1696,8 @@ class _ColumnNodeTile extends StatelessWidget {
     final theme = Theme.of(context);
     final value = child.value;
     final insight = service.insightFor(value);
+    final isJsonString = insight.kind == JsonExplorerInsightKind.jsonString;
+    final canExpand = isContainer || isJsonString;
     final icon = switch (service.typeOf(value)) {
       JsonExplorerNodeType.object => Icons.data_object,
       JsonExplorerNodeType.array => Icons.list_alt,
@@ -1312,9 +1708,10 @@ class _ColumnNodeTile extends StatelessWidget {
     };
 
     return Material(
-      color: selected ? theme.colorScheme.primaryContainer : Colors.transparent,
+      color: selected ? theme.palette.accentContainer : Colors.transparent,
       child: InkWell(
         onTap: onTap,
+        onDoubleTap: isJsonString ? onDoubleTap : null,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           child: Row(
@@ -1334,20 +1731,25 @@ class _ColumnNodeTile extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      insight.kind == JsonExplorerInsightKind.jsonString
-                          ? 'JSON string'
-                          : service.preview(value),
+                      isJsonString ? 'JSON string' : service.preview(value),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                        color: theme.palette.textMuted,
                         fontFamily: isContainer ? null : 'monospace',
                       ),
                     ),
                   ],
                 ),
               ),
-              if (isContainer) const Icon(Icons.chevron_right, size: 18),
+              if (canExpand)
+                SizedBox(
+                  width: 22,
+                  child: Icon(
+                    isJsonString ? Icons.unfold_more : Icons.chevron_right,
+                    size: 18,
+                  ),
+                ),
             ],
           ),
         ),
@@ -1371,7 +1773,7 @@ class _DetailRow extends StatelessWidget {
         Text(
           label,
           style: theme.textTheme.labelMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
+            color: theme.palette.textMuted,
           ),
         ),
         const SizedBox(height: 4),
@@ -1393,11 +1795,11 @@ class _InsightBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color = switch (insight.kind) {
-      JsonExplorerInsightKind.imageUrl => theme.colorScheme.tertiaryContainer,
-      JsonExplorerInsightKind.url => theme.colorScheme.secondaryContainer,
-      JsonExplorerInsightKind.jsonString => theme.colorScheme.primaryContainer,
-      JsonExplorerInsightKind.color => theme.colorScheme.primaryContainer,
-      _ => theme.colorScheme.surfaceContainerHighest,
+      JsonExplorerInsightKind.imageUrl => theme.palette.secondaryContainer,
+      JsonExplorerInsightKind.url => theme.palette.secondaryContainer,
+      JsonExplorerInsightKind.jsonString => theme.palette.accentContainer,
+      JsonExplorerInsightKind.color => theme.palette.accentContainer,
+      _ => theme.palette.codeBackground,
     };
     return Container(
       padding: const EdgeInsets.all(10),
@@ -1415,7 +1817,7 @@ class _InsightBadge extends StatelessWidget {
               decoration: BoxDecoration(
                 color: _parseHexColor(insight.detail!),
                 borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: theme.colorScheme.outline),
+                border: Border.all(color: theme.palette.borderStrong),
               ),
             ),
             const SizedBox(width: 8),
@@ -1459,7 +1861,7 @@ class _HistoryTile extends StatelessWidget {
         title: Text(entry.label, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text(entry.sizeLabel),
         onTap: onTap,
-        textColor: theme.colorScheme.onSurface,
+        textColor: theme.palette.textPrimary,
       ),
     );
   }
@@ -1491,7 +1893,7 @@ class _ResultChip extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: theme.colorScheme.outlineVariant),
+            border: Border.all(color: theme.palette.border),
           ),
           child: Row(
             children: [
@@ -1516,7 +1918,7 @@ class _ResultChip extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                        color: theme.palette.textMuted,
                       ),
                     ),
                   ],
@@ -1543,7 +1945,50 @@ class _EmptyExplorerState extends StatelessWidget {
         message,
         textAlign: TextAlign.center,
         style: theme.textTheme.bodyMedium?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
+          color: theme.palette.textMuted,
+        ),
+      ),
+    );
+  }
+}
+
+class _LoadingOverlay extends StatelessWidget {
+  final String message;
+
+  const _LoadingOverlay({required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Positioned.fill(
+      child: ColoredBox(
+        color: theme.palette.pageBackground.withValues(alpha: 0.62),
+        child: Center(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+            decoration: BoxDecoration(
+              color: theme.palette.elevatedBackground,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: theme.palette.border),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  message,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

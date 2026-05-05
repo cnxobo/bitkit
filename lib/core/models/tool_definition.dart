@@ -50,6 +50,14 @@ const allTools = <ToolDefinition>[
     routePath: '/converters/code-extractor',
   ),
   ToolDefinition(
+    id: 'code_string_builder',
+    nameL10nKey: 'toolCodeStringBuilder',
+    descriptionL10nKey: 'toolCodeStringBuilderDesc',
+    icon: Icons.integration_instructions_outlined,
+    category: ToolCategory.converters,
+    routePath: '/converters/code-string-builder',
+  ),
+  ToolDefinition(
     id: 'json_yaml',
     nameL10nKey: 'toolJsonYaml',
     descriptionL10nKey: 'toolJsonYamlDesc',
@@ -97,6 +105,14 @@ const allTools = <ToolDefinition>[
     icon: Icons.lock_outline,
     category: ToolCategory.encoders,
     routePath: '/encoders/base64',
+  ),
+  ToolDefinition(
+    id: 'binary_base64',
+    nameL10nKey: 'toolBinaryBase64',
+    descriptionL10nKey: 'toolBinaryBase64Desc',
+    icon: Icons.image_search_outlined,
+    category: ToolCategory.encoders,
+    routePath: '/encoders/binary-base64',
   ),
   ToolDefinition(
     id: 'jwt_decoder',
@@ -197,6 +213,14 @@ const allTools = <ToolDefinition>[
     icon: Icons.article,
     category: ToolCategory.text,
     routePath: '/text/markdown-preview',
+  ),
+  ToolDefinition(
+    id: 'svg_preview',
+    nameL10nKey: 'toolSvgPreview',
+    descriptionL10nKey: 'toolSvgPreviewDesc',
+    icon: Icons.polyline_outlined,
+    category: ToolCategory.text,
+    routePath: '/text/svg-preview',
   ),
   ToolDefinition(
     id: 'diff_viewer',

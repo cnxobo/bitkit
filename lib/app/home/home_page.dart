@@ -10,6 +10,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+const _compactToolGridMaxExtent = 180.0;
+const _wideToolGridMaxExtent = 198.0;
+const _compactToolGridSpacing = 12.0;
+const _wideToolGridSpacing = 14.0;
+const _minimumReadableToolTileExtent = 152.0;
+
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
@@ -36,8 +42,9 @@ class _HomePageState extends ConsumerState<HomePage> {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final shell = AppShellScope.maybeOf(context);
-    final compact = MediaQuery.sizeOf(context).width < 720;
+    final compact = MediaQuery.sizeOf(context).width < AppBreakpoints.compact;
     final usesShellWideNav = shell != null && !compact;
+    final usesShellDrawerNav = shell != null && compact;
     final searchQuery = shell?.searchQuery ?? _localSearchQuery;
     final selectedCategory = shell?.selectedCategory ?? _localSelectedCategory;
     final selectedTools = _visibleTools(l10n, searchQuery, selectedCategory);
@@ -70,7 +77,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     }
 
     return Material(
-      color: theme.colorScheme.surface,
+      color: theme.palette.pageBackground,
       child: SafeArea(
         top: false,
         child: Padding(
@@ -87,6 +94,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                 _HomeSearchAndFilters(
                   searchQuery: searchQuery,
                   selectedCategory: selectedCategory,
+                  showCategoryFilters: !usesShellDrawerNav,
                   onSearchChanged: setSearchQuery,
                   onCategorySelected: selectCategory,
                 ),
@@ -103,7 +111,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                 Text(
                   l10n.homeSearchResults(searchQuery),
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                    color: theme.palette.textMuted,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
@@ -139,22 +147,48 @@ class _HomePageState extends ConsumerState<HomePage> {
                         ? _EmptyToolsState(
                           onClearSearch: () => setSearchQuery(''),
                         )
-                        : GridView.builder(
-                          gridDelegate:
-                              SliverGridDelegateWithMaxCrossAxisExtent(
-                                maxCrossAxisExtent: compact ? 180 : 198,
-                                mainAxisSpacing: compact ? 12 : 14,
-                                crossAxisSpacing: compact ? 12 : 14,
-                                mainAxisExtent: compact ? 226 : 198,
-                              ),
-                          itemCount: selectedTools.length,
-                          itemBuilder: (context, index) {
-                            final tool = selectedTools[index];
-                            return _ToolCard(
-                              tool: tool,
-                              name: getToolName(l10n, tool),
-                              description: getToolDescription(l10n, tool),
-                              onTap: () => context.go(tool.routePath),
+                        : LayoutBuilder(
+                          builder: (context, constraints) {
+                            final spacing =
+                                compact
+                                    ? _compactToolGridSpacing
+                                    : _wideToolGridSpacing;
+                            final useSingleColumn =
+                                compact &&
+                                constraints.maxWidth <
+                                    (_minimumReadableToolTileExtent * 2) +
+                                        spacing;
+
+                            final gridDelegate =
+                                useSingleColumn
+                                    ? SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 1,
+                                      mainAxisSpacing: spacing,
+                                      crossAxisSpacing: spacing,
+                                      childAspectRatio: 1,
+                                    )
+                                    : SliverGridDelegateWithMaxCrossAxisExtent(
+                                      maxCrossAxisExtent:
+                                          compact
+                                              ? _compactToolGridMaxExtent
+                                              : _wideToolGridMaxExtent,
+                                      mainAxisSpacing: spacing,
+                                      crossAxisSpacing: spacing,
+                                      childAspectRatio: 1,
+                                    );
+
+                            return GridView.builder(
+                              gridDelegate: gridDelegate,
+                              itemCount: selectedTools.length,
+                              itemBuilder: (context, index) {
+                                final tool = selectedTools[index];
+                                return _ToolCard(
+                                  tool: tool,
+                                  name: getToolName(l10n, tool),
+                                  description: getToolDescription(l10n, tool),
+                                  onTap: () => context.go(tool.routePath),
+                                );
+                              },
                             );
                           },
                         ),
@@ -175,6 +209,8 @@ class _HomePageState extends ConsumerState<HomePage> {
         return l10n.clipboardDetectedJwt;
       case ClipboardMatchReason.base64:
         return l10n.clipboardDetectedBase64;
+      case ClipboardMatchReason.binaryBase64:
+        return l10n.clipboardDetectedBinaryBase64;
       case ClipboardMatchReason.colorHex:
         return l10n.clipboardDetectedColor;
       case ClipboardMatchReason.dateTime:
@@ -185,6 +221,8 @@ class _HomePageState extends ConsumerState<HomePage> {
         return l10n.clipboardDetectedYaml;
       case ClipboardMatchReason.xml:
         return l10n.clipboardDetectedXml;
+      case ClipboardMatchReason.svg:
+        return l10n.clipboardDetectedSvg;
       case ClipboardMatchReason.sql:
         return l10n.clipboardDetectedSql;
       case ClipboardMatchReason.markdown:
@@ -193,6 +231,8 @@ class _HomePageState extends ConsumerState<HomePage> {
         return l10n.clipboardDetectedUrl;
       case ClipboardMatchReason.codeString:
         return l10n.clipboardDetectedCodeString;
+      case ClipboardMatchReason.multilineText:
+        return l10n.clipboardDetectedMultilineText;
     }
   }
 }
@@ -200,12 +240,14 @@ class _HomePageState extends ConsumerState<HomePage> {
 class _HomeSearchAndFilters extends StatefulWidget {
   final String searchQuery;
   final ToolCategory? selectedCategory;
+  final bool showCategoryFilters;
   final ValueChanged<String> onSearchChanged;
   final ValueChanged<ToolCategory?> onCategorySelected;
 
   const _HomeSearchAndFilters({
     required this.searchQuery,
     required this.selectedCategory,
+    required this.showCategoryFilters,
     required this.onSearchChanged,
     required this.onCategorySelected,
   });
@@ -261,26 +303,28 @@ class _HomeSearchAndFiltersState extends State<_HomeSearchAndFilters> {
                   ],
           onChanged: widget.onSearchChanged,
         ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            ChoiceChip(
-              label: Text(l10n.homeAllTools),
-              selected: widget.selectedCategory == null,
-              onSelected: (_) => widget.onCategorySelected(null),
-            ),
-            ...ToolCategory.values.map(
-              (category) => ChoiceChip(
-                label: Text(getCategoryName(l10n, category)),
-                avatar: Icon(getCategoryIcon(category), size: 18),
-                selected: widget.selectedCategory == category,
-                onSelected: (_) => widget.onCategorySelected(category),
+        if (widget.showCategoryFilters) ...[
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              ChoiceChip(
+                label: Text(l10n.homeAllTools),
+                selected: widget.selectedCategory == null,
+                onSelected: (_) => widget.onCategorySelected(null),
               ),
-            ),
-          ],
-        ),
+              ...ToolCategory.values.map(
+                (category) => ChoiceChip(
+                  label: Text(getCategoryName(l10n, category)),
+                  avatar: Icon(getCategoryIcon(category), size: 18),
+                  selected: widget.selectedCategory == category,
+                  onSelected: (_) => widget.onCategorySelected(category),
+                ),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }
@@ -302,62 +346,78 @@ class _ToolCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final compact = MediaQuery.sizeOf(context).width < 720;
-    final iconSize = compact ? 44.0 : 40.0;
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      elevation: 0,
-      child: InkWell(
-        onTap: onTap,
-        mouseCursor: SystemMouseCursors.click,
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(
-            compact ? 20 : 14,
-            compact ? 20 : 14,
-            compact ? 20 : 14,
-            compact ? 18 : 12,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Align(
-                alignment: Alignment.center,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final tileWidth = constraints.maxWidth;
+        final veryDense = tileWidth < 140;
+        final dense = tileWidth < 170;
+        final iconSize = veryDense ? 32.0 : (dense ? 36.0 : 40.0);
+        final padding = veryDense ? 12.0 : (dense ? 14.0 : 16.0);
+        final iconGap = veryDense ? 8.0 : (dense ? 10.0 : 14.0);
+        final descriptionLines = dense ? 1 : 2;
+
+        return Card(
+          key: Key('tool_card_${tool.id}'),
+          clipBehavior: Clip.antiAlias,
+          elevation: 0,
+          child: InkWell(
+            onTap: onTap,
+            mouseCursor: SystemMouseCursors.click,
+            child: Padding(
+              padding: EdgeInsets.all(padding),
+              child: Center(
                 child: SizedBox(
-                  key: Key('tool_icon_tile_${tool.id}'),
-                  width: iconSize,
-                  height: iconSize,
-                  child: Icon(
-                    tool.icon,
-                    size: iconSize,
-                    color: theme.colorScheme.onSurface,
+                  key: Key('tool_card_content_${tool.id}'),
+                  width: double.infinity,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Center(
+                        child: SizedBox(
+                          key: Key('tool_icon_tile_${tool.id}'),
+                          width: iconSize,
+                          height: iconSize,
+                          child: Icon(
+                            tool.icon,
+                            size: iconSize,
+                            color: theme.palette.textPrimary,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: iconGap),
+                      Text(
+                        name,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          height: 1.15,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (!veryDense) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          description,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.palette.textMuted,
+                            height: 1.35,
+                          ),
+                          maxLines: descriptionLines,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               ),
-              SizedBox(height: compact ? 18 : 14),
-              Text(
-                name,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  height: 1.15,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                description,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                  height: 1.35,
-                ),
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
@@ -378,7 +438,7 @@ class _RecentToolsStrip extends StatelessWidget {
         Text(
           l10n.homeRecentTools,
           style: theme.textTheme.titleSmall?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
+            color: theme.palette.textMuted,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -426,9 +486,9 @@ class _EmptyToolsState extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerLow,
+            color: theme.palette.panelBackground,
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: theme.colorScheme.outlineVariant),
+            border: Border.all(color: theme.palette.border),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -436,7 +496,7 @@ class _EmptyToolsState extends StatelessWidget {
               Icon(
                 Icons.search_off_rounded,
                 size: 38,
-                color: theme.colorScheme.onSurfaceVariant,
+                color: theme.palette.textMuted,
               ),
               const SizedBox(height: 12),
               Text(
@@ -451,7 +511,7 @@ class _EmptyToolsState extends StatelessWidget {
                 l10n.homeNoToolsFoundDescription,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+                  color: theme.palette.textMuted,
                 ),
               ),
               const SizedBox(height: 16),
@@ -490,15 +550,15 @@ class _ClipboardSuggestionCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
+        color: theme.palette.panelBackground,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
+        border: Border.all(color: theme.palette.border),
       ),
       child: Row(
         children: [
           Icon(
             Icons.content_paste_search_outlined,
-            color: theme.colorScheme.onSurfaceVariant,
+            color: theme.palette.textMuted,
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -515,7 +575,7 @@ class _ClipboardSuggestionCard extends StatelessWidget {
                 Text(
                   '$title · $toolName',
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                    color: theme.palette.textMuted,
                   ),
                 ),
                 const SizedBox(height: 4),

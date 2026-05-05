@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
@@ -88,7 +89,7 @@ void main() {
                     Text(
                       l10n.labelMarkdown,
                       style: theme.textTheme.titleSmall?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: theme.palette.accent,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -137,7 +138,7 @@ void main() {
                     Text(
                       l10n.outputLabel,
                       style: theme.textTheme.titleSmall?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: theme.palette.accent,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -151,20 +152,16 @@ void main() {
                   padding: const EdgeInsets.all(16),
                   constraints: const BoxConstraints(minHeight: 240),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHighest.withValues(
-                      alpha: 0.5,
-                    ),
+                    color: theme.palette.codeBackground.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: theme.colorScheme.outlineVariant),
+                    border: Border.all(color: theme.palette.border),
                   ),
                   child: SingleChildScrollView(
                     child:
                         _markdown.isEmpty
                             ? Text(
                               l10n.messagePreviewWillAppear,
-                              style: TextStyle(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
+                              style: TextStyle(color: theme.palette.textMuted),
                             )
                             : MarkdownBlock(data: _markdown),
                   ),

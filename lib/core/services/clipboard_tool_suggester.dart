@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import 'package:bitkit/core/services/binary_base64_service.dart';
 import 'package:bitkit/core/services/code_string_extractor.dart';
+import 'package:bitkit/core/services/svg_preview_service.dart';
 import 'package:xml/xml.dart';
 import 'package:yaml/yaml.dart';
 
@@ -9,15 +11,18 @@ enum ClipboardMatchType { autoOpen, suggest, none }
 enum ClipboardMatchReason {
   jwt,
   base64,
+  binaryBase64,
   colorHex,
   dateTime,
   json,
   yaml,
   xml,
+  svg,
   sql,
   markdown,
   url,
   codeString,
+  multilineText,
 }
 
 class ClipboardToolMatch {
@@ -61,6 +66,8 @@ class ClipboardToolSuggester {
     : _extractor = extractor ?? const CodeStringExtractor();
 
   final CodeStringExtractor _extractor;
+  static const _binaryBase64 = BinaryBase64Service();
+  static const _svgPreview = SvgPreviewService();
 
   ClipboardToolMatch analyze(String rawInput) {
     final input = rawInput.trim();
@@ -86,6 +93,20 @@ class ClipboardToolSuggester {
       return const ClipboardToolMatch.autoOpen(
         toolId: 'date_time',
         reason: ClipboardMatchReason.dateTime,
+      );
+    }
+
+    if (_looksLikeSvg(input)) {
+      return const ClipboardToolMatch.autoOpen(
+        toolId: 'svg_preview',
+        reason: ClipboardMatchReason.svg,
+      );
+    }
+
+    if (_looksLikeBinaryBase64(input)) {
+      return const ClipboardToolMatch.autoOpen(
+        toolId: 'binary_base64',
+        reason: ClipboardMatchReason.binaryBase64,
       );
     }
 
@@ -154,6 +175,13 @@ class ClipboardToolSuggester {
       );
     }
 
+    if (_looksLikeMultilineText(input)) {
+      return const ClipboardToolMatch.suggest(
+        toolId: 'code_string_builder',
+        reason: ClipboardMatchReason.multilineText,
+      );
+    }
+
     return const ClipboardToolMatch.none();
   }
 
@@ -186,6 +214,13 @@ class ClipboardToolSuggester {
       return false;
     }
   }
+
+  bool _looksLikeBinaryBase64(String input) {
+    return _binaryBase64.looksLikeDataUrl(input) ||
+        _binaryBase64.looksLikeImageBase64(input);
+  }
+
+  bool _looksLikeSvg(String input) => _svgPreview.looksLikeSvg(input);
 
   bool _looksLikeHexColor(String input) {
     return RegExp(r'^#?(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$').hasMatch(input);
@@ -233,7 +268,7 @@ class ClipboardToolSuggester {
     if (!input.contains(':') || !input.contains('\n')) return false;
     try {
       final parsed = loadYaml(input);
-      return parsed != null;
+      return parsed is YamlMap || parsed is YamlList;
     } catch (_) {
       return false;
     }
@@ -304,6 +339,15 @@ class ClipboardToolSuggester {
     }
 
     return extraction.text.trim() != rawInput.trim();
+  }
+
+  bool _looksLikeMultilineText(String input) {
+    if (input.length < 20 || !input.contains('\n')) return false;
+    if (RegExp(r'https?://').hasMatch(input)) return false;
+    if (input.contains(':')) return false;
+    final nonEmptyLines =
+        input.split('\n').where((line) => line.trim().isNotEmpty).length;
+    return nonEmptyLines >= 2;
   }
 
   double _printableRatio(String value) {

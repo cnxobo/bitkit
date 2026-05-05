@@ -207,13 +207,13 @@ class _AppShellState extends ConsumerState<AppShell> {
     if (compact) {
       return Scaffold(
         appBar: AppBar(
-          leading: IconButton(
-            tooltip: AppLocalizations.of(context)!.homeBrowseAll,
-            icon: const Icon(Icons.home_outlined),
-            onPressed: () {
-              _selectCategory(null);
-              context.go('/');
-            },
+          leading: Builder(
+            builder:
+                (context) => IconButton(
+                  tooltip: AppLocalizations.of(context)!.homeExpandCategories,
+                  icon: const Icon(Icons.menu),
+                  onPressed: () => Scaffold.of(context).openDrawer(),
+                ),
           ),
           title: const Text('BitKit'),
           actions: [
@@ -224,15 +224,21 @@ class _AppShellState extends ConsumerState<AppShell> {
             ),
           ],
         ),
+        drawer: _CategoryDrawer(
+          location: widget.location,
+          searchQuery: _searchQuery,
+          selectedCategory: _selectedCategory,
+          onCategorySelected: _selectCategory,
+        ),
         body: scopedChild,
       );
     }
 
     return Scaffold(
-      backgroundColor: theme.colorScheme.surface,
+      backgroundColor: theme.palette.pageBackground,
       body: Row(
         children: [
-          _DevToysSidebar(
+          _ToolSidebar(
             location: widget.location,
             searchController: _searchController,
             searchFocusNode: _searchFocusNode,
@@ -245,11 +251,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                 () =>
                     setState(() => _isSidebarCollapsed = !_isSidebarCollapsed),
           ),
-          VerticalDivider(
-            width: 1,
-            thickness: 1,
-            color: theme.colorScheme.outlineVariant,
-          ),
+          VerticalDivider(width: 1, thickness: 1, color: theme.palette.border),
           Expanded(child: scopedChild),
         ],
       ),
@@ -276,7 +278,7 @@ class _ClipboardAutoOpenReturnBanner extends StatelessWidget {
     final materialL10n = MaterialLocalizations.of(context);
 
     return Material(
-      color: theme.colorScheme.primaryContainer,
+      color: theme.palette.accentContainer,
       child: SafeArea(
         bottom: false,
         child: Padding(
@@ -289,7 +291,7 @@ class _ClipboardAutoOpenReturnBanner extends StatelessWidget {
               Icon(
                 Icons.content_paste_go_outlined,
                 size: 20,
-                color: theme.colorScheme.onPrimaryContainer,
+                color: theme.palette.onAccentContainer,
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
@@ -298,7 +300,7 @@ class _ClipboardAutoOpenReturnBanner extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onPrimaryContainer,
+                    color: theme.palette.onAccentContainer,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -321,7 +323,70 @@ class _ClipboardAutoOpenReturnBanner extends StatelessWidget {
   }
 }
 
-class _DevToysSidebar extends StatelessWidget {
+class _CategoryDrawer extends StatelessWidget {
+  final String location;
+  final String searchQuery;
+  final ToolCategory? selectedCategory;
+  final ValueChanged<ToolCategory?> onCategorySelected;
+
+  const _CategoryDrawer({
+    required this.location,
+    required this.searchQuery,
+    required this.selectedCategory,
+    required this.onCategorySelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final filtered = filterTools(l10n, searchQuery);
+    final selectedTool = allTools.cast<ToolDefinition?>().firstWhere(
+      (tool) => tool?.routePath == location,
+      orElse: () => null,
+    );
+    final routeCategory = selectedTool?.category;
+    final effectiveCategory =
+        location == '/' ? selectedCategory : routeCategory;
+
+    void selectAndClose(ToolCategory? category) {
+      Navigator.of(context).pop();
+      onCategorySelected(category);
+    }
+
+    return Drawer(
+      child: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
+          children: [
+            _SidebarItem(
+              icon: Icons.home_outlined,
+              label: l10n.homeAllTools,
+              count: filtered.length,
+              selected: location == '/' && selectedCategory == null,
+              collapsed: false,
+              onTap: () => selectAndClose(null),
+            ),
+            const SizedBox(height: 8),
+            ...ToolCategory.values.map((category) {
+              final count =
+                  filtered.where((tool) => tool.category == category).length;
+              return _SidebarItem(
+                icon: getCategoryIcon(category),
+                label: getCategoryName(l10n, category),
+                count: count,
+                selected: effectiveCategory == category,
+                collapsed: false,
+                onTap: () => selectAndClose(category),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ToolSidebar extends StatelessWidget {
   final String location;
   final TextEditingController searchController;
   final FocusNode searchFocusNode;
@@ -332,7 +397,7 @@ class _DevToysSidebar extends StatelessWidget {
   final ValueChanged<ToolCategory?> onCategorySelected;
   final VoidCallback onToggleCollapsed;
 
-  const _DevToysSidebar({
+  const _ToolSidebar({
     required this.location,
     required this.searchController,
     required this.searchFocusNode,
@@ -363,7 +428,7 @@ class _DevToysSidebar extends StatelessWidget {
       duration: const Duration(milliseconds: 160),
       curve: Curves.easeOutCubic,
       width: width,
-      color: theme.colorScheme.surfaceContainerLowest,
+      color: theme.palette.sidebarBackground,
       child: Column(
         children: [
           Padding(
@@ -495,10 +560,7 @@ class _SidebarItem extends StatelessWidget {
       child: Container(
         height: AppControlSize.sidebarItem,
         decoration: BoxDecoration(
-          color:
-              selected
-                  ? theme.colorScheme.surfaceContainerLow
-                  : Colors.transparent,
+          color: selected ? theme.palette.panelBackground : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
         ),
         child: Row(
@@ -513,8 +575,8 @@ class _SidebarItem extends StatelessWidget {
                     size: 20,
                     color:
                         selected
-                            ? theme.colorScheme.onSurface
-                            : theme.colorScheme.onSurfaceVariant,
+                            ? theme.palette.textPrimary
+                            : theme.palette.textMuted,
                   ),
                   if (selected)
                     Positioned(
@@ -523,7 +585,7 @@ class _SidebarItem extends StatelessWidget {
                         width: 4,
                         height: 20,
                         decoration: BoxDecoration(
-                          color: theme.colorScheme.primary,
+                          color: theme.palette.accent,
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -547,7 +609,7 @@ class _SidebarItem extends StatelessWidget {
                 Text(
                   '$count',
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                    color: theme.palette.textMuted,
                   ),
                 ),
                 const SizedBox(width: 14),

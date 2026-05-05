@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:intl/intl.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/services/date_time_converter.dart';
@@ -138,7 +139,7 @@ class _DateTimePageState extends State<DateTimePage> {
                     Text(
                       l10n.labelCurrentTime,
                       style: theme.textTheme.labelMedium?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: theme.palette.accent,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -153,7 +154,7 @@ class _DateTimePageState extends State<DateTimePage> {
                       '${_now.millisecondsSinceEpoch}',
                       style: theme.textTheme.bodySmall?.copyWith(
                         fontFamily: 'monospace',
-                        color: theme.colorScheme.onSurfaceVariant,
+                        color: theme.palette.textMuted,
                       ),
                     ),
                   ],
@@ -198,13 +199,13 @@ class _DateTimePageState extends State<DateTimePage> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.errorContainer,
+                  color: theme.palette.dangerContainer,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   _error!,
                   style: TextStyle(
-                    color: theme.colorScheme.onErrorContainer,
+                    color: theme.palette.onDangerContainer,
                     fontFamily: 'monospace',
                     fontSize: 13,
                   ),
@@ -220,7 +221,7 @@ class _DateTimePageState extends State<DateTimePage> {
                     title: Text(
                       r.label,
                       style: theme.textTheme.labelMedium?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: theme.palette.accent,
                       ),
                     ),
                     subtitle: SelectableText(

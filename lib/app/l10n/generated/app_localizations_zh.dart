@@ -76,6 +76,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get toolCodeExtractorDesc => '从转义和拼接的代码字符串中提取 JSON、SQL 或纯文本。';
 
   @override
+  String get toolCodeStringBuilder => '代码字符串生成器';
+
+  @override
+  String get toolCodeStringBuilderDesc => '将多行文本转换为指定语言的字符串代码。';
+
+  @override
   String get toolDateTime => '日期 / 时间';
 
   @override
@@ -104,6 +110,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get toolBase64EncoderDesc => '在文本与 Base64 之间转换。';
+
+  @override
+  String get toolBinaryBase64 => '二进制 Base64 / Data URL';
+
+  @override
+  String get toolBinaryBase64Desc => '预览图片 Data URL，并将文件转换为 Base64。';
 
   @override
   String get toolJwtDecoder => 'JWT 解析器';
@@ -178,6 +190,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get toolMarkdownPreviewDesc => '编写 Markdown 并实时查看渲染结果。';
 
   @override
+  String get toolSvgPreview => 'SVG 预览';
+
+  @override
+  String get toolSvgPreviewDesc => '预览 SVG 源码，并转换 SVG Data URL。';
+
+  @override
   String get toolDiffViewer => '文本对比';
 
   @override
@@ -223,7 +241,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeSidebarTitle => '工具箱';
 
   @override
-  String get homeSidebarSubtitle => '24 个工具，覆盖 7 个分类';
+  String get homeSidebarSubtitle => '27 个工具，覆盖 7 个分类';
 
   @override
   String get homeRecentTools => '最近使用';
@@ -248,6 +266,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get actionDecode => '解码';
+
+  @override
+  String get actionCreate => '制作';
 
   @override
   String get actionFormat => '格式化';
@@ -307,7 +328,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsVersion => '版本 1.0.0';
 
   @override
-  String get settingsCoverage => '24 个工具 · 7 个分类 · 2 种语言';
+  String get settingsCoverage => '27 个工具 · 7 个分类 · 2 种语言';
 
   @override
   String settingsCurrentTheme(String value) {
@@ -353,6 +374,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clipboardDetectedBase64 => '检测到 Base64 内容';
 
   @override
+  String get clipboardDetectedBinaryBase64 => '检测到二进制 Base64 内容';
+
+  @override
   String get clipboardDetectedColor => '检测到 HEX 颜色值';
 
   @override
@@ -368,6 +392,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clipboardDetectedXml => '检测到 XML 内容';
 
   @override
+  String get clipboardDetectedSvg => '检测到 SVG 图片内容';
+
+  @override
   String get clipboardDetectedSql => '检测到 SQL 内容';
 
   @override
@@ -378,6 +405,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get clipboardDetectedCodeString => '检测到转义或拼接的代码字符串';
+
+  @override
+  String get clipboardDetectedMultilineText => '检测到多行文本';
 
   @override
   String get extractorSourceLabel => '代码字符串输入';
@@ -436,6 +466,69 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labelJson => 'JSON';
 
   @override
+  String get builderInput => '多行文本';
+
+  @override
+  String get builderInputHint => '粘贴要转换成代码字符串的文本...';
+
+  @override
+  String get builderOutput => '字符串代码';
+
+  @override
+  String get builderLanguage => '目标语言';
+
+  @override
+  String get builderCompatibility => '兼容性';
+
+  @override
+  String get builderCompatible => '兼容';
+
+  @override
+  String get builderModern => '现代';
+
+  @override
+  String get builderOutputStyle => '输出风格';
+
+  @override
+  String get builderStyleLiteral => '字面量';
+
+  @override
+  String get builderStyleConcatenated => '逐行拼接';
+
+  @override
+  String get builderStyleSingleLine => '单行转义';
+
+  @override
+  String get builderVariableName => '变量名';
+
+  @override
+  String get builderIncludeAssignment => '生成赋值语句';
+
+  @override
+  String get builderPreserveTextNewlines => '保留文本换行';
+
+  @override
+  String get builderKeepCodeLineBreaks => '保持代码换行';
+
+  @override
+  String get builderCompactMode => '紧凑模式';
+
+  @override
+  String get builderNormalizedInput => '实际转换文本';
+
+  @override
+  String get builderTrailingNewline => '末尾换行';
+
+  @override
+  String get builderModernFallback => '现代语法已回退';
+
+  @override
+  String get builderYes => '是';
+
+  @override
+  String get builderNo => '否';
+
+  @override
   String get labelJsonPath => 'JSONPath';
 
   @override
@@ -479,6 +572,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hintPasteJwt => '在此粘贴 JWT Token...';
+
+  @override
+  String get hintJwtSecret => '用于 HMAC 签名的密钥...';
 
   @override
   String get hintRegexPattern => '输入正则表达式，例如 \\d+ ...';
@@ -619,6 +715,54 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labelOptions => '选项';
 
   @override
+  String get labelAdvancedOptions => '高级选项';
+
+  @override
+  String get labelAlgorithm => '算法';
+
+  @override
+  String get labelSecret => '密钥';
+
+  @override
+  String get labelIndent => '缩进';
+
+  @override
+  String get labelSortKeys => '键名排序';
+
+  @override
+  String get labelBase64Padding => '包含 Base64 padding';
+
+  @override
+  String get binaryBase64OpenFile => '打开文件';
+
+  @override
+  String get binaryBase64Input => 'Data URL 或 Base64';
+
+  @override
+  String get binaryBase64InputHint => '粘贴 data:image/png;base64,... 或图片 Base64...';
+
+  @override
+  String get binaryBase64Details => '详情';
+
+  @override
+  String get binaryBase64DataUrl => 'Data URL';
+
+  @override
+  String get binaryBase64MimeType => 'MIME 类型';
+
+  @override
+  String get binaryBase64Size => '大小';
+
+  @override
+  String get binaryBase64PreviewAvailable => '可预览图片';
+
+  @override
+  String get binaryBase64PreviewUnavailable => '无法预览';
+
+  @override
+  String get binaryBase64ShareDecodedFile => '分享解码文件';
+
+  @override
   String get labelLength => '长度';
 
   @override
@@ -689,6 +833,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get messageEnterTextToGenerateQr => '输入文本后生成二维码';
+
+  @override
+  String get messageJwtDecodeNotVerify => 'JWT 解码只解析 Token 内容。除非使用密钥制作签名 Token，否则不会验证签名。';
 
   @override
   String errorInvalidJson(Object error) {
@@ -780,6 +927,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hintTypeMarkdown => '输入 Markdown...';
 
   @override
+  String get svgPreviewOpenFile => '打开 SVG 文件';
+
+  @override
+  String get svgPreviewInput => 'SVG 源码或 Data URL';
+
+  @override
+  String get svgPreviewInputHint => '粘贴 <svg ...> 或 data:image/svg+xml,...';
+
+  @override
+  String get svgPreviewDetails => '详情';
+
+  @override
+  String get svgPreviewSource => 'SVG 源码';
+
+  @override
+  String get svgPreviewDataUrl => 'SVG Data URL';
+
+  @override
+  String get svgPreviewSourceKind => '来源';
+
+  @override
+  String get svgPreviewSize => '大小';
+
+  @override
+  String get svgPreviewSecurity => '安全状态';
+
+  @override
+  String get svgPreviewSafeStatic => '已接受静态 SVG';
+
+  @override
+  String get svgPreviewKindSource => 'SVG 源码';
+
+  @override
+  String get svgPreviewKindDataUrl => 'UTF-8 Data URL';
+
+  @override
+  String get svgPreviewKindBase64DataUrl => 'Base64 Data URL';
+
+  @override
+  String get svgPreviewPreviewUnavailable => '无法预览';
+
+  @override
   String get hintDiffOriginal => '输入原始文本...';
 
   @override
@@ -847,6 +1036,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get jsonExplorerSample => '示例';
 
   @override
+  String get jsonExplorerLoadingFile => '正在加载文件...';
+
+  @override
   String get jsonExplorerParsing => '正在解析 JSON...';
 
   @override
@@ -868,6 +1060,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get jsonExplorerCopyFormatted => '复制格式化 JSON';
+
+  @override
+  String get jsonExplorerShowFormatted => '显示格式化值';
+
+  @override
+  String get jsonExplorerFormattedDeferred => '较大的值会延迟渲染格式化内容。需要完整 JSON 时可使用显示格式化值或复制格式化 JSON。';
+
+  @override
+  String get jsonExplorerRawValue => '原始值';
+
+  @override
+  String get jsonExplorerUtcTime => 'UTC 时间';
+
+  @override
+  String get jsonExplorerLocalTime => '本地时间';
+
+  @override
+  String get jsonExplorerBreadcrumbParsed => 'parsed';
 
   @override
   String get jsonExplorerExpandStringJson => '展开 JSON 字符串';

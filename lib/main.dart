@@ -32,6 +32,10 @@ class _BitKitAppState extends ConsumerState<BitKitApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _checkClipboardOnActivation();
+    });
   }
 
   @override
@@ -43,6 +47,10 @@ class _BitKitAppState extends ConsumerState<BitKitApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) return;
+    _checkClipboardOnActivation();
+  }
+
+  void _checkClipboardOnActivation() {
     final settings = ref.read(appSettingsProvider);
     if (!settings.clipboardSuggestionsEnabled) return;
     ref.read(clipboardSuggestionProvider).handleWindowActivated();

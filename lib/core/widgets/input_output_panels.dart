@@ -103,7 +103,9 @@ class _InputPanelState extends State<InputPanel> {
       title: widget.label,
       toolbar: widget.toolbar,
       status:
-          widget.showStatus ? ToolStatusBar.forText(context, widget.value) : null,
+          widget.showStatus
+              ? ToolStatusBar.forText(context, widget.value)
+              : null,
       child: field,
     );
   }
@@ -149,12 +151,12 @@ class OutputPanel extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
+        color: theme.palette.panelBackground,
         borderRadius: AppRadii.mdRadius,
         border:
             hasError
-                ? Border.all(color: theme.colorScheme.error, width: 1)
-                : Border.all(color: theme.colorScheme.outlineVariant),
+                ? Border.all(color: theme.palette.danger, width: 1)
+                : Border.all(color: theme.palette.border),
       ),
       child: SingleChildScrollView(
         child: SelectableText(
@@ -164,9 +166,9 @@ class OutputPanel extends StatelessWidget {
             fontSize: 13,
             color:
                 hasError
-                    ? theme.colorScheme.error
+                    ? theme.palette.danger
                     : value.isEmpty
-                    ? theme.colorScheme.onSurfaceVariant
+                    ? theme.palette.textMuted
                     : null,
           ),
         ),
@@ -210,6 +212,7 @@ class ToolPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final compact = MediaQuery.sizeOf(context).width < AppBreakpoints.compact;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -222,7 +225,21 @@ class ToolPanel extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            if (toolbar != null) toolbar!,
+            if (toolbar != null)
+              Flexible(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child:
+                      compact
+                          ? SingleChildScrollView(
+                            key: const Key('tool_panel_compact_toolbar'),
+                            scrollDirection: Axis.horizontal,
+                            reverse: true,
+                            child: toolbar!,
+                          )
+                          : toolbar!,
+                ),
+              ),
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -271,14 +288,9 @@ class ToolStatusBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final hasError = error != null && error!.isNotEmpty;
-    final color =
-        hasError
-            ? theme.colorScheme.error
-            : theme.colorScheme.onSurfaceVariant;
+    final color = hasError ? theme.palette.danger : theme.palette.textMuted;
     final text =
-        hasError
-            ? error!
-            : items.where((item) => item.isNotEmpty).join(' · ');
+        hasError ? error! : items.where((item) => item.isNotEmpty).join(' · ');
 
     return Row(
       children: [
@@ -288,7 +300,7 @@ class ToolStatusBar extends StatelessWidget {
             height: 12,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: theme.colorScheme.primary,
+              color: theme.palette.accent,
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -300,9 +312,7 @@ class ToolStatusBar extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall?.copyWith(
               color:
-                  isPlaceholder && !hasError
-                      ? theme.colorScheme.onSurfaceVariant
-                      : color,
+                  isPlaceholder && !hasError ? theme.palette.textMuted : color,
             ),
           ),
         ),
@@ -321,7 +331,7 @@ class ToolInlineError extends StatelessWidget {
     final theme = Theme.of(context);
     return Text(
       message,
-      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+      style: theme.textTheme.bodySmall?.copyWith(color: theme.palette.danger),
     );
   }
 }
@@ -360,9 +370,9 @@ class ToolSection extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(AppSpacing.lg),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerLow,
+            color: theme.palette.panelBackground,
             borderRadius: AppRadii.mdRadius,
-            border: Border.all(color: theme.colorScheme.outlineVariant),
+            border: Border.all(color: theme.palette.border),
           ),
           child: child,
         ),
@@ -389,6 +399,60 @@ class ToolOptionPanel extends StatelessWidget {
   }
 }
 
+class ToolAdvancedOptions extends StatefulWidget {
+  final String title;
+  final Widget child;
+  final bool initiallyExpanded;
+
+  const ToolAdvancedOptions({
+    super.key,
+    required this.title,
+    required this.child,
+    this.initiallyExpanded = false,
+  });
+
+  @override
+  State<ToolAdvancedOptions> createState() => _ToolAdvancedOptionsState();
+}
+
+class _ToolAdvancedOptionsState extends State<ToolAdvancedOptions> {
+  late bool _expanded = widget.initiallyExpanded;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.palette.panelBackground,
+        borderRadius: AppRadii.mdRadius,
+        border: Border.all(color: theme.palette.border),
+      ),
+      child: ExpansionTile(
+        initiallyExpanded: widget.initiallyExpanded,
+        tilePadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.xs,
+        ),
+        childrenPadding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          0,
+          AppSpacing.lg,
+          AppSpacing.lg,
+        ),
+        title: Text(
+          widget.title,
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        trailing: Icon(_expanded ? Icons.expand_less : Icons.expand_more),
+        onExpansionChanged: (value) => setState(() => _expanded = value),
+        children: [widget.child],
+      ),
+    );
+  }
+}
+
 class ToolSplitLayout extends StatelessWidget {
   final Widget first;
   final Widget second;
@@ -409,11 +473,7 @@ class ToolSplitLayout extends StatelessWidget {
           ],
         )
         : Column(
-          children: [
-            first,
-            const SizedBox(height: AppSpacing.lg),
-            second,
-          ],
+          children: [first, const SizedBox(height: AppSpacing.lg), second],
         );
   }
 }
@@ -421,8 +481,16 @@ class ToolSplitLayout extends StatelessWidget {
 class ToolBody extends StatelessWidget {
   final InputPanel input;
   final OutputPanel output;
+  final double? compactInputHeight;
+  final double? compactOutputHeight;
 
-  const ToolBody({super.key, required this.input, required this.output});
+  const ToolBody({
+    super.key,
+    required this.input,
+    required this.output,
+    this.compactInputHeight,
+    this.compactOutputHeight,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -430,7 +498,11 @@ class ToolBody extends StatelessWidget {
       builder: (context, constraints) {
         final width = MediaQuery.of(context).size.width;
         final isWide = width > AppBreakpoints.wide;
-        final contentHeight = _panelContentHeight(constraints, isWide);
+        final inputContentHeight =
+            compactInputHeight ?? _inputPanelContentHeight(constraints, isWide);
+        final outputContentHeight =
+            compactOutputHeight ??
+            _outputPanelContentHeight(constraints, isWide);
 
         final inputWithActions = InputPanel(
           label: input.label,
@@ -438,7 +510,7 @@ class ToolBody extends StatelessWidget {
           value: input.value,
           onChanged: input.onChanged,
           maxLines: input.maxLines,
-          minHeight: contentHeight,
+          minHeight: inputContentHeight,
           toolbar: input.toolbar,
           showStatus: input.showStatus,
         );
@@ -448,7 +520,7 @@ class ToolBody extends StatelessWidget {
           value: output.value,
           error: output.error,
           maxLines: output.maxLines,
-          minHeight: contentHeight,
+          minHeight: outputContentHeight,
           toolbar: output.toolbar,
           placeholder: output.placeholder,
           showStatus: output.showStatus,
@@ -471,11 +543,22 @@ class ToolBody extends StatelessWidget {
   }
 }
 
-double _panelContentHeight(BoxConstraints constraints, bool isWide) {
-  if (!constraints.hasBoundedHeight) return 280;
+double _inputPanelContentHeight(BoxConstraints constraints, bool isWide) {
+  if (!constraints.hasBoundedHeight) return isWide ? 280 : 200;
   final reservedHeight = isWide ? 56.0 : 112.0;
   final available = constraints.maxHeight - reservedHeight;
-  final minHeight = isWide ? 260.0 : 220.0;
-  final maxHeight = isWide ? 680.0 : 420.0;
-  return available.clamp(minHeight, maxHeight).toDouble();
+  final minHeight = isWide ? 260.0 : 180.0;
+  final maxHeight = isWide ? 680.0 : 240.0;
+  if (isWide) return available.clamp(minHeight, maxHeight).toDouble();
+  return (available * 0.38).clamp(minHeight, maxHeight).toDouble();
+}
+
+double _outputPanelContentHeight(BoxConstraints constraints, bool isWide) {
+  if (!constraints.hasBoundedHeight) return isWide ? 280 : 160;
+  final reservedHeight = isWide ? 56.0 : 112.0;
+  final available = constraints.maxHeight - reservedHeight;
+  final minHeight = isWide ? 260.0 : 140.0;
+  final maxHeight = isWide ? 680.0 : 220.0;
+  if (isWide) return available.clamp(minHeight, maxHeight).toDouble();
+  return (available * 0.28).clamp(minHeight, maxHeight).toDouble();
 }

@@ -75,6 +75,73 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
     expect(find.text('Preview image'), findsNothing);
   });
+
+  testWidgets('defers formatted output for large root values', (tester) async {
+    final input =
+        '{${List.generate(60, (index) => '"key$index":$index').join(',')}}';
+
+    await _pumpExplorer(tester, JsonExplorerPage(initialInput: input));
+
+    expect(find.text('Show formatted value'), findsOneWidget);
+    expect(
+      find.textContaining('Formatted output is deferred for large values.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('shows timestamp details for epoch numbers', (tester) async {
+    await _pumpExplorer(
+      tester,
+      const JsonExplorerPage(initialInput: '{"ts":1749456432000}'),
+    );
+
+    await tester.tap(find.text('ts'));
+    await tester.pump();
+
+    expect(find.text('Raw value'), findsOneWidget);
+    expect(find.text('1749456432000'), findsWidgets);
+    expect(find.text('UTC time'), findsOneWidget);
+    expect(find.text('Local time'), findsOneWidget);
+  });
+
+  testWidgets('breadcrumbs navigate back to shallower columns', (tester) async {
+    await _pumpExplorer(
+      tester,
+      const JsonExplorerPage(
+        initialInput: '{"user":{"profile":{"name":"Ada"}}}',
+      ),
+    );
+
+    await tester.tap(find.text('user'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('profile'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('profile'), findsWidgets);
+
+    await tester.tap(find.text(r'$').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('profile'), findsNothing);
+  });
+
+  testWidgets('double-taps JSON string nodes to expand them', (tester) async {
+    await _pumpExplorer(
+      tester,
+      const JsonExplorerPage(
+        initialInput: '{"payload":"{\\"name\\":\\"Ada\\"}"}',
+      ),
+    );
+
+    final payloadCenter = tester.getCenter(find.text('payload'));
+    await tester.tapAt(payloadCenter);
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tapAt(payloadCenter);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Parsed string'), findsOneWidget);
+    expect(find.text('name'), findsOneWidget);
+  });
 }
 
 Finder _visibleHorizontalScrollbarFinder() {

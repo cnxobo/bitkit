@@ -16,6 +16,13 @@ void main() {
       expect(formatter.minify('{\n  "a": 1\n}'), '{"a":1}');
     });
 
+    test('sorts JSON object keys recursively', () {
+      expect(
+        formatter.format('{"b":2,"a":{"d":4,"c":3}}', sortKeys: true),
+        '{\n  "a": {\n    "c": 3,\n    "d": 4\n  },\n  "b": 2\n}',
+      );
+    });
+
     test('throws for invalid JSON', () {
       expect(() => formatter.format('{'), throwsFormatException);
     });
@@ -28,6 +35,10 @@ void main() {
       expect(
         formatter.format('<root><item id="1">x</item></root>'),
         contains('\n  <item'),
+      );
+      expect(
+        formatter.format('<root><item id="1">x</item></root>', indent: 4),
+        contains('\n    <item'),
       );
       expect(
         formatter.minify('<root><item>x</item></root>'),

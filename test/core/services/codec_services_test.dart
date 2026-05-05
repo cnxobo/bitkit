@@ -14,6 +14,17 @@ void main() {
       expect(codec.decode(encoded), 'hello 世界');
     });
 
+    test('supports URL-safe output without padding', () {
+      final encoded = codec.encode(
+        'hello?',
+        variant: Base64Variant.urlSafe,
+        includePadding: false,
+      );
+
+      expect(encoded, 'aGVsbG8_');
+      expect(codec.decode(encoded, variant: Base64Variant.urlSafe), 'hello?');
+    });
+
     test('throws for invalid base64 input', () {
       expect(() => codec.decode('not base64'), throwsFormatException);
     });

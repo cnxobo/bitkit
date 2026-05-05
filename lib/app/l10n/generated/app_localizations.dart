@@ -221,6 +221,18 @@ abstract class AppLocalizations {
   /// **'Extract JSON, SQL, or text from escaped code strings.'**
   String get toolCodeExtractorDesc;
 
+  /// No description provided for @toolCodeStringBuilder.
+  ///
+  /// In en, this message translates to:
+  /// **'Code String Builder'**
+  String get toolCodeStringBuilder;
+
+  /// No description provided for @toolCodeStringBuilderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn multiline text into language-specific string code.'**
+  String get toolCodeStringBuilderDesc;
+
   /// No description provided for @toolDateTime.
   ///
   /// In en, this message translates to:
@@ -280,6 +292,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transform text to and from Base64.'**
   String get toolBase64EncoderDesc;
+
+  /// No description provided for @toolBinaryBase64.
+  ///
+  /// In en, this message translates to:
+  /// **'Binary Base64 / Data URL'**
+  String get toolBinaryBase64;
+
+  /// No description provided for @toolBinaryBase64Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview image Data URLs and convert files to Base64.'**
+  String get toolBinaryBase64Desc;
 
   /// No description provided for @toolJwtDecoder.
   ///
@@ -425,6 +449,18 @@ abstract class AppLocalizations {
   /// **'Write Markdown and preview the rendered result.'**
   String get toolMarkdownPreviewDesc;
 
+  /// No description provided for @toolSvgPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'SVG Preview'**
+  String get toolSvgPreview;
+
+  /// No description provided for @toolSvgPreviewDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview SVG source and convert SVG Data URLs.'**
+  String get toolSvgPreviewDesc;
+
   /// No description provided for @toolDiffViewer.
   ///
   /// In en, this message translates to:
@@ -518,7 +554,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeSidebarSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'24 tools across 7 categories'**
+  /// **'27 tools across 7 categories'**
   String get homeSidebarSubtitle;
 
   /// No description provided for @homeRecentTools.
@@ -568,6 +604,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Decode'**
   String get actionDecode;
+
+  /// No description provided for @actionCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get actionCreate;
 
   /// No description provided for @actionFormat.
   ///
@@ -686,7 +728,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCoverage.
   ///
   /// In en, this message translates to:
-  /// **'24 tools · 7 categories · 2 languages'**
+  /// **'27 tools · 7 categories · 2 languages'**
   String get settingsCoverage;
 
   /// No description provided for @settingsCurrentTheme.
@@ -767,6 +809,12 @@ abstract class AppLocalizations {
   /// **'Detected Base64 content'**
   String get clipboardDetectedBase64;
 
+  /// No description provided for @clipboardDetectedBinaryBase64.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected binary Base64 content'**
+  String get clipboardDetectedBinaryBase64;
+
   /// No description provided for @clipboardDetectedColor.
   ///
   /// In en, this message translates to:
@@ -797,6 +845,12 @@ abstract class AppLocalizations {
   /// **'Detected XML content'**
   String get clipboardDetectedXml;
 
+  /// No description provided for @clipboardDetectedSvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected SVG image content'**
+  String get clipboardDetectedSvg;
+
   /// No description provided for @clipboardDetectedSql.
   ///
   /// In en, this message translates to:
@@ -820,6 +874,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Detected an escaped or concatenated code string'**
   String get clipboardDetectedCodeString;
+
+  /// No description provided for @clipboardDetectedMultilineText.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected multiline text'**
+  String get clipboardDetectedMultilineText;
 
   /// No description provided for @extractorSourceLabel.
   ///
@@ -929,6 +989,132 @@ abstract class AppLocalizations {
   /// **'JSON'**
   String get labelJson;
 
+  /// No description provided for @builderInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiline Text'**
+  String get builderInput;
+
+  /// No description provided for @builderInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste text to turn into code string literals...'**
+  String get builderInputHint;
+
+  /// No description provided for @builderOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'String Code'**
+  String get builderOutput;
+
+  /// No description provided for @builderLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get builderLanguage;
+
+  /// No description provided for @builderCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility'**
+  String get builderCompatibility;
+
+  /// No description provided for @builderCompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatible'**
+  String get builderCompatible;
+
+  /// No description provided for @builderModern.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern'**
+  String get builderModern;
+
+  /// No description provided for @builderOutputStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Output style'**
+  String get builderOutputStyle;
+
+  /// No description provided for @builderStyleLiteral.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal'**
+  String get builderStyleLiteral;
+
+  /// No description provided for @builderStyleConcatenated.
+  ///
+  /// In en, this message translates to:
+  /// **'Concatenated'**
+  String get builderStyleConcatenated;
+
+  /// No description provided for @builderStyleSingleLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Single line'**
+  String get builderStyleSingleLine;
+
+  /// No description provided for @builderVariableName.
+  ///
+  /// In en, this message translates to:
+  /// **'Variable name'**
+  String get builderVariableName;
+
+  /// No description provided for @builderIncludeAssignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate assignment'**
+  String get builderIncludeAssignment;
+
+  /// No description provided for @builderPreserveTextNewlines.
+  ///
+  /// In en, this message translates to:
+  /// **'Preserve text newlines'**
+  String get builderPreserveTextNewlines;
+
+  /// No description provided for @builderKeepCodeLineBreaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep code line breaks'**
+  String get builderKeepCodeLineBreaks;
+
+  /// No description provided for @builderCompactMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact mode'**
+  String get builderCompactMode;
+
+  /// No description provided for @builderNormalizedInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Normalized input'**
+  String get builderNormalizedInput;
+
+  /// No description provided for @builderTrailingNewline.
+  ///
+  /// In en, this message translates to:
+  /// **'Trailing newline'**
+  String get builderTrailingNewline;
+
+  /// No description provided for @builderModernFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern syntax fell back'**
+  String get builderModernFallback;
+
+  /// No description provided for @builderYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get builderYes;
+
+  /// No description provided for @builderNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get builderNo;
+
   /// No description provided for @labelJsonPath.
   ///
   /// In en, this message translates to:
@@ -1018,6 +1204,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paste JWT token here...'**
   String get hintPasteJwt;
+
+  /// No description provided for @hintJwtSecret.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret for HMAC signing...'**
+  String get hintJwtSecret;
 
   /// No description provided for @hintRegexPattern.
   ///
@@ -1295,6 +1487,102 @@ abstract class AppLocalizations {
   /// **'Options'**
   String get labelOptions;
 
+  /// No description provided for @labelAdvancedOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced options'**
+  String get labelAdvancedOptions;
+
+  /// No description provided for @labelAlgorithm.
+  ///
+  /// In en, this message translates to:
+  /// **'Algorithm'**
+  String get labelAlgorithm;
+
+  /// No description provided for @labelSecret.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret'**
+  String get labelSecret;
+
+  /// No description provided for @labelIndent.
+  ///
+  /// In en, this message translates to:
+  /// **'Indent'**
+  String get labelIndent;
+
+  /// No description provided for @labelSortKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort keys'**
+  String get labelSortKeys;
+
+  /// No description provided for @labelBase64Padding.
+  ///
+  /// In en, this message translates to:
+  /// **'Include Base64 padding'**
+  String get labelBase64Padding;
+
+  /// No description provided for @binaryBase64OpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open file'**
+  String get binaryBase64OpenFile;
+
+  /// No description provided for @binaryBase64Input.
+  ///
+  /// In en, this message translates to:
+  /// **'Data URL or Base64'**
+  String get binaryBase64Input;
+
+  /// No description provided for @binaryBase64InputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste data:image/png;base64,... or image Base64...'**
+  String get binaryBase64InputHint;
+
+  /// No description provided for @binaryBase64Details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get binaryBase64Details;
+
+  /// No description provided for @binaryBase64DataUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Data URL'**
+  String get binaryBase64DataUrl;
+
+  /// No description provided for @binaryBase64MimeType.
+  ///
+  /// In en, this message translates to:
+  /// **'MIME type'**
+  String get binaryBase64MimeType;
+
+  /// No description provided for @binaryBase64Size.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get binaryBase64Size;
+
+  /// No description provided for @binaryBase64PreviewAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Image preview available'**
+  String get binaryBase64PreviewAvailable;
+
+  /// No description provided for @binaryBase64PreviewUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview unavailable'**
+  String get binaryBase64PreviewUnavailable;
+
+  /// No description provided for @binaryBase64ShareDecodedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Share decoded file'**
+  String get binaryBase64ShareDecodedFile;
+
   /// No description provided for @labelLength.
   ///
   /// In en, this message translates to:
@@ -1439,6 +1727,12 @@ abstract class AppLocalizations {
   /// **'Enter text to generate QR code'**
   String get messageEnterTextToGenerateQr;
 
+  /// No description provided for @messageJwtDecodeNotVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'JWT decoding only parses token contents. It does not verify signatures unless you create a signed token with a secret.'**
+  String get messageJwtDecodeNotVerify;
+
   /// No description provided for @errorInvalidJson.
   ///
   /// In en, this message translates to:
@@ -1564,6 +1858,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type Markdown here...'**
   String get hintTypeMarkdown;
+
+  /// No description provided for @svgPreviewOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open SVG file'**
+  String get svgPreviewOpenFile;
+
+  /// No description provided for @svgPreviewInput.
+  ///
+  /// In en, this message translates to:
+  /// **'SVG Source or Data URL'**
+  String get svgPreviewInput;
+
+  /// No description provided for @svgPreviewInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste <svg ...> or data:image/svg+xml,...'**
+  String get svgPreviewInputHint;
+
+  /// No description provided for @svgPreviewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get svgPreviewDetails;
+
+  /// No description provided for @svgPreviewSource.
+  ///
+  /// In en, this message translates to:
+  /// **'SVG Source'**
+  String get svgPreviewSource;
+
+  /// No description provided for @svgPreviewDataUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'SVG Data URL'**
+  String get svgPreviewDataUrl;
+
+  /// No description provided for @svgPreviewSourceKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get svgPreviewSourceKind;
+
+  /// No description provided for @svgPreviewSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get svgPreviewSize;
+
+  /// No description provided for @svgPreviewSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get svgPreviewSecurity;
+
+  /// No description provided for @svgPreviewSafeStatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Static SVG accepted'**
+  String get svgPreviewSafeStatic;
+
+  /// No description provided for @svgPreviewKindSource.
+  ///
+  /// In en, this message translates to:
+  /// **'SVG source'**
+  String get svgPreviewKindSource;
+
+  /// No description provided for @svgPreviewKindDataUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'UTF-8 Data URL'**
+  String get svgPreviewKindDataUrl;
+
+  /// No description provided for @svgPreviewKindBase64DataUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Base64 Data URL'**
+  String get svgPreviewKindBase64DataUrl;
+
+  /// No description provided for @svgPreviewPreviewUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview unavailable'**
+  String get svgPreviewPreviewUnavailable;
 
   /// No description provided for @hintDiffOriginal.
   ///
@@ -1691,6 +2069,12 @@ abstract class AppLocalizations {
   /// **'Sample'**
   String get jsonExplorerSample;
 
+  /// No description provided for @jsonExplorerLoadingFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading file...'**
+  String get jsonExplorerLoadingFile;
+
   /// No description provided for @jsonExplorerParsing.
   ///
   /// In en, this message translates to:
@@ -1732,6 +2116,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy formatted'**
   String get jsonExplorerCopyFormatted;
+
+  /// No description provided for @jsonExplorerShowFormatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Show formatted value'**
+  String get jsonExplorerShowFormatted;
+
+  /// No description provided for @jsonExplorerFormattedDeferred.
+  ///
+  /// In en, this message translates to:
+  /// **'Formatted output is deferred for large values. Use Show formatted value or Copy formatted when you need the full JSON.'**
+  String get jsonExplorerFormattedDeferred;
+
+  /// No description provided for @jsonExplorerRawValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw value'**
+  String get jsonExplorerRawValue;
+
+  /// No description provided for @jsonExplorerUtcTime.
+  ///
+  /// In en, this message translates to:
+  /// **'UTC time'**
+  String get jsonExplorerUtcTime;
+
+  /// No description provided for @jsonExplorerLocalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Local time'**
+  String get jsonExplorerLocalTime;
+
+  /// No description provided for @jsonExplorerBreadcrumbParsed.
+  ///
+  /// In en, this message translates to:
+  /// **'parsed'**
+  String get jsonExplorerBreadcrumbParsed;
 
   /// No description provided for @jsonExplorerExpandStringJson.
   ///

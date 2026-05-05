@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
@@ -14,7 +15,9 @@ class ColorPickerPage extends StatefulWidget {
 }
 
 class _ColorPickerPageState extends State<ColorPickerPage> {
-  Color _currentColor = Colors.blue;
+  static const _defaultColor = Color(0xFF303030);
+
+  Color _currentColor = _defaultColor;
   final _hexController = TextEditingController();
   final List<Color> _history = [];
 
@@ -106,9 +109,9 @@ class _ColorPickerPageState extends State<ColorPickerPage> {
     final theme = Theme.of(context);
     return Container(
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
+        color: theme.palette.panelBackground,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
+        border: Border.all(color: theme.palette.border),
       ),
       child: Material(
         color: Colors.transparent,
@@ -125,13 +128,13 @@ class _ColorPickerPageState extends State<ColorPickerPage> {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.primaryContainer,
+                    color: theme.palette.accentContainer,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     label,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.onPrimaryContainer,
+                      color: theme.palette.onAccentContainer,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -149,7 +152,7 @@ class _ColorPickerPageState extends State<ColorPickerPage> {
                 Icon(
                   Icons.copy_outlined,
                   size: 16,
-                  color: theme.colorScheme.onSurfaceVariant,
+                  color: theme.palette.textMuted,
                 ),
               ],
             ),
@@ -170,7 +173,7 @@ class _ColorPickerPageState extends State<ColorPickerPage> {
         Text(
           title,
           style: theme.textTheme.titleSmall?.copyWith(
-            color: theme.colorScheme.primary,
+            color: theme.palette.accent,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -217,9 +220,7 @@ class _ColorPickerPageState extends State<ColorPickerPage> {
                             decoration: BoxDecoration(
                               color: _currentColor,
                               borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: theme.colorScheme.outlineVariant,
-                              ),
+                              border: Border.all(color: theme.palette.border),
                             ),
                           ),
                         ),
@@ -239,7 +240,7 @@ class _ColorPickerPageState extends State<ColorPickerPage> {
                               Text(
                                 _toRgb(_currentColor),
                                 style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
+                                  color: theme.palette.textMuted,
                                   fontFamily: 'monospace',
                                 ),
                               ),
@@ -256,7 +257,7 @@ class _ColorPickerPageState extends State<ColorPickerPage> {
                                   OutlinedButton.icon(
                                     onPressed: () {
                                       setState(() {
-                                        _currentColor = Colors.blue;
+                                        _currentColor = _defaultColor;
                                         _hexController.text = _toHex(
                                           _currentColor,
                                         );
@@ -351,9 +352,7 @@ class _ColorPickerPageState extends State<ColorPickerPage> {
                           decoration: BoxDecoration(
                             color: color,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(
-                              color: theme.colorScheme.outlineVariant,
-                            ),
+                            border: Border.all(color: theme.palette.border),
                           ),
                           child: Tooltip(
                             message: _toHex(color),

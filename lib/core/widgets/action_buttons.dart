@@ -29,15 +29,15 @@ class ActionButton extends StatelessWidget {
       icon: Icon(icon, size: 20),
       tooltip: effectiveTooltip,
       onPressed: onPressed,
-      color: color ?? theme.colorScheme.onSurface,
+      color: color ?? theme.palette.textPrimary,
       style: IconButton.styleFrom(
         fixedSize: const Size(
           AppControlSize.iconButton,
           AppControlSize.iconButton,
         ),
         shape: RoundedRectangleBorder(borderRadius: AppRadii.mdRadius),
-        side: BorderSide(color: theme.colorScheme.outlineVariant),
-        backgroundColor: theme.colorScheme.surfaceContainerLow,
+        side: BorderSide(color: theme.palette.border),
+        backgroundColor: theme.palette.panelBackground,
       ),
     );
   }

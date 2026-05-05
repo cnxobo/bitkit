@@ -1,5 +1,6 @@
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 
 class AppFeedback {
   static void success(BuildContext context, String message) {
@@ -44,7 +45,7 @@ class AppFeedback {
           duration: const Duration(milliseconds: 1400),
           behavior: SnackBarBehavior.floating,
           backgroundColor:
-              isError ? theme.colorScheme.error : theme.colorScheme.inverseSurface,
+              isError ? theme.palette.danger : theme.palette.accent,
           showCloseIcon: isError,
         ),
       );

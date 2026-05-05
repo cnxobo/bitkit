@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
@@ -69,7 +70,7 @@ class MaterialPalettePage extends StatelessWidget {
                     child: Text(
                       name,
                       style: theme.textTheme.titleSmall?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: theme.palette.accent,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

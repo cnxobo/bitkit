@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
@@ -100,21 +101,17 @@ class _CaseConverterPageState extends State<CaseConverterPage> {
             children: [
               Row(
                 children: [
-                  Icon(icon, size: 16, color: theme.colorScheme.primary),
+                  Icon(icon, size: 16, color: theme.palette.accent),
                   const SizedBox(width: 6),
                   Text(
                     label,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.primary,
+                      color: theme.palette.accent,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   const Spacer(),
-                  Icon(
-                    Icons.copy,
-                    size: 14,
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
+                  Icon(Icons.copy, size: 14, color: theme.palette.textMuted),
                 ],
               ),
               const SizedBox(height: 8),
@@ -125,8 +122,8 @@ class _CaseConverterPageState extends State<CaseConverterPage> {
                   fontSize: 14,
                   color:
                       value.isEmpty
-                          ? theme.colorScheme.onSurfaceVariant
-                          : theme.colorScheme.onSurface,
+                          ? theme.palette.textMuted
+                          : theme.palette.textPrimary,
                 ),
               ),
             ],
@@ -165,7 +162,7 @@ class _CaseConverterPageState extends State<CaseConverterPage> {
                         Text(
                           l10n.inputLabel,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.primary,
+                            color: theme.palette.accent,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -198,7 +195,7 @@ class _CaseConverterPageState extends State<CaseConverterPage> {
             Text(
               l10n.labelConversions,
               style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.primary,
+                color: theme.palette.accent,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -290,7 +287,7 @@ class _CaseSummaryChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: theme.colorScheme.secondaryContainer,
+        color: theme.palette.secondaryContainer,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -299,7 +296,7 @@ class _CaseSummaryChip extends StatelessWidget {
           Text(
             label,
             style: theme.textTheme.labelSmall?.copyWith(
-              color: theme.colorScheme.onSecondaryContainer,
+              color: theme.palette.onSecondaryContainer,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -307,7 +304,7 @@ class _CaseSummaryChip extends StatelessWidget {
           Text(
             value,
             style: theme.textTheme.labelLarge?.copyWith(
-              color: theme.colorScheme.onSecondaryContainer,
+              color: theme.palette.onSecondaryContainer,
               fontWeight: FontWeight.w700,
             ),
           ),

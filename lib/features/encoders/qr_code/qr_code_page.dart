@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
@@ -53,7 +54,7 @@ class _QrCodePageState extends State<QrCodePage> {
                     Text(
                       l10n.inputLabel,
                       style: theme.textTheme.titleSmall?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: theme.palette.accent,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -105,7 +106,7 @@ class _QrCodePageState extends State<QrCodePage> {
                     Text(
                       l10n.labelErrorCorrection,
                       style: theme.textTheme.titleSmall?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: theme.palette.accent,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -130,7 +131,7 @@ class _QrCodePageState extends State<QrCodePage> {
                     Text(
                       l10n.labelSizePx(_size.toInt()),
                       style: theme.textTheme.titleSmall?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: theme.palette.accent,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -175,15 +176,16 @@ class _QrCodePageState extends State<QrCodePage> {
                             width: _size,
                             height: _size,
                             decoration: BoxDecoration(
-                              color: theme.colorScheme.surfaceContainerHighest
-                                  .withValues(alpha: 0.5),
+                              color: theme.palette.codeBackground.withValues(
+                                alpha: 0.5,
+                              ),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Center(
                               child: Text(
                                 l10n.messageEnterTextToGenerateQr,
                                 style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
+                                  color: theme.palette.textMuted,
                                 ),
                                 textAlign: TextAlign.center,
                               ),
@@ -225,7 +227,7 @@ class _QrSummaryChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: theme.colorScheme.primaryContainer,
+        color: theme.palette.accentContainer,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -234,7 +236,7 @@ class _QrSummaryChip extends StatelessWidget {
           Text(
             label,
             style: theme.textTheme.labelSmall?.copyWith(
-              color: theme.colorScheme.onPrimaryContainer,
+              color: theme.palette.onAccentContainer,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -242,7 +244,7 @@ class _QrSummaryChip extends StatelessWidget {
           Text(
             value,
             style: theme.textTheme.labelLarge?.copyWith(
-              color: theme.colorScheme.onPrimaryContainer,
+              color: theme.palette.onAccentContainer,
               fontWeight: FontWeight.w700,
             ),
           ),

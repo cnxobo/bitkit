@@ -24,9 +24,10 @@ class ToolScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final compact = MediaQuery.sizeOf(context).width < AppBreakpoints.compact;
+    final hasActions = actions != null && actions!.isNotEmpty;
 
     final content = Material(
-      color: theme.colorScheme.surface,
+      color: theme.palette.pageBackground,
       child: SafeArea(
         top: false,
         child: Column(
@@ -35,26 +36,47 @@ class ToolScaffold extends StatelessWidget {
             Padding(
               padding: EdgeInsets.fromLTRB(
                 AppSpacing.pageHorizontal(context),
-                AppSpacing.pageTop(context),
+                compact ? AppSpacing.md : AppSpacing.pageTop(context),
                 AppSpacing.pageHorizontal(context),
-                compact ? AppSpacing.xl : AppSpacing.lg,
+                compact ? AppSpacing.md : AppSpacing.lg,
               ),
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(icon, size: 26, color: theme.colorScheme.onSurface),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Text(
-                      title,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.w500,
+                  Row(
+                    children: [
+                      Icon(
+                        icon,
+                        size: compact ? 22 : 26,
+                        color: theme.palette.textPrimary,
+                      ),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Text(
+                          title,
+                          overflow: TextOverflow.ellipsis,
+                          style: (compact
+                                  ? theme.textTheme.titleLarge
+                                  : theme.textTheme.headlineMedium)
+                              ?.copyWith(fontWeight: FontWeight.w500),
+                        ),
+                      ),
+                      if (hasActions && !compact) ...[
+                        const SizedBox(width: AppSpacing.lg),
+                        ...actions!,
+                      ],
+                    ],
+                  ),
+                  if (hasActions && compact) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    SingleChildScrollView(
+                      key: const Key('tool_scaffold_compact_actions'),
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: actions!,
                       ),
                     ),
-                  ),
-                  if (actions != null) ...[
-                    const SizedBox(width: AppSpacing.lg),
-                    ...actions!,
                   ],
                 ],
               ),
@@ -73,10 +95,8 @@ class ToolScaffold extends StatelessWidget {
           onClear!;
     }
     if (onPrimaryAction != null) {
-      bindings[const SingleActivator(
-        LogicalKeyboardKey.enter,
-        control: true,
-      )] = onPrimaryAction!;
+      bindings[const SingleActivator(LogicalKeyboardKey.enter, control: true)] =
+          onPrimaryAction!;
       bindings[const SingleActivator(LogicalKeyboardKey.enter, meta: true)] =
           onPrimaryAction!;
     }

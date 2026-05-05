@@ -95,11 +95,27 @@ class JsonExplorerInsight {
   final JsonExplorerInsightKind kind;
   final String label;
   final String? detail;
+  final JsonExplorerTimestampInsight? timestamp;
 
   const JsonExplorerInsight({
     required this.kind,
     required this.label,
     this.detail,
+    this.timestamp,
+  });
+}
+
+class JsonExplorerTimestampInsight {
+  final String rawValue;
+  final String unit;
+  final String utcIso;
+  final String localIso;
+
+  const JsonExplorerTimestampInsight({
+    required this.rawValue,
+    required this.unit,
+    required this.utcIso,
+    required this.localIso,
   });
 }
 
@@ -162,6 +178,39 @@ class JsonExplorerService {
       });
     }
     return const [];
+  }
+
+  int childCountOf(Object? value) {
+    if (value is Map) return value.length;
+    if (value is List) return value.length;
+    return 0;
+  }
+
+  JsonExplorerChild? childAt(
+    Object? value,
+    List<Object> parentPathSegments,
+    int index,
+  ) {
+    if (index < 0) return null;
+    if (value is Map) {
+      if (index >= value.length) return null;
+      final entry = value.entries.elementAt(index);
+      final key = entry.key.toString();
+      return JsonExplorerChild(
+        key: key,
+        value: entry.value,
+        pathSegments: [...parentPathSegments, key],
+      );
+    }
+    if (value is List) {
+      if (index >= value.length) return null;
+      return JsonExplorerChild(
+        key: index,
+        value: value[index],
+        pathSegments: [...parentPathSegments, index],
+      );
+    }
+    return null;
   }
 
   Object? valueAt(Object? root, List<Object> pathSegments) {
@@ -243,10 +292,12 @@ class JsonExplorerService {
       );
     }
     if (value is num) {
+      final timestamp = _timestampInsightForNumber(value);
       return JsonExplorerInsight(
         kind: JsonExplorerInsightKind.number,
         label: 'number',
         detail: value.toString(),
+        timestamp: timestamp,
       );
     }
     if (value is! String) {
@@ -281,6 +332,16 @@ class JsonExplorerService {
         kind: JsonExplorerInsightKind.dateTime,
         label: 'date/time',
         detail: parsedDate.toLocal().toIso8601String(),
+      );
+    }
+
+    final timestamp = _timestampInsightForString(trimmed);
+    if (timestamp != null) {
+      return JsonExplorerInsight(
+        kind: JsonExplorerInsightKind.text,
+        label: 'string',
+        detail: trimmed,
+        timestamp: timestamp,
       );
     }
 
@@ -607,6 +668,38 @@ bool _looksLikeImageUrl(String path) {
       lower.endsWith('.gif') ||
       lower.endsWith('.webp') ||
       lower.endsWith('.bmp');
+}
+
+JsonExplorerTimestampInsight? _timestampInsightForString(String value) {
+  if (!RegExp(r'^\d{10}(\d{3})?$').hasMatch(value)) return null;
+  final parsed = int.tryParse(value);
+  if (parsed == null) return null;
+  return _timestampInsightForInt(parsed, rawValue: value);
+}
+
+JsonExplorerTimestampInsight? _timestampInsightForNumber(num value) {
+  if (!value.isFinite || value % 1 != 0) return null;
+  final rawValue = value is int ? value.toString() : value.toStringAsFixed(0);
+  return _timestampInsightForInt(value.toInt(), rawValue: rawValue);
+}
+
+JsonExplorerTimestampInsight? _timestampInsightForInt(
+  int value, {
+  required String rawValue,
+}) {
+  final unit = value >= 1000000000000 ? 'milliseconds' : 'seconds';
+  final milliseconds = unit == 'milliseconds' ? value : value * 1000;
+  final min = DateTime.utc(2000).millisecondsSinceEpoch;
+  final max = DateTime.utc(2100).millisecondsSinceEpoch;
+  if (milliseconds < min || milliseconds > max) return null;
+
+  final utc = DateTime.fromMillisecondsSinceEpoch(milliseconds, isUtc: true);
+  return JsonExplorerTimestampInsight(
+    rawValue: rawValue,
+    unit: unit,
+    utcIso: utc.toIso8601String(),
+    localIso: utc.toLocal().toIso8601String(),
+  );
 }
 
 class _JsonStatsBuilder {

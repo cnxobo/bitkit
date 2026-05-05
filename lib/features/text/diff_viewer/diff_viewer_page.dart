@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
@@ -56,8 +57,8 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
             TextSpan(
               text: diff.text,
               style: TextStyle(
-                backgroundColor: Colors.green.withValues(alpha: 0.3),
-                color: theme.colorScheme.onSurface,
+                backgroundColor: theme.palette.successContainer,
+                color: theme.palette.textPrimary,
               ),
             ),
           );
@@ -66,8 +67,8 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
             TextSpan(
               text: diff.text,
               style: TextStyle(
-                backgroundColor: Colors.red.withValues(alpha: 0.3),
-                color: theme.colorScheme.onSurface,
+                backgroundColor: theme.palette.dangerContainer,
+                color: theme.palette.textPrimary,
               ),
             ),
           );
@@ -93,8 +94,8 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
             TextSpan(
               text: diff.text,
               style: TextStyle(
-                backgroundColor: Colors.red.withValues(alpha: 0.3),
-                color: theme.colorScheme.onSurface,
+                backgroundColor: theme.palette.dangerContainer,
+                color: theme.palette.textPrimary,
               ),
             ),
           );
@@ -103,8 +104,8 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
             TextSpan(
               text: diff.text,
               style: TextStyle(
-                backgroundColor: Colors.green.withValues(alpha: 0.3),
-                color: theme.colorScheme.onSurface,
+                backgroundColor: theme.palette.successContainer,
+                color: theme.palette.textPrimary,
               ),
             ),
           );
@@ -116,9 +117,7 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHighest.withValues(
-              alpha: 0.5,
-            ),
+            color: theme.palette.codeBackground.withValues(alpha: 0.5),
             borderRadius: BorderRadius.circular(12),
           ),
           child: SingleChildScrollView(
@@ -127,7 +126,7 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
                 style: TextStyle(
                   fontFamily: 'monospace',
                   fontSize: 13,
-                  color: theme.colorScheme.onSurface,
+                  color: theme.palette.textPrimary,
                 ),
                 children: leftSpans,
               ),
@@ -140,9 +139,7 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHighest.withValues(
-              alpha: 0.5,
-            ),
+            color: theme.palette.codeBackground.withValues(alpha: 0.5),
             borderRadius: BorderRadius.circular(12),
           ),
           child: SingleChildScrollView(
@@ -151,7 +148,7 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
                 style: TextStyle(
                   fontFamily: 'monospace',
                   fontSize: 13,
-                  color: theme.colorScheme.onSurface,
+                  color: theme.palette.textPrimary,
                 ),
                 children: rightSpans,
               ),
@@ -204,21 +201,21 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
                 _DiffSummaryChip(
                   label: l10n.labelAddition,
                   value: '$_insertCount',
-                  color: Colors.green.withValues(alpha: 0.14),
-                  foregroundColor: Colors.green.shade800,
+                  color: theme.palette.successContainer,
+                  foregroundColor: theme.palette.onSuccessContainer,
                 ),
                 _DiffSummaryChip(
                   label: l10n.labelDeletion,
                   value: '$_deleteCount',
-                  color: Colors.red.withValues(alpha: 0.14),
-                  foregroundColor: Colors.red.shade800,
+                  color: theme.palette.dangerContainer,
+                  foregroundColor: theme.palette.onDangerContainer,
                 ),
                 _DiffSummaryChip(
                   label: l10n.labelDiff,
                   value:
                       _showUnified ? l10n.labelUnified : l10n.labelSideBySide,
-                  color: theme.colorScheme.secondaryContainer,
-                  foregroundColor: theme.colorScheme.onSecondaryContainer,
+                  color: theme.palette.secondaryContainer,
+                  foregroundColor: theme.palette.onSecondaryContainer,
                 ),
               ],
             ),
@@ -234,7 +231,7 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
                         Text(
                           l10n.labelTextA,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.primary,
+                            color: theme.palette.accent,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -277,7 +274,7 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
                         Text(
                           l10n.labelTextB,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.primary,
+                            color: theme.palette.accent,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -326,11 +323,11 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
                   children: [
                     _LegendChip(
                       label: l10n.labelAddition,
-                      color: Colors.green.withValues(alpha: 0.3),
+                      color: theme.palette.successContainer,
                     ),
                     _LegendChip(
                       label: l10n.labelDeletion,
-                      color: Colors.red.withValues(alpha: 0.3),
+                      color: theme.palette.dangerContainer,
                     ),
                   ],
                 ),
@@ -341,7 +338,7 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
             Text(
               l10n.labelDiff,
               style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.primary,
+                color: theme.palette.accent,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -358,8 +355,9 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
                             padding: const EdgeInsets.all(12),
                             constraints: const BoxConstraints(minHeight: 200),
                             decoration: BoxDecoration(
-                              color: theme.colorScheme.surfaceContainerHighest
-                                  .withValues(alpha: 0.5),
+                              color: theme.palette.codeBackground.withValues(
+                                alpha: 0.5,
+                              ),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: SingleChildScrollView(
@@ -368,7 +366,7 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
                                   style: TextStyle(
                                     fontFamily: 'monospace',
                                     fontSize: 13,
-                                    color: theme.colorScheme.onSurface,
+                                    color: theme.palette.textPrimary,
                                   ),
                                   children: _buildUnifiedSpans(),
                                 ),
@@ -402,7 +400,7 @@ class _DiffViewerPageState extends State<DiffViewerPage> {
                   child: Text(
                     l10n.messagePreviewWillAppear,
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+                      color: theme.palette.textMuted,
                     ),
                   ),
                 ),

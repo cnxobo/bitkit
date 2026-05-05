@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/services/number_base_converter.dart';
@@ -97,14 +98,14 @@ class _NumberBasePageState extends State<NumberBasePage> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.primaryContainer,
+                    color: theme.palette.accentContainer,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
                     prefix,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: theme.colorScheme.onPrimaryContainer,
+                      color: theme.palette.onAccentContainer,
                     ),
                   ),
                 ),

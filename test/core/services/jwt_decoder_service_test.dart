@@ -90,5 +90,34 @@ void main() {
         throwsFormatException,
       );
     });
+
+    test('creates HMAC signed JWTs that can be decoded', () {
+      for (final algorithm in JwtAlgorithm.values) {
+        final created = service.create(
+          header: {'typ': 'JWT'},
+          payload: {'sub': '123', 'name': algorithm.name},
+          algorithm: algorithm,
+          secret: 'secret',
+        );
+
+        final result = service.decode(created, now: DateTime.utc(2024));
+
+        expect(result.header['alg'], algorithm.name);
+        expect(result.payload['name'], algorithm.name);
+        expect(result.signature, isNotEmpty);
+      }
+    });
+
+    test('throws when creating with an empty secret', () {
+      expect(
+        () => service.create(
+          header: {},
+          payload: {},
+          algorithm: JwtAlgorithm.hs256,
+          secret: '',
+        ),
+        throwsArgumentError,
+      );
+    });
   });
 }

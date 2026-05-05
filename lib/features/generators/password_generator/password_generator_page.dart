@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:bitkit/app/theme/app_tokens.dart';
 import 'package:bitkit/app/l10n/generated/app_localizations.dart';
 import 'package:bitkit/core/widgets/tool_scaffold.dart';
 import 'package:bitkit/core/widgets/action_buttons.dart';
@@ -119,20 +120,20 @@ class _PasswordGeneratorPageState extends State<PasswordGeneratorPage> {
                 _PasswordStatChip(
                   label: l10n.labelLength,
                   value: '$_length',
-                  color: theme.colorScheme.primaryContainer,
-                  foregroundColor: theme.colorScheme.onPrimaryContainer,
+                  color: theme.palette.accentContainer,
+                  foregroundColor: theme.palette.onAccentContainer,
                 ),
                 _PasswordStatChip(
                   label: l10n.labelOptions,
                   value: '$charsetCount',
-                  color: theme.colorScheme.secondaryContainer,
-                  foregroundColor: theme.colorScheme.onSecondaryContainer,
+                  color: theme.palette.secondaryContainer,
+                  foregroundColor: theme.palette.onSecondaryContainer,
                 ),
                 _PasswordStatChip(
                   label: l10n.strengthStrong,
                   value: _strengthLabel(l10n, strength),
-                  color: strength.color.withValues(alpha: 0.15),
-                  foregroundColor: strength.color,
+                  color: strength.containerColor(theme.palette),
+                  foregroundColor: strength.foregroundColor(theme.palette),
                 ),
               ],
             ),
@@ -148,7 +149,7 @@ class _PasswordGeneratorPageState extends State<PasswordGeneratorPage> {
                         Text(
                           l10n.actionGenerate,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.primary,
+                            color: theme.palette.accent,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -182,9 +183,8 @@ class _PasswordGeneratorPageState extends State<PasswordGeneratorPage> {
                           borderRadius: BorderRadius.circular(4),
                           child: LinearProgressIndicator(
                             value: strength.progress,
-                            color: strength.color,
-                            backgroundColor:
-                                theme.colorScheme.surfaceContainerHighest,
+                            color: strength.foregroundColor(theme.palette),
+                            backgroundColor: theme.palette.codeBackground,
                             minHeight: 8,
                           ),
                         ),
@@ -195,7 +195,7 @@ class _PasswordGeneratorPageState extends State<PasswordGeneratorPage> {
                             _strengthLabel(l10n, strength),
                             style: TextStyle(
                               fontSize: 12,
-                              color: strength.color,
+                              color: strength.foregroundColor(theme.palette),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -205,7 +205,7 @@ class _PasswordGeneratorPageState extends State<PasswordGeneratorPage> {
                           'Entropy: ${_entropy.toStringAsFixed(1)} bits',
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
+                            color: theme.palette.textMuted,
                             fontFamily: 'monospace',
                           ),
                         ),
@@ -227,7 +227,7 @@ class _PasswordGeneratorPageState extends State<PasswordGeneratorPage> {
                         Text(
                           l10n.labelLength,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            color: theme.colorScheme.primary,
+                            color: theme.palette.accent,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -256,7 +256,7 @@ class _PasswordGeneratorPageState extends State<PasswordGeneratorPage> {
                     Text(
                       l10n.labelOptions,
                       style: theme.textTheme.titleSmall?.copyWith(
-                        color: theme.colorScheme.primary,
+                        color: theme.palette.accent,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -422,16 +422,28 @@ enum _PasswordStrength {
   final double progress;
   const _PasswordStrength(this.progress);
 
-  Color get color {
+  Color foregroundColor(AppPalette palette) {
     switch (this) {
       case _PasswordStrength.weak:
-        return Colors.red;
+        return palette.danger;
       case _PasswordStrength.medium:
-        return Colors.orange;
+        return palette.textMuted;
       case _PasswordStrength.strong:
-        return Colors.lightGreen;
+        return palette.success;
       case _PasswordStrength.veryStrong:
-        return Colors.green;
+        return palette.success;
+    }
+  }
+
+  Color containerColor(AppPalette palette) {
+    switch (this) {
+      case _PasswordStrength.weak:
+        return palette.dangerContainer;
+      case _PasswordStrength.medium:
+        return palette.secondaryContainer;
+      case _PasswordStrength.strong:
+      case _PasswordStrength.veryStrong:
+        return palette.successContainer;
     }
   }
 }

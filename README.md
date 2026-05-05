@@ -2,7 +2,7 @@
 
 BitKit is a local-first Flutter toolbox for everyday developer chores. It collects small utilities for converting data, encoding and decoding text, formatting structured documents, testing expressions, generating values, and inspecting colors in a single desktop-style app.
 
-The app is built for quick, offline workflows: paste something in, inspect or transform it, then copy the result back out. The current UI uses a DevToys-inspired layout with a searchable tool list, collapsible side navigation, compact panels, and English/Simplified Chinese localization.
+The app is built for quick, offline workflows: paste something in, inspect or transform it, then copy the result back out. The current UI uses a searchable tool list, collapsible side navigation, compact panels, and English/Simplified Chinese localization.
 
 ## Features
 

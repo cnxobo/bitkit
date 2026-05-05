@@ -11,10 +11,36 @@ void main() {
     expect(find.text('JSON ↔ YAML'), findsOneWidget);
     expect(find.text('JWT Decoder'), findsOneWidget);
 
-    final iconTile = tester.getSize(
-      find.byKey(const Key('tool_icon_tile_json_yaml')),
+    final toolCard = tester.getSize(
+      find.byKey(const Key('tool_card_json_yaml')),
     );
-    expect(iconTile.width, iconTile.height);
+    expect(toolCard.width, closeTo(toolCard.height, 1));
+    expect(toolCard.width, lessThanOrEqualTo(198));
+
+    final cardCenter = tester.getCenter(
+      find.byKey(const Key('tool_card_json_yaml')),
+    );
+    final contentCenter = tester.getCenter(
+      find.byKey(const Key('tool_card_content_json_yaml')),
+    );
+    expect(contentCenter.dx, closeTo(cardCenter.dx, 1));
+    expect(contentCenter.dy, closeTo(cardCenter.dy, 1));
+  });
+
+  testWidgets('home tool cards stay square on compact screens', (tester) async {
+    await pumpTestApp(
+      tester,
+      child: const HomePage(),
+      surfaceSize: const Size(390, 844),
+    );
+
+    expect(find.text('JSON ↔ YAML'), findsOneWidget);
+
+    final toolCard = tester.getSize(
+      find.byKey(const Key('tool_card_json_yaml')),
+    );
+    expect(toolCard.width, closeTo(toolCard.height, 1));
+    expect(toolCard.width, lessThanOrEqualTo(180));
   });
 
   testWidgets('switching categories updates visible tools', (tester) async {

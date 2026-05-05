@@ -32,6 +32,18 @@ void main() {
       expect(service.valueAt(result.root, ['users', 0, 'name']), 'Ada');
     });
 
+    test('gets child count and child by index lazily', () {
+      final result = service.parse('{"users":[{"name":"Ada"},{"name":"Lin"}]}');
+      final users = service.valueAt(result.root, ['users']);
+
+      expect(service.childCountOf(users), 2);
+
+      final child = service.childAt(users, ['users'], 1);
+      expect(child?.key, 1);
+      expect(child?.pathSegments, ['users', 1]);
+      expect(child?.value, {'name': 'Lin'});
+    });
+
     test('detects and parses stringified JSON on demand', () {
       const value = '{"role":"admin","flags":[true]}';
 
@@ -74,6 +86,25 @@ void main() {
         service.insightFor('2026-04-30T08:30:00Z').kind,
         JsonExplorerInsightKind.dateTime,
       );
+    });
+
+    test('detects epoch timestamps without changing numeric type', () {
+      final millis = service.insightFor(1749456432000);
+      final seconds = service.insightFor(1749456432);
+      final smallNumber = service.insightFor(42);
+      final stringTimestamp = service.insightFor('1749456432000');
+
+      expect(millis.kind, JsonExplorerInsightKind.number);
+      expect(millis.timestamp?.unit, 'milliseconds');
+      expect(millis.timestamp?.rawValue, '1749456432000');
+      expect(millis.timestamp?.utcIso, startsWith('2025-06-09T'));
+
+      expect(seconds.timestamp?.unit, 'seconds');
+      expect(seconds.timestamp?.utcIso, startsWith('2025-06-09T'));
+
+      expect(smallNumber.timestamp, isNull);
+      expect(stringTimestamp.kind, JsonExplorerInsightKind.text);
+      expect(stringTimestamp.timestamp?.unit, 'milliseconds');
     });
   });
 }

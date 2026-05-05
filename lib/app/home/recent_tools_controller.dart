@@ -7,7 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 const _recentToolsKey = 'home.recent_tools';
 const _recentToolsLimit = 6;
 
-final recentToolsProvider = ChangeNotifierProvider<RecentToolsController>((ref) {
+final recentToolsProvider = ChangeNotifierProvider<RecentToolsController>((
+  ref,
+) {
   final prefs = ref.watch(sharedPreferencesProvider);
   return RecentToolsController(prefs);
 });
@@ -28,10 +30,10 @@ class RecentToolsController extends ChangeNotifier {
   }
 
   Future<void> recordTool(String id) async {
-    final next =
-        <String>[id, ..._ids.where((saved) => saved != id)]
-            .take(_recentToolsLimit)
-            .toList(growable: false);
+    final next = <String>[
+      id,
+      ..._ids.where((saved) => saved != id),
+    ].take(_recentToolsLimit).toList(growable: false);
     if (listEquals(next, _ids)) return;
     _ids = next;
     notifyListeners();
